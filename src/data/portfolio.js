@@ -76,8 +76,7 @@ export const skills = [
 ];
 
 /**
- * Projects, ordered by relevance to a graphic design co-op:
- * print, layout, typography and brand first; web last.
+ * Projects, in the order they appear on the site.
  *
  * images: { src, alt } shown in the case study. The first one is the cover.
  * Placement, tint and captions are explained in src/sections/ProjectFeature.jsx.
@@ -230,144 +229,6 @@ export const seedProjects = [
     ],
   },
   {
-    id: "advocacy-poster",
-    title: "Pull the Thread",
-    tint: "#d8c7a8",
-    bandTitle: "Swipe to unravel it",
-    category: "Typography",
-    context: "Typography course",
-    year: "Fall 2026",
-    role: "Designer",
-    tools: "",
-    description:
-      "A type-only advocacy poster and Instagram carousel exposing mulesing in merino wool, using letterforms instead of imagery.",
-    brief:
-      "Mulesing is a painful procedure done to around 10 million lambs a year in Australia, and merino labels never mention it. Using type alone, make knitters, crocheters and everyday merino buyers, who already read yarn labels, check before they buy.",
-    process:
-      "The concept is “pull the thread.” The yarn ball is built entirely from merino marketing copy (soft, natural, cozy) set on curved paths, so the reassuring language literally forms the product. A repeating “pull the thread” line unwinds from the ball across the page.\nA ball band wraps the yarn with normal product specs (100% Merino Wool, DK | 100g | 230m) beside “MULESED” and “Dye lot no. 10,000,000 lambs a year,” which puts the hidden fact where buyers already look.\nMyriad Pro, a humanist sans, carries the headlines, stats and call to action, because its open counters stay readable at a distance and at phone size. Minion Pro sets the secondary lines, like “What the label does not tell you.” The palette is limited to cream, wool beige, near-black and deep red, with red reserved for the key words.\nThe hierarchy reads in order: the headline (what is this), the ball and band (why care), the call to action in heavy caps (what to do), then the body copy and sources. Everything is flush left on one consistent margin, with generous negative space around the ball.\nThe 5-square Instagram carousel tells the story in sequence: the ball shrinks from square to square as it unravels, and the thread runs off each edge to pull the viewer to the next one.",
-    accessibility:
-      "Body text is near-black on cream (13.8:1), and the deep red used for key words and the call to action passes WCAG AA at every size (6.3:1). The curved decorative type never carries essential information, and every statistic is credited (RSPCA Australia, 2023; FOUR PAWS).",
-    outcome: "The campaign was later extended into an 8-page informational brochure.",
-    detailsLabel: "Highlights",
-    details: [
-      "Type only: no photos or illustration",
-      "Myriad Pro + Minion Pro",
-      "Flush left on one margin",
-      "Palette: cream, wool beige, near-black, deep red",
-      "CTA: Check the label. Find non-mulesed.",
-      "Paired 5-square Instagram carousel",
-    ],
-    images: [
-      {
-        src: "/images/advocacy-poster/hero-yarn-ball.jpg",
-        ratio: "3 / 2",
-        alt: "Detail of the poster's yarn ball: merino marketing phrases like “naturally breathable” and “care from farm to needle” curve around it, under a ball band reading “Merino, 100% Merino Wool, DK | 100g | 230m” beside “MULESED” and “Dye lot no. 10,000,000 Lambs a year,” while a “pull the thread” line unwinds below",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-1.jpg",
-        ratio: "1 / 1",
-        caption: "1 · The hook",
-        alt: "Carousel square 1: “Your yarn has a secret.” with a thread looping into a yarn ball and “Swipe to unravel it”",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-2.jpg",
-        ratio: "1 / 1",
-        caption: "2 · What mulesing is",
-        alt: "Carousel square 2: “Mulesing:” followed by a short explanation of flystrike and cutting skin from a lamb's rear, and “The label does not mention it”",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-3.jpg",
-        ratio: "1 / 1",
-        caption: "3 · The scale",
-        alt: "Carousel square 3: “Every year in Australia: 10,000,000 lambs are mulesed,” noting pain relief is not always given, with source RSPCA Australia (2023)",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-4.jpg",
-        ratio: "1 / 1",
-        caption: "4 · Still happening",
-        alt: "Carousel square 4: “New Zealand was the last to ban it in 2018. Australia still does it,” with a note on breeding smoother-skinned sheep",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-5.jpg",
-        ratio: "1 / 1",
-        caption: "5 · The ask",
-        alt: "Carousel square 5: a green block reading “Choose non-mulesed. Check the label. If it's silent, ask,” then “Look for: Non-Mulesed, RWS | ZQ | NATIVA” as the thread ends in a small yarn ball",
-      },
-      {
-        src: "/images/advocacy-poster/ideation-sketches.jpg",
-        place: "story",
-        caption: "Ideation: a sheep made of yarn, a care tag, a “lamb” repeat with 10M, and the scribbled ball with a MULESED band that became the final",
-        alt: "Four pencil ideation sketches: a sheep whose body is a yarn ball, a care tag with “MULESED” in red, a page of repeated “lamb” with a large red “10M,” and a scribbled yarn ball wrapped in a “MULESED” band",
-      },
-      {
-        src: "/images/advocacy-poster/poster.jpg",
-        ratio: "11 / 17",
-        caption: "Final poster, 11 × 17 in. Reads headline → ball and band → call to action → body and sources",
-        alt: "The full “Pull the Thread” poster: a cream page with the headline in near-black and red, a yarn ball made of curved merino marketing copy wrapped in a label reading “MULESED,” and the call to action “Check the label. Find non-mulesed.” above the body copy and sources",
-      },
-    ],
-  },
-  {
-    id: "aqualens",
-    title: "AquaLens Brand Identity",
-    tint: "#73cae6",
-    bandTitle: "One brand, every format",
-    category: "Branding",
-    context: "Design & Layout course",
-    year: "Fall 2024",
-    role: "Designer",
-    tools: "Illustrator",
-    description:
-      "A brand identity for AquaLens, a swim-analysis app that turns training videos into pacing stats and technique feedback. Logo system, palette, type and guidelines, adapted from a large poster down to a phone screen and a web banner.",
-    brief:
-      "Create an identity for a modern tech startup and keep it consistent across very different sizes and aspect ratios.",
-    process:
-      "The logo mark is a camera aperture whose blades curve like moving water, joining the two halves of the idea: a lens, and the pool.\nThe system has four versions: a horizontal primary combination mark, a stacked secondary mark for tight spaces, an app icon, and a one-colour version.\nThe palette takes its cues from a competition pool: Deep Blue and Fire Red as primaries (the colours of lane ropes), Mariana Blue for text, and Shallow and Surface Blue as secondary colours, each documented in CMYK, RGB and hex. Bahnschrift, a condensed sans, carries headlines and titles; Acumin Variable Concept sets subheadings.\nI applied the identity at three very different sizes: a 20 × 28 in poster, a 1080 × 1920 Instagram story and a wide web banner. Lane-rope stripes, a rippled water pattern and flat swimmer illustrations hold them together.",
-    accessibility:
-      "Text in the identity is set in Mariana Blue, which passes WCAG AA on every light background in the palette (7.3:1 on Surface Blue), and Deep Blue on white reaches 8.4:1. Fire Red is limited to large display type and the logo: it passes on white (5.0:1) but not on Surface Blue (2.7:1).",
-    outcome: "",
-    detailsLabel: "Highlights",
-    details: [
-      "Aperture-meets-water logo mark",
-      "Primary, stacked, app icon and one-colour versions",
-      "5-colour palette in CMYK, RGB and hex",
-      "Bahnschrift + Acumin Variable Concept",
-      "Poster, Instagram story and web banner",
-    ],
-    images: [
-      {
-        src: "/images/aqualens/logo-system.jpg",
-        ratio: "1804 / 703",
-        alt: "The AquaLens logo system: the primary horizontal combination mark, a stacked secondary mark, an app icon, and a one-colour version. The mark is a circular camera aperture whose blades swirl like water, beside “Aqua” in deep blue and “Lens” in red",
-      },
-      {
-        src: "/images/aqualens/poster.jpg",
-        ratio: "5 / 7",
-        caption: "Poster, 20 × 28 in",
-        alt: "AquaLens poster in three panels separated by lane-rope stripes: a swimmer diving off the blocks beside “Spend less time reviewing videos,” a swimmer over a pacing graph reading “Track your pacing with precise statistics,” and a technique diagram labelling high elbow, kick amplitude, shoulder extension and pointed toes beside a phone showing three steps to use the app",
-      },
-      {
-        src: "/images/aqualens/instagram-story.jpg",
-        ratio: "9 / 16",
-        caption: "Instagram story, 1080 × 1920",
-        alt: "AquaLens Instagram story: a swimmer diving across rippled pool water between “Effortless Edits” and “Instant Insights,” with the AquaLens logo and “Swipe Up” at the bottom",
-      },
-      {
-        src: "/images/aqualens/web-banner.jpg",
-        ratio: "2795 / 350",
-        wide: true,
-        caption: "Web banner: the same story compressed into a single line",
-        alt: "Wide AquaLens web banner: “Effortless Edits” and “Instant Insights” on either side of a diving swimmer, with the logo and “Click HERE to learn more!” on the right",
-      },
-      {
-        src: "/images/aqualens/palette-and-type.jpg",
-        ratio: "1100 / 998",
-        caption: "From the brand guidelines: colour palette and type",
-        alt: "AquaLens brand guidelines showing the colour palette, Deep Blue #264A98, Fire Red #D92128, Mariana Blue #1C2C58, Shallow Blue #00AEE6 and Surface Blue #73CAE6 with CMYK and RGB values, above the fonts: Bahnschrift as primary and Acumin Variable Concept as secondary",
-      },
-    ],
-  },
-  {
     id: "top-rope-checklist",
     title: "Top Rope Checklist Infographic",
     tint: "#2f5873",
@@ -435,6 +296,64 @@ export const seedProjects = [
     ],
   },
   {
+    id: "aqualens",
+    title: "AquaLens Brand Identity",
+    tint: "#73cae6",
+    bandTitle: "One brand, every format",
+    category: "Branding",
+    context: "Design & Layout course",
+    year: "Fall 2024",
+    role: "Designer",
+    tools: "Illustrator",
+    description:
+      "A brand identity for AquaLens, a swim-analysis app that turns training videos into pacing stats and technique feedback. Logo system, palette, type and guidelines, adapted from a large poster down to a phone screen and a web banner.",
+    brief:
+      "Create an identity for a modern tech startup and keep it consistent across very different sizes and aspect ratios.",
+    process:
+      "The logo mark is a camera aperture whose blades curve like moving water, joining the two halves of the idea: a lens, and the pool.\nThe system has four versions: a horizontal primary combination mark, a stacked secondary mark for tight spaces, an app icon, and a one-colour version.\nThe palette takes its cues from a competition pool: Deep Blue and Fire Red as primaries (the colours of lane ropes), Mariana Blue for text, and Shallow and Surface Blue as secondary colours, each documented in CMYK, RGB and hex. Bahnschrift, a condensed sans, carries headlines and titles; Acumin Variable Concept sets subheadings.\nI applied the identity at three very different sizes: a 20 × 28 in poster, a 1080 × 1920 Instagram story and a wide web banner. Lane-rope stripes, a rippled water pattern and flat swimmer illustrations hold them together.",
+    accessibility:
+      "Text in the identity is set in Mariana Blue, which passes WCAG AA on every light background in the palette (7.3:1 on Surface Blue), and Deep Blue on white reaches 8.4:1. Fire Red is limited to large display type and the logo: it passes on white (5.0:1) but not on Surface Blue (2.7:1).",
+    outcome: "",
+    detailsLabel: "Highlights",
+    details: [
+      "Aperture-meets-water logo mark",
+      "Primary, stacked, app icon and one-colour versions",
+      "5-colour palette in CMYK, RGB and hex",
+      "Bahnschrift + Acumin Variable Concept",
+      "Poster, Instagram story and web banner",
+    ],
+    images: [
+      {
+        src: "/images/aqualens/poster.jpg",
+        ratio: "5 / 7",
+        stage: "#1c2c58",
+        stageInk: "#ffffff",
+        caption: "Poster, 20 × 28 in",
+        alt: "AquaLens poster in three panels separated by lane-rope stripes: a swimmer diving off the blocks beside “Spend less time reviewing videos,” a swimmer over a pacing graph reading “Track your pacing with precise statistics,” and a technique diagram labelling high elbow, kick amplitude, shoulder extension and pointed toes beside a phone showing three steps to use the app",
+      },
+      {
+        src: "/images/aqualens/brand-guidelines.jpg",
+        ratio: "1600 / 2473",
+        caption: "Brand guidelines: logos, colour palette and fonts",
+        alt: "AquaLens brand guidelines sheet. Logos: a horizontal primary combination mark, a stacked secondary mark, an app icon and a one-colour version, built on a circular camera-aperture mark whose blades swirl like water. Colour palette: Deep Blue #264A98 and Fire Red #D92128 as primary colours, Mariana Blue #1C2C58 for text, and Shallow Blue #00AEE6 and Surface Blue #73CAE6 as secondary colours, each with CMYK, RGB and hex values. Fonts: Bahnschrift as primary and Acumin Variable Concept as secondary. Lane-rope stripes divide the sections",
+      },
+      {
+        src: "/images/aqualens/instagram-story.jpg",
+        ratio: "9 / 16",
+        caption: "Instagram story, 1080 × 1920",
+        alt: "AquaLens Instagram story: a swimmer diving across rippled pool water between “Effortless Edits” and “Instant Insights,” with the AquaLens logo and “Swipe Up” at the bottom",
+      },
+      {
+        src: "/images/aqualens/web-banner.jpg",
+        ratio: "2795 / 350",
+        wide: true,
+        place: "band",
+        caption: "Web banner: the same story compressed into a single line",
+        alt: "Wide AquaLens web banner: “Effortless Edits” and “Instant Insights” on either side of a diving swimmer, with the logo and “Click HERE to learn more!” on the right",
+      },
+    ],
+  },
+  {
     id: "print-speak",
     title: "Print Speak Website",
     tint: "#13214f",
@@ -467,9 +386,9 @@ export const seedProjects = [
     links: [{ label: "Visit the live site", href: "https://printspeak.ca/" }],
     images: [
       {
-        src: "/images/print-speak/home-hero.jpg",
-        ratio: "1440 / 760",
-        alt: "PrintSpeak homepage: the navigation bar above a team photo of a dozen students, with a navy panel reading “Where Print Comes Alive: a student-led initiative using NFC and talking labels to make product information accessible to everyone,” lime “Read our blog” and outlined “Meet the team” buttons, and carousel controls with a pause button",
+        src: "/images/print-speak/about-teams.jpg",
+        ratio: "2432 / 1872",
+        alt: "Section of the PrintSpeak About page: “Research & Writing” lists Hilary Nguyen, Research/Writing Director, and Research Associates Nicole Luo, Richard Gao and Melody Bayudan beside a photo of the four of them; below, a photo of six team members sits beside “Creative & Brand,” listing Marva Saqib, Creative Director; Vivien Lin, Brand Associate; Nisma Naveed and Antonia Chen, Creative Associates; Robin Allison, Multimedia Associate; and Mae Cacao, Web Manager. Each section ends with a “Meet” link",
       },
       {
         src: "/images/print-speak/about.jpg",
@@ -574,6 +493,84 @@ export const seedProjects = [
         ratio: "1400 / 1262",
         caption: "The whole Figma file: every page in public and signed-in views, plus components",
         alt: "Overview of the Figma canvas: the full homepage, Upcoming Events, Events with admin controls, an event detail page, Resources in both views, Meet the Team in both views with the Add Member form, and the shared components",
+      },
+    ],
+  },
+  {
+    id: "advocacy-poster",
+    title: "Pull the Thread",
+    tint: "#d8c7a8",
+    bandTitle: "Swipe to unravel it",
+    category: "Typography",
+    context: "Typography course",
+    year: "Fall 2026",
+    role: "Designer",
+    tools: "",
+    description:
+      "A type-only advocacy poster and Instagram carousel exposing mulesing in merino wool, using letterforms instead of imagery.",
+    brief:
+      "Mulesing is a painful procedure done to around 10 million lambs a year in Australia, and merino labels never mention it. Using type alone, make knitters, crocheters and everyday merino buyers, who already read yarn labels, check before they buy.",
+    process:
+      "The concept is “pull the thread.” The yarn ball is built entirely from merino marketing copy (soft, natural, cozy) set on curved paths, so the reassuring language literally forms the product. A repeating “pull the thread” line unwinds from the ball across the page.\nA ball band wraps the yarn with normal product specs (100% Merino Wool, DK | 100g | 230m) beside “MULESED” and “Dye lot no. 10,000,000 lambs a year,” which puts the hidden fact where buyers already look.\nMyriad Pro, a humanist sans, carries the headlines, stats and call to action, because its open counters stay readable at a distance and at phone size. Minion Pro sets the secondary lines, like “What the label does not tell you.” The palette is limited to cream, wool beige, near-black and deep red, with red reserved for the key words.\nThe hierarchy reads in order: the headline (what is this), the ball and band (why care), the call to action in heavy caps (what to do), then the body copy and sources. Everything is flush left on one consistent margin, with generous negative space around the ball.\nThe 5-square Instagram carousel tells the story in sequence: the ball shrinks from square to square as it unravels, and the thread runs off each edge to pull the viewer to the next one.",
+    accessibility:
+      "Body text is near-black on cream (13.8:1), and the deep red used for key words and the call to action passes WCAG AA at every size (6.3:1). The curved decorative type never carries essential information, and every statistic is credited (RSPCA Australia, 2023; FOUR PAWS).",
+    outcome: "The campaign was later extended into an 8-page informational brochure.",
+    detailsLabel: "Highlights",
+    details: [
+      "Type only: no photos or illustration",
+      "Myriad Pro + Minion Pro",
+      "Flush left on one margin",
+      "Palette: cream, wool beige, near-black, deep red",
+      "CTA: Check the label. Find non-mulesed.",
+      "Paired 5-square Instagram carousel",
+    ],
+    images: [
+      {
+        src: "/images/advocacy-poster/hero-yarn-ball.jpg",
+        ratio: "3 / 2",
+        alt: "Detail of the poster's yarn ball: merino marketing phrases like “naturally breathable” and “care from farm to needle” curve around it, under a ball band reading “Merino, 100% Merino Wool, DK | 100g | 230m” beside “MULESED” and “Dye lot no. 10,000,000 Lambs a year,” while a “pull the thread” line unwinds below",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-1.jpg",
+        ratio: "1 / 1",
+        caption: "1 · The hook",
+        alt: "Carousel square 1: “Your yarn has a secret.” with a thread looping into a yarn ball and “Swipe to unravel it”",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-2.jpg",
+        ratio: "1 / 1",
+        caption: "2 · What mulesing is",
+        alt: "Carousel square 2: “Mulesing:” followed by a short explanation of flystrike and cutting skin from a lamb's rear, and “The label does not mention it”",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-3.jpg",
+        ratio: "1 / 1",
+        caption: "3 · The scale",
+        alt: "Carousel square 3: “Every year in Australia: 10,000,000 lambs are mulesed,” noting pain relief is not always given, with source RSPCA Australia (2023)",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-4.jpg",
+        ratio: "1 / 1",
+        caption: "4 · Still happening",
+        alt: "Carousel square 4: “New Zealand was the last to ban it in 2018. Australia still does it,” with a note on breeding smoother-skinned sheep",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-5.jpg",
+        ratio: "1 / 1",
+        caption: "5 · The ask",
+        alt: "Carousel square 5: a green block reading “Choose non-mulesed. Check the label. If it's silent, ask,” then “Look for: Non-Mulesed, RWS | ZQ | NATIVA” as the thread ends in a small yarn ball",
+      },
+      {
+        src: "/images/advocacy-poster/ideation-sketches.jpg",
+        place: "story",
+        caption: "Ideation: a sheep made of yarn, a care tag, a “lamb” repeat with 10M, and the scribbled ball with a MULESED band that became the final",
+        alt: "Four pencil ideation sketches: a sheep whose body is a yarn ball, a care tag with “MULESED” in red, a page of repeated “lamb” with a large red “10M,” and a scribbled yarn ball wrapped in a “MULESED” band",
+      },
+      {
+        src: "/images/advocacy-poster/poster.jpg",
+        ratio: "11 / 17",
+        caption: "Final poster, 11 × 17 in. Reads headline → ball and band → call to action → body and sources",
+        alt: "The full “Pull the Thread” poster: a cream page with the headline in near-black and red, a yarn ball made of curved merino marketing copy wrapped in a label reading “MULESED,” and the call to action “Check the label. Find non-mulesed.” above the body copy and sources",
       },
     ],
   },

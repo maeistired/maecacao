@@ -5,6 +5,13 @@
   align-items: end;
 }
 .hero { margin-block: var(--space-6); }
+.stage {
+  display: flex;
+  justify-content: center;
+  padding: clamp(var(--space-5), 6vw, var(--space-7)) var(--space-4);
+  background: var(--stage);
+}
+.stagePiece { width: 100%; }
 .band {
   display: grid;
   grid-template-columns: repeat(var(--count, 2), minmax(0, 1fr));

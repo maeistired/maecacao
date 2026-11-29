@@ -8,6 +8,8 @@ import s from "./ProjectFeature.module.css";
  * Optional project fields: tint (band colour), bandInk (band text colour), bandTitle,
  * bandColumns (defaults to one column per band image).
  * Optional image fields: caption; wide: true to span the whole band row.
+ * Portrait hero: give it stage (panel colour), and optionally stageInk and width (max width, default 560px),
+ * to show the whole piece centred on a coloured panel instead of a wide crop.
  */
 const defaultPlace = (i, count) => (i === 0 ? "hero" : i === count - 1 && count > 2 ? "aside" : "band");
 
@@ -48,9 +50,19 @@ export default function ProjectFeature({ project, number }) {
         </Stack>
       </div>
 
-      {hero && (
+      {hero && !hero.stage && (
         <div className={s.hero}>
           <Figure {...hero} ratio={hero.ratio ?? "16 / 9"} />
+        </div>
+      )}
+      {hero?.stage && (
+        <div
+          className={`${s.hero} ${s.stage}`}
+          style={{ "--stage": hero.stage, ...(hero.stageInk && { "--ink": hero.stageInk, color: hero.stageInk }) }}
+        >
+          <div className={s.stagePiece} style={{ maxWidth: hero.width ?? "560px" }}>
+            <Figure {...hero} lifted />
+          </div>
         </div>
       )}
 
