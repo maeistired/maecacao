@@ -42,7 +42,12 @@ export default function ProjectSpread({ project, number, reverse = false }) {
             )}
             {links.length > 0 && (
               <Stack gap={2}>
-                {links.map((l) => <TextLink key={l.href} href={l.href}>{l.label}</TextLink>)}
+                {links.map((l) => (
+                  <Stack key={l.href} gap={1}>
+                    <TextLink href={l.href}>{l.label}</TextLink>
+                    {l.note && <Text size="sm">{l.note}</Text>}
+                  </Stack>
+                ))}
               </Stack>
             )}
           </Stack>

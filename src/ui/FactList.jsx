@@ -9,7 +9,9 @@ export default function FactList({ items = [], columns = 1 }) {
       {shown.map((item) => (
         <div key={item.label} className={s.item}>
           <dt className={s.label}>{item.label}</dt>
-          <dd className={s.value}>{item.value}</dd>
+          <dd className={s.value}>
+            {String(item.value).split("\n").map((para, i) => <p key={i}>{para}</p>)}
+          </dd>
         </div>
       ))}
     </dl>

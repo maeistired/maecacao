@@ -93,25 +93,55 @@ export const seedProjects = [
     title: "Dual-Format Portfolio",
     category: "Print Production · Layout",
     context: "Prepress & Print Production course",
-    year: "[YEAR]",
+    year: "Winter 2026",
     role: "Designer & prepress",
-    tools: "InDesign, Illustrator",
+    tools: "InDesign, Illustrator, Acrobat",
     description:
       "A portfolio designed in InDesign and Illustrator in two formats: an interactive PDF for screen and a print-ready edition built to full prepress requirements.",
     brief:
       "Design a portfolio that works both on screen and in print, then prepare the print edition for production.",
     process:
-      "Built one grid and type system in InDesign, with vector assets from Illustrator. The interactive edition adds navigation for reading on screen. The print edition was set up for production with bleed, trim, CMYK colour, preflight and a packaged file for the vendor.\n[ADD: sketches, grid, typefaces, colour decisions]",
-    accessibility: "[ADD: e.g. reading order, bookmarks or tagging in the interactive PDF, contrast and minimum type size]",
-    outcome:
-      "Two editions from one design system: an interactive PDF for screens and a print-ready file packaged for the vendor.",
-    details: ["Bleed, trim & CMYK setup", "Preflight & file packaging", "Interactive PDF navigation"],
-    links: [{ label: "View interactive PDF", href: "" }], // [ADD: PDF URL]
+      "The portfolio presents my AMACSS work: branding, website, marketing and email templates.\nLaid out the pages on a two-column grid in InDesign. The look is inspired by a computer screen: IBM Plex Sans and Inter for text, Roboto Mono for a code-like feel, and Anton for display type.\nThe print edition was built in CMYK, with an 8 × 10 in trim and 0.125 in bleed. I preflighted it in InDesign and Acrobat, checked a laser-printed hard-copy proof, and packaged the Illustrator cover and InDesign inner pages as separate files.\nFor the screen edition, I converted a copy to RGB and added clickable contents, buttons, hyperlinks, page transitions and a QR code.",
+    accessibility:
+      "The interactive PDF has its language set, bookmarks that mirror the contents page, real selectable text with embedded fonts, and previous / home / next buttons on every page. Body text is set at 9 pt or larger. For the web version, I added a document title and screen-reader labels to all 22 buttons.",
+    outcome: "",
+    detailsLabel: "Print specs",
+    details: [
+      "Trim 8 × 10 in, 0.125 in bleed",
+      "CMYK for print, RGB copy for screen",
+      "Preflighted in InDesign & Acrobat",
+      "Packaged: Illustrator cover + InDesign inner pages",
+      "Printed on a Ricoh Pro C7210X with clear varnish, wire-bound",
+      "Also printed off campus with foil embellishments",
+    ],
+    links: [
+      {
+        label: "View interactive PDF",
+        href: "/files/mae-cacao-interactive-portfolio.pdf",
+        note: "The website and QR code on the About Me page link to my previous site. My current site is maecacao.ca.",
+      },
+    ],
     images: [
-      { src: "", alt: "The printed edition of the Dual-Format Portfolio, photographed" },
-      { src: "", alt: "Two-page spread layouts from the Dual-Format Portfolio" },
-      { src: "", alt: "Screenshot of the interactive PDF edition and its navigation" },
-      { src: "", alt: "InDesign file showing the bleed and trim guides around a spread" },
+      {
+        src: "/images/dual-format-portfolio/printed-booklet-and-cover.jpg",
+        alt: "The printed portfolio: a wire-bound booklet open to the AMACSS Branding page, beside the lavender cover with keyboard keycaps spelling MAE resting on it",
+      },
+      {
+        src: "/images/dual-format-portfolio/printed-cover.jpg",
+        alt: "Printed cover: a retro computer window on a lavender background with topographic line patterns, reading “hi! i'm MAE, welcome to my portfolio!” in keycap letters",
+      },
+      {
+        src: "/images/dual-format-portfolio/printed-branding-page.jpg",
+        alt: "Wire-bound inside page on AMACSS Branding, showing primary and secondary logos, submark, profile icons, patterns, slogan, fonts and colour palette",
+      },
+      {
+        src: "/images/dual-format-portfolio/interactive-contents.jpg",
+        alt: "Contents page of the interactive PDF, “Mae's Documents”, with clickable entries for the AMACSS project sections and About Me",
+      },
+      {
+        src: "/images/dual-format-portfolio/print-file-crop-marks.jpg",
+        alt: "Close-up of the print-ready PDF's top-left corner: crop marks show the trim line, and the page background extends 0.125 in past it into the bleed",
+      },
     ],
   },
   {
