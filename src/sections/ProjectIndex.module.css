@@ -1,0 +1,49 @@
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.row { position: relative; border-bottom: 1px solid var(--line); }
+.link {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 220px 100px;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: 20px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.num { font: 400 26px var(--font-display); }
+.title { font: 400 clamp(24px, 2.6vw, 34px)/1.15 var(--font-serif); transition: color 0.2s; }
+.meta { font-size: 13px; color: var(--muted); transition: opacity 0.2s; }
+.year { text-align: right; }
+
+/* Preview image floats over the category/term columns of the active row. */
+.thumb {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  z-index: 2;
+  width: 240px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.22);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.96);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.row:hover .title, .row:focus-within .title { color: var(--accent); }
+.row:hover .thumb, .row:focus-within .thumb { opacity: 1; transform: translateY(-50%) scale(1); }
+.row:hover .meta, .row:focus-within .meta { opacity: 0; }
+
+@media (max-width: 1100px) {
+  .link { grid-template-columns: 52px minmax(0, 1fr) 100px; }
+  .meta:not(.year) { display: none; }
+}
+@media (max-width: 720px), (hover: none) {
+  .thumb { display: none; }
+  .row:hover .meta, .row:focus-within .meta { opacity: 1; }
+}
+@media (max-width: 720px) {
+  .link { grid-template-columns: 40px minmax(0, 1fr); gap: 4px var(--space-3); padding: 16px 0; }
+  .num { font-size: 20px; }
+  .meta:not(.year) { display: block; grid-column: 2; }
+  .year { grid-column: 2; text-align: left; }
+}

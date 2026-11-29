@@ -1,4 +1,5 @@
 import { Page, Heading, Eyebrow, Text, BulletList, TextLink, Numeral, Stack, FactList, Bleed, Figure } from "../ui";
+import { partId } from "../features/navigation";
 import s from "./ProjectFeature.module.css";
 
 /**
@@ -67,7 +68,7 @@ export default function ProjectFeature({ project, number }) {
       )}
 
       {band.length > 0 && (
-        <Bleed tint={project.tint} ink={project.bandInk}>
+        <Bleed id={partId(project.id, "work")} tint={project.tint} ink={project.bandInk}>
           <Stack gap={5}>
             {project.bandTitle && <Heading as="h3" size="md">{project.bandTitle}</Heading>}
             <div className={s.band} style={{ "--count": project.bandColumns ?? (band.filter((item) => !item.wide).length || 1) }}>
@@ -90,10 +91,10 @@ export default function ProjectFeature({ project, number }) {
         <Stack gap={5}>
           <FactList
             items={[
-              { label: "Brief", value: project.brief },
-              { label: "Process", value: project.process },
-              { label: "Accessibility", value: project.accessibility },
-              { label: "Outcome", value: project.outcome },
+              { id: partId(project.id, "brief"), label: "Brief", value: project.brief },
+              { id: partId(project.id, "process"), label: "Process", value: project.process },
+              { id: partId(project.id, "accessibility"), label: "Accessibility", value: project.accessibility },
+              { id: partId(project.id, "outcome"), label: "Outcome", value: project.outcome },
             ]}
             columns={1}
           />

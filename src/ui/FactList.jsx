@@ -7,7 +7,7 @@ export default function FactList({ items = [], columns = 1 }) {
   return (
     <dl className={s.list} style={{ "--cols": columns }}>
       {shown.map((item) => (
-        <div key={item.label} className={s.item}>
+        <div key={item.label} id={item.id} className={s.item}>
           <dt className={s.label}>{item.label}</dt>
           <dd className={s.value}>
             {String(item.value).split("\n").map((para, i) => <p key={i}>{para}</p>)}

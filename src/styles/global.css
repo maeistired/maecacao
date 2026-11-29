@@ -4,6 +4,7 @@
 
 body {
   margin: 0;
+  padding-left: var(--sidebar);
   overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
@@ -50,3 +51,8 @@ a { color: inherit; }
 }
 
 html { scroll-behavior: smooth; }
+
+/* Keep jump targets clear of the phone top bar. */
+@media (max-width: 900px) {
+  [id] { scroll-margin-top: 64px; }
+}

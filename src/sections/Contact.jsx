@@ -10,7 +10,7 @@ const Line = ({ label, href, children }) => (
 /** Empty contact fields are not shown. */
 export default function Contact({ profile }) {
   return (
-    <Page label="Contact" meta={profile.location}>
+    <Page id="contact" label="Contact" meta={profile.location}>
       <Grid columns={2} gap={6} align="end">
         <Stack gap={1}>
           <Heading size="lg" accent={<>Thank<span className="sr-only"> you</span></>} />

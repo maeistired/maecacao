@@ -3,7 +3,7 @@ import { Page, Heading, Text, Grid, Stack, FactList } from "../ui";
 /** Statement + practices. items: [{ title, text }] */
 export default function Approach({ title, accent, statement, items = [] }) {
   return (
-    <Page label="Approach">
+    <Page id="approach" label="Approach">
       <Grid columns={2} gap={6}>
         <Stack gap={4}>
           <Heading variant="serif" accent={accent}>{title}</Heading>

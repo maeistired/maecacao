@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { Hero, Approach, IndexSection, ProjectGrid, ProjectFeature, Skills, Contact } from "./sections";
+import { useMemo, useState } from "react";
+import { Hero, Approach, ProjectIndex, ProjectFeature, Skills, Contact, SiteNav } from "./sections";
 import { useProjects, ProjectManager } from "./features/projects";
+import { buildOutline, useActiveSection, useHideOnScroll } from "./features/navigation";
 import { Button } from "./ui";
 import { profile, approach, skills, seedProjects } from "./data/portfolio";
 
@@ -11,17 +12,21 @@ export default function App() {
   const store = useProjects(seedProjects);
   const [editorOpen, setEditorOpen] = useState(false);
   const projects = EDITABLE ? store.projects : seedProjects;
+  const outline = useMemo(() => buildOutline(projects), [projects]);
+  const sectionIds = useMemo(
+    () => ["about", "work", ...outline.flatMap((p) => p.parts.map((part) => part.id)), "approach", "skills", "contact"],
+    [outline]
+  );
+  const active = useActiveSection(sectionIds);
+  const barHidden = useHideOnScroll();
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      <SiteNav profile={profile} outline={outline} active={active} hidden={barHidden} />
       <main id="main">
         <Hero profile={profile} />
-        <IndexSection
-          title="Contents"
-          items={projects.map((p) => ({ title: p.title, subtitle: p.category, href: `#${p.id}` }))}
-        />
-        <ProjectGrid projects={projects} intro="Selected projects in print production, typography, layout, branding and accessible web design." />
+        <ProjectIndex projects={projects} intro="Selected projects in print production, typography, layout, branding and accessible web design." />
         {projects.map((p, i) => (
           <ProjectFeature key={p.id} project={p} number={i + 1} />
         ))}

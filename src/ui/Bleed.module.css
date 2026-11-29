@@ -1,6 +1,7 @@
 .bleed {
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
+  /* full width of the content column (the window minus the sidebar) */
+  width: calc(100vw - var(--sidebar));
+  margin-inline: calc(50% - (100vw - var(--sidebar)) / 2);
   padding-block: var(--space-7);
   background: var(--tint, transparent);
 }

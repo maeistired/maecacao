@@ -3,7 +3,7 @@ import s from "./Hero.module.css";
 
 export default function Hero({ profile }) {
   return (
-    <Page label={profile.role} meta={profile.availability}>
+    <Page id="about" label={profile.role} meta={profile.availability}>
       <Wordmark aria-hidden="true">Portfolio</Wordmark>
       <div className={s.body}>
         <Stack gap={3}>

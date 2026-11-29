@@ -23,8 +23,12 @@
 
   --page-width: 1200px;
   --page-pad: 40px;
+  --sidebar: 280px; /* site navigation; 0 on phones, where it becomes a top bar */
 }
 
+@media (max-width: 900px) {
+  :root { --sidebar: 0px; }
+}
 @media (max-width: 720px) {
   :root { --page-pad: 20px; }
 }
