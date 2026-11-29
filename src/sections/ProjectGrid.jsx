@@ -9,7 +9,7 @@ export default function ProjectGrid({ projects = [], intro }) {
           <Heading variant="serif" accent="Work">Selected</Heading>
           {intro && <Text size="sm">{intro}</Text>}
         </Grid>
-        <Grid columns={4} gap={4}>
+        <Grid columns={3} gap={4}>
           {projects.map((p, i) => (
             <ProjectCard
               key={p.id}

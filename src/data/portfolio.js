@@ -20,10 +20,11 @@ export const profile = {
     "I'm a Graphic Communications Management student (BTech, Computer Science minor) at Toronto Metropolitan University, graduating in 2028. I use clean typography, balanced layouts and disciplined grids for visual storytelling, from print-ready files to social media graphics and websites, and I build accessibility (WCAG / AODA) into every project.",
   photo: "",
   photoAlt: "Portrait of Mae Cacao",
-  email: "", // [ADD: email]
+  email: "maecacao702@gmail.com",
   phone: "",
   website: "maecacao.ca",
-  linkedin: "", // [ADD: LinkedIn URL, optional]
+  linkedin: "linkedin.com/in/maecacao",
+  instagram: "", // [ADD: Instagram handle, without the @]
   location: "Toronto, ON",
 };
 
@@ -75,104 +76,125 @@ export const skills = [
 ];
 
 /**
- * Projects in priority order. These are the seed; the local editor (npm run dev)
- * can change them, then "Copy JSON" and paste back here to publish.
+ * Projects, ordered by relevance to a graphic design co-op:
+ * print, layout, typography and brand first; web last.
  *
- * images: [{ src, alt }]. Put files in /public/images and use "/images/name.jpg".
+ * images: media shown in the case study. The first one is the cover.
+ *   Image: { src, alt }
+ *   Video: { type: "video", src, captions, alt }   captions = a .vtt file
+ * Put files in /public/images/<project id>/ and set src to "/images/<project id>/<file>".
+ * Slots with an empty src show as grey placeholders.
+ *
+ * links: buttons under the highlights. Links with an empty href are hidden.
  */
 export const seedProjects = [
   {
     id: "dual-format-portfolio",
     title: "Dual-Format Portfolio",
-    category: "Print production",
+    category: "Print Production · Layout",
     context: "Prepress & Print Production course",
-    year: "", // [ADD: term / year]
+    year: "[YEAR]",
     role: "Designer & prepress",
     tools: "InDesign, Illustrator",
     description:
-      "One portfolio in two editions: an interactive PDF for screens, and a print-ready edition built to prepress requirements.",
+      "A portfolio designed in InDesign and Illustrator in two formats: an interactive PDF for screen and a print-ready edition built to full prepress requirements.",
     brief:
       "Design a portfolio that works both on screen and in print, then prepare the print edition for production.",
     process:
       "Built one grid and type system in InDesign, with vector assets from Illustrator. The interactive edition adds navigation for reading on screen. The print edition was set up for production with bleed, trim, CMYK colour, preflight and a packaged file for the vendor.\n[ADD: sketches, grid, typefaces, colour decisions]",
     accessibility: "[ADD: e.g. reading order, bookmarks or tagging in the interactive PDF, contrast and minimum type size]",
-    outcome: "Two editions from one design system: an interactive PDF for screens and a print-ready file packaged for the vendor.\n[ADD: printed result]",
-    detailsLabel: "Print specs",
-    details: [
-      "Trim size: [ADD]",
-      "Bleed: [ADD]",
-      "Colour: CMYK",
-      "Preflight: [ADD profile]",
-      "Packaged for vendor: [ADD contents]",
+    outcome:
+      "Two editions from one design system: an interactive PDF for screens and a print-ready file packaged for the vendor.",
+    details: ["Bleed, trim & CMYK setup", "Preflight & file packaging", "Interactive PDF navigation"],
+    links: [{ label: "View interactive PDF", href: "" }], // [ADD: PDF URL]
+    images: [
+      { src: "", alt: "The printed edition of the Dual-Format Portfolio, photographed" },
+      { src: "", alt: "Two-page spread layouts from the Dual-Format Portfolio" },
+      { src: "", alt: "Screenshot of the interactive PDF edition and its navigation" },
+      { src: "", alt: "InDesign file showing the bleed and trim guides around a spread" },
     ],
-    images: [], // [ADD: interactive PDF screens, print edition photos, spec sheet]
   },
   {
-    id: "type-advocacy-poster",
-    title: "Type-Driven Advocacy Poster",
+    id: "advocacy-poster",
+    title: "Advocacy Poster",
     category: "Typography",
     context: "Typography course",
-    year: "",
+    year: "[YEAR]",
     role: "Designer",
     tools: "[ADD]",
     description:
-      "An advocacy poster about [ADD: cause] that delivers its message through letterforms instead of imagery.",
+      "A type-driven poster that uses letterforms instead of imagery to advocate for a message I care about.",
     brief: "Communicate a message I care about using type alone, with no photography or illustration.",
     process:
-      "Hierarchy built through scale, weight and spacing on a structured grid, so the message reads in the right order.\n[ADD: grid structure, typefaces and why you chose them]",
+      "Hierarchy built through scale, weight and spacing on a structured grid, so the message reads in the right order.\n[ADD: the message, grid structure, typefaces and why you chose them]",
     accessibility: "[ADD: e.g. contrast, legibility at a distance, message readable without colour]",
     outcome: "[ADD]",
-    detailsLabel: "Type & grid",
-    details: ["Typefaces: [ADD]", "Grid: [ADD]", "Format: [ADD]"],
-    images: [], // [ADD: final poster, grid overlay, hierarchy breakdown]
+    details: ["Typographic hierarchy", "Grid structure", "Visual storytelling with type alone"],
+    images: [
+      { src: "", alt: "The final advocacy poster, built entirely from type" },
+      { src: "", alt: "The advocacy poster with its grid overlay visible" },
+      { src: "", alt: "Early sketches and type studies for the advocacy poster" },
+    ],
   },
   {
-    id: "infographic",
-    title: "Infographic",
-    category: "Layout",
-    context: "Design & Layout course",
-    year: "",
-    role: "Designer",
-    tools: "[ADD]",
-    description: "Turns complex information about [ADD: topic] into a clean, cohesive layout.",
-    brief: "Make complex information quick to scan and easy to understand.",
-    process:
-      "Organised the content into a clear hierarchy on a grid, with a consistent colour palette and type system tying the sections together.\n[ADD: sketches, grid, type and colour decisions]",
-    accessibility: "[ADD]",
-    outcome: "[ADD]",
-    detailsLabel: "Highlights",
-    details: [],
-    images: [],
-  },
-  {
-    id: "brand-identity",
-    title: "Brand Identity & Guidelines",
+    id: "aqualens",
+    title: "AquaLens Brand Identity",
     category: "Branding",
     context: "Design & Layout course",
-    year: "",
+    year: "[YEAR]",
     role: "Designer",
     tools: "[ADD]",
     description:
-      "A brand identity for [ADD: brand] with brand guidelines and assets adapted across platform sizes and aspect ratios.",
-    brief: "[ADD]",
+      "A brand identity for a modern tech startup: logo, colour palette, typography, and brand guidelines, adapted across platform sizes and aspect ratios.",
+    brief: "Create an identity for a modern tech startup that stays consistent across every platform size and aspect ratio.",
     process:
-      "Defined the logo, colour palette and typography, documented them in brand guidelines, then adapted the assets to each platform's size and aspect ratio.\n[ADD: sketches and key decisions]",
+      "Defined the logo, colour palette and type pairing, documented them in brand guidelines, then adapted the assets to each platform's size and aspect ratio.\n[ADD: sketches and key decisions]",
     accessibility: "[ADD]",
     outcome: "[ADD]",
-    detailsLabel: "Deliverables",
-    details: ["Logo", "Colour palette", "Typography", "Brand guidelines", "Assets in multiple aspect ratios"],
-    images: [],
+    details: [
+      "Logo system",
+      "Colour palette & type pairing",
+      "Brand guidelines",
+      "Assets resized for multiple platforms",
+    ],
+    images: [
+      { src: "", alt: "The AquaLens logo" },
+      { src: "", alt: "Spreads from the AquaLens brand guidelines" },
+      { src: "", alt: "AquaLens brand assets shown at different sizes and aspect ratios" },
+    ],
+  },
+  {
+    id: "top-rope-checklist",
+    title: "Top Rope Checklist Infographic",
+    category: "Information Design · Layout",
+    context: "Design & Layout course",
+    year: "[YEAR]",
+    role: "Designer",
+    tools: "[ADD]",
+    description:
+      "An infographic that turns rock-climbing safety checks and gear requirements into a clear, scannable layout.",
+    brief: "Turn rock-climbing safety checks and gear requirements into something a climber can scan quickly.",
+    process:
+      "Organised the content into a clear visual hierarchy on a grid, with an icon and illustration system tying the sections together.\n[ADD: sketches, grid, type and colour decisions]",
+    accessibility: "[ADD]",
+    outcome: "[ADD]",
+    details: ["Complex info made readable", "Visual hierarchy", "Icon / illustration system"],
+    images: [
+      { src: "", alt: "The full Top Rope Checklist infographic covering climbing safety checks and gear requirements" },
+      { src: "", alt: "Close-up of the infographic's safety-check steps" },
+      { src: "", alt: "Close-up of the infographic's gear requirements and icons" },
+    ],
   },
   {
     id: "amacss",
-    title: "AMACSS Brand System",
-    category: "Branding · Social media",
+    title: "AMACSS Brand & Campaigns",
+    category: "Brand · Marketing Collateral · Social Video",
     context: "AMACSS, University of Toronto Scarborough",
-    year: "Sept 2025 – Aug 2026",
+    year: "2025–2026",
     role: "Director of Marketing & Technology",
     tools: "Illustrator, Figma, Canva, CapCut",
     description:
-      "Refined the visual identity, wrote the first brand guidelines, and used them to market weekly events and a flagship event with 500 attendees.",
+      "As Director of Marketing & Technology for a university student association, I refined its visual identity, wrote its first brand guidelines, and designed posters, event collateral, and short-form video for weekly events and a 500-attendee flagship event.",
     brief:
       "AMACSS had no written brand guidelines. Weekly event marketing needed a system that would keep it consistent.",
     process:
@@ -180,50 +202,64 @@ export const seedProjects = [
     accessibility: "Subtitles on short-form video.\n[ADD: e.g. contrast checks in the palette, alt text on posts]",
     outcome:
       "The association's first brand guidelines, plus collateral for weekly events and a flagship event with 500 attendees.",
-    detailsLabel: "Deliverables",
     details: [
-      "Brand guidelines: logo, colour, typography, tone of voice",
-      "Social media templates",
-      "Brand vectors & illustrations",
-      "Posters & marketing collateral",
-      "Short-form video with subtitles & simple animations",
+      "Brand guidelines (logo, colour, type, tone of voice)",
+      "Illustrator vectors & illustrations",
+      "Posters & social templates (Figma, Canva)",
+      "CapCut video with subtitles & simple animation",
     ],
-    images: [],
+    images: [
+      { src: "", alt: "Pages from the AMACSS brand guidelines" },
+      { src: "", alt: "A series of AMACSS event posters" },
+      { src: "", alt: "Grid of AMACSS Instagram posts made from the social media templates" },
+      { type: "video", src: "", captions: "", alt: "Short-form AMACSS event video with captions" },
+    ],
   },
   {
     id: "print-speak",
     title: "Print Speak Website",
-    category: "Web design",
+    category: "Web Design · Accessibility",
     context: "Project Management course",
-    year: "",
+    year: "2026",
     role: "Website Manager",
     tools: "Figma, HTML / CSS",
     description:
-      "A 5-page website for Print Speak, a brand a 12-person team ran for one semester with a focus on accessibility.",
+      "Designed and built a 5-page website for a 12-person team project, applying its brand guidelines and WCAG / AODA accessibility standards.",
     brief: "Create the brand's website, following its brand guidelines and meeting accessibility standards.",
     process:
       "Designed the five pages in Figma using the brand guidelines for layout, typography and colour palette, then built the site in HTML/CSS.",
     accessibility: "Applied WCAG / AODA practices: alt text, responsive images and metadata.",
-    outcome: "A 5-page site, designed and built to the brand guidelines and WCAG / AODA practices.\n[ADD: link]",
-    detailsLabel: "Highlights",
-    details: ["5 pages", "Designed in Figma, built in HTML/CSS", "Alt text, responsive images, metadata"],
-    images: [],
+    outcome: "A 5-page site, designed and built to the brand guidelines and WCAG / AODA practices.",
+    details: [
+      "Figma design → HTML/CSS build",
+      "Brand-consistent layout & type",
+      "Alt text, responsive images, metadata",
+    ],
+    links: [{ label: "Visit live site", href: "" }], // [ADD: site URL]
+    images: [
+      { src: "", alt: "Figma frames for the Print Speak website pages" },
+      { src: "", alt: "The live Print Speak website on desktop" },
+      { src: "", alt: "The live Print Speak website on mobile" },
+    ],
   },
   {
-    id: "mta-prototype",
-    title: "MTA Website Prototype",
-    category: "Web design",
+    id: "mta-redesign",
+    title: "MTA Website Redesign",
+    category: "UI Design",
     context: "MTA, University of Toronto Scarborough",
-    year: "",
+    year: "2025",
     role: "Front End Web Designer",
     tools: "Figma",
-    description: "An interactive Figma prototype for the full website.",
+    description:
+      "An interactive Figma prototype for a student association's full website, covering layout, navigation, and visual style for its Home, Events, Resources, and Team pages.",
     brief: "[ADD]",
     process: "[ADD: layout grid, components, type and colour]",
     accessibility: "[ADD]",
     outcome: "An interactive prototype covering the full site.",
-    detailsLabel: "Pages",
-    details: ["Home", "Events", "Resources", "Team"],
-    images: [],
+    details: ["Interactive prototype", "Navigation & page structure", "Visual style system"],
+    images: [
+      { src: "", alt: "Page mockups for the MTA website: Home, Events, Resources and Team" },
+      { src: "", alt: "The MTA prototype flow in Figma, showing how the pages connect" },
+    ],
   },
 ];

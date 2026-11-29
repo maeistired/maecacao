@@ -1,4 +1,12 @@
-import { Page, Heading, Eyebrow, Text, BulletList, ImageFrame, Numeral, Stack, FactList } from "../ui";
+import { Page, Heading, Eyebrow, Text, BulletList, ImageFrame, VideoFrame, TextLink, Numeral, Stack, FactList } from "../ui";
+
+/** media item: { src, alt } for images, { type: "video", src, captions, alt } for video. */
+const Media = ({ item, ratio }) =>
+  item?.type === "video" ? (
+    <VideoFrame src={item.src} captions={item.captions} title={item.alt} />
+  ) : (
+    <ImageFrame src={item?.src} alt={item?.alt} ratio={ratio} />
+  );
 import s from "./ProjectSpread.module.css";
 
 /**
@@ -7,6 +15,7 @@ import s from "./ProjectSpread.module.css";
  */
 export default function ProjectSpread({ project, number, reverse = false }) {
   const [lead, ...rest] = project.images;
+  const links = (project.links ?? []).filter((l) => l.href);
   return (
     <Page id={project.id} label={project.category} meta={project.year}>
       <Stack gap={6}>
@@ -31,13 +40,18 @@ export default function ProjectSpread({ project, number, reverse = false }) {
                 <BulletList items={project.details} />
               </Stack>
             )}
+            {links.length > 0 && (
+              <Stack gap={2}>
+                {links.map((l) => <TextLink key={l.href} href={l.href}>{l.label}</TextLink>)}
+              </Stack>
+            )}
           </Stack>
           <div className={s.collage}>
             <div className={s.lead}>
-              <ImageFrame src={lead?.src} alt={lead?.alt} ratio="4 / 3" />
+              <Media item={lead} ratio="4 / 3" />
             </div>
-            {rest.slice(0, 4).map((img, i) => (
-              <ImageFrame key={i} src={img.src} alt={img.alt} ratio="1 / 1" />
+            {rest.slice(0, 4).map((item, i) => (
+              <Media key={i} item={item} ratio="1 / 1" />
             ))}
           </div>
         </div>

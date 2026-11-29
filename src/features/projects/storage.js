@@ -1,4 +1,4 @@
-const KEY = "portfolio.projects.v2";
+const KEY = "portfolio.projects.v3";
 
 /** Fill missing fields and upgrade plain-string images to { src, alt }. */
 export function normalize(project) {

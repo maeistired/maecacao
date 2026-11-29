@@ -6,7 +6,7 @@ export default function ProjectCard({ number, title, category, image, href }) {
   const Wrapper = href ? "a" : "div";
   return (
     <Wrapper className={s.card} href={href}>
-      <ImageFrame src={image?.src} alt={image?.alt} ratio="1 / 1" />
+      <ImageFrame src={image?.src} alt="" ratio="4 / 3" />
       <div className={s.caption}>
         <Numeral value={number} />
         <div>

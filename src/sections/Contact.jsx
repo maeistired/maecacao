@@ -19,8 +19,9 @@ export default function Contact({ profile }) {
         <Stack gap={3}>
           {profile.email && <Line label="E-mail" href={`mailto:${profile.email}`}>{profile.email}</Line>}
           {profile.phone && <Line label="Phone" href={`tel:${profile.phone}`}>{profile.phone}</Line>}
+          {profile.linkedin && <Line label="LinkedIn" href={`https://${profile.linkedin}`}>{profile.linkedin}</Line>}
+          {profile.instagram && <Line label="Instagram" href={`https://instagram.com/${profile.instagram}`}>@{profile.instagram}</Line>}
           {profile.website && <Line label="Web" href={`https://${profile.website}`}>{profile.website}</Line>}
-          {profile.linkedin && <Line label="LinkedIn" href={profile.linkedin}>{profile.linkedin.replace(/^https?:\/\/(www\.)?/, "")}</Line>}
         </Stack>
       </Grid>
     </Page>
