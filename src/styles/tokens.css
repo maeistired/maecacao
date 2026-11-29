@@ -1,0 +1,30 @@
+/* Swap these to re-theme everything (e.g. --accent: #c8664a for terracotta). */
+:root {
+  --bg: #f4f1ec;
+  --surface: #ffffff;
+  --ink: #161616;
+  --muted: #6e6a64;
+  --line: #d9d4cc;
+  --placeholder: #dcd8d1;
+  --accent: #d9341f;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Mrs Saint Delafield", cursive;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+
+  --page-width: 1200px;
+  --page-pad: 40px;
+}
+
+@media (max-width: 720px) {
+  :root { --page-pad: 20px; }
+}

@@ -1,0 +1,5 @@
+.text { max-width: 60ch; white-space: pre-line; }
+.muted { color: var(--muted); }
+.sm { font-size: 13px; }
+.md { font-size: 15px; }
+.lg { font-size: 22px; font-family: var(--font-serif); line-height: 1.35; color: var(--ink); }

@@ -1,0 +1,21 @@
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100vw);
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  transform: translateX(100%);
+  transition: transform 200ms ease;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+.open { transform: none; box-shadow: -24px 0 48px rgb(0 0 0 / 0.06); }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.body { flex: 1; overflow-y: auto; padding: var(--space-4); }

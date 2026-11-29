@@ -1,0 +1,4 @@
+.numeral { font-family: var(--font-serif); color: var(--accent); line-height: 1; }
+.sm { font-size: 22px; }
+.md { font-size: 32px; }
+.lg { font-size: clamp(56px, 8vw, 96px); font-family: var(--font-sans); color: var(--ink); font-weight: 500; }

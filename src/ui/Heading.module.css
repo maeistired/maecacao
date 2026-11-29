@@ -1,0 +1,10 @@
+.heading { font-weight: 500; line-height: 1.02; }
+.line { display: block; }
+.accent { color: var(--accent); }
+
+.sans { font-family: var(--font-sans); letter-spacing: -0.02em; }
+.serif { font-family: var(--font-serif); text-transform: uppercase; font-weight: 400; }
+
+.sm { font-size: 24px; }
+.md { font-size: clamp(28px, 4vw, 44px); }
+.lg { font-size: clamp(40px, 6vw, 72px); }

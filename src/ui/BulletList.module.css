@@ -1,0 +1,12 @@
+.list { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
+.item { position: relative; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}

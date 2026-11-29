@@ -1,0 +1,16 @@
+.button {
+  cursor: pointer;
+  border: 1px solid transparent;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: none;
+}
+.button:disabled { opacity: 0.35; cursor: default; }
+.solid { background: var(--ink); color: var(--bg); }
+.ghost { border-color: var(--line); }
+.ghost:hover:not(:disabled) { border-color: var(--ink); }
+.link { padding: 4px 6px; color: var(--muted); }
+.link:hover:not(:disabled) { color: var(--accent); }

@@ -1,0 +1,19 @@
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+  margin-top: var(--space-5);
+}
+.portrait { position: relative; max-width: 420px; justify-self: end; width: 100%; }
+.disc {
+  position: absolute;
+  inset: 8% -8% -8% 8%;
+  border-radius: 50%;
+  background: var(--accent);
+  z-index: -1;
+}
+@media (max-width: 720px) {
+  .body { grid-template-columns: 1fr; }
+  .portrait { justify-self: center; width: 88%; }
+}

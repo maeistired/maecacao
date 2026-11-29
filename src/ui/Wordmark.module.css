@@ -1,0 +1,9 @@
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  /* sized so the word spans the page width (content width / word width in em) */
+  font-size: calc((min(100vw, var(--page-width)) - 2 * var(--page-pad)) / 3.8);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
