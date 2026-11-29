@@ -1,0 +1,29 @@
+.intro {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-6);
+  align-items: end;
+}
+.hero { margin-block: var(--space-6); }
+.band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+/* Stagger alternate pieces so the pair reads as objects laid on a table, not a grid of thumbnails. */
+.band > :nth-child(even) { margin-top: var(--space-7); }
+.story {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-6);
+  align-items: start;
+  margin-top: var(--space-7);
+}
+.solo { grid-template-columns: minmax(0, 760px); }
+.aside { position: sticky; top: var(--space-5); }
+@media (max-width: 720px) {
+  .intro, .story { grid-template-columns: 1fr; }
+  .band > :nth-child(even) { margin-top: 0; }
+  .aside { position: static; }
+}

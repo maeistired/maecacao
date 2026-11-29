@@ -8,8 +8,8 @@ export function useProjects(seed) {
   const [saveFailed, setSaveFailed] = useState(false);
 
   useEffect(() => {
-    setSaveFailed(!saveProjects(projects));
-  }, [projects]);
+    setSaveFailed(!saveProjects(projects, seed));
+  }, [projects, seed]);
 
   const add = (data) => setProjects((list) => [...list, { ...data, id: newId() }]);
 

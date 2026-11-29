@@ -1,0 +1,14 @@
+.bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding-block: var(--space-7);
+  background: var(--tint, transparent);
+}
+.inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding-inline: var(--page-pad);
+}
+@media (max-width: 720px) {
+  .bleed { padding-block: var(--space-6); }
+}

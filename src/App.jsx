@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Hero, Approach, IndexSection, ProjectGrid, ProjectSpread, Skills, Contact } from "./sections";
+import { Hero, Approach, IndexSection, ProjectGrid, ProjectSpread, ProjectFeature, Skills, Contact } from "./sections";
 import { useProjects, ProjectManager } from "./features/projects";
 import { Button } from "./ui";
 import { profile, approach, skills, seedProjects } from "./data/portfolio";
@@ -23,7 +23,11 @@ export default function App() {
         />
         <ProjectGrid projects={projects} intro="Selected projects in print production, typography, layout, branding and accessible web design." />
         {projects.map((p, i) => (
-          <ProjectSpread key={p.id} project={p} number={i + 1} reverse={i % 2 === 1} />
+          p.layout === "feature" ? (
+            <ProjectFeature key={p.id} project={p} number={i + 1} />
+          ) : (
+            <ProjectSpread key={p.id} project={p} number={i + 1} reverse={i % 2 === 1} />
+          )
         ))}
         <Approach {...approach} />
         <Skills groups={skills} />

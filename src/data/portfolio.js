@@ -91,6 +91,9 @@ export const seedProjects = [
   {
     id: "dual-format-portfolio",
     title: "Dual-Format Portfolio",
+    layout: "feature",
+    tint: "#c4c1cf",
+    bandTitle: "One layout, two formats",
     category: "Print Production · Layout",
     context: "Prepress & Print Production course",
     year: "Winter 2026",
@@ -124,23 +127,26 @@ export const seedProjects = [
     images: [
       {
         src: "/images/dual-format-portfolio/printed-booklet-and-cover.jpg",
+        ratio: "3 / 2",
         alt: "The printed portfolio: a wire-bound booklet open to the AMACSS Branding page, beside the lavender cover with keyboard keycaps spelling MAE resting on it",
       },
       {
         src: "/images/dual-format-portfolio/printed-cover.jpg",
+        ratio: "4 / 5",
+        caption: "Print: CMYK, 8 × 10 in, Ricoh Pro C7210X with clear varnish",
         alt: "Printed cover: a retro computer window on a lavender background with topographic line patterns, reading “hi! i'm MAE, welcome to my portfolio!” in keycap letters",
       },
       {
-        src: "/images/dual-format-portfolio/printed-branding-page.jpg",
-        alt: "Wire-bound inside page on AMACSS Branding, showing primary and secondary logos, submark, profile icons, patterns, slogan, fonts and colour palette",
+        src: "/images/dual-format-portfolio/interactive-cover.jpg",
+        ratio: "4 / 5",
+        caption: "Screen: RGB interactive PDF with clickable navigation",
+        alt: "The same cover in the interactive PDF: “hi! i'm MAE, welcome to my portfolio!” in pink keycap letters inside a stack of browser windows, with “mae cacao” in the bottom corner",
       },
       {
-        src: "/images/dual-format-portfolio/interactive-contents.jpg",
-        alt: "Contents page of the interactive PDF, “Mae's Documents”, with clickable entries for the AMACSS project sections and About Me",
-      },
-      {
-        src: "/images/dual-format-portfolio/print-file-crop-marks.jpg",
-        alt: "Close-up of the print-ready PDF's top-left corner: crop marks show the trim line, and the page background extends 0.125 in past it into the bleed",
+        src: "/images/dual-format-portfolio/interactive-amacss-page.jpg",
+        ratio: "4 / 5",
+        caption: "Page 3: folder icons link to each section; back, home and next buttons on every page",
+        alt: "Page 3 of the interactive PDF, “01 AMACSS Project”: a short project summary, four clickable folder icons for Branding, Website, Marketing and Emails, skill tags (html, javascript, css, mjml, illustrator, figma), and back, home and next buttons",
       },
     ],
   },
