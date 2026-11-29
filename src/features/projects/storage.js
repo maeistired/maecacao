@@ -1,11 +1,20 @@
-const KEY = "portfolio.projects.v1";
+const KEY = "portfolio.projects.v2";
+
+/** Fill missing fields and upgrade plain-string images to { src, alt }. */
+export function normalize(project) {
+  return {
+    details: [],
+    ...project,
+    images: (project.images ?? []).map((img) => (typeof img === "string" ? { src: img, alt: "" } : img)),
+  };
+}
 
 export function loadProjects(fallback) {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? JSON.parse(raw) : fallback;
+    return (raw ? JSON.parse(raw) : fallback).map(normalize);
   } catch {
-    return fallback;
+    return fallback.map(normalize);
   }
 }
 

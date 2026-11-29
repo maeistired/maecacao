@@ -1,4 +1,5 @@
 .wordmark {
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
   /* sized so the word spans the page width (content width / word width in em) */

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { loadProjects, saveProjects } from "./storage";
+import { loadProjects, saveProjects, normalize } from "./storage";
 
 const newId = () => crypto.randomUUID().slice(0, 8);
 
@@ -28,5 +28,7 @@ export function useProjects(seed) {
       return next;
     });
 
-  return { projects, add, update, remove, move, saveFailed };
+  const reset = () => setProjects(seed.map(normalize));
+
+  return { projects, add, update, remove, move, reset, saveFailed };
 }

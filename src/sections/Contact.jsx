@@ -1,30 +1,26 @@
-import { Page, Heading, Eyebrow, Text, Script, Grid, Stack } from "../ui";
+import { Page, Heading, Eyebrow, Script, Grid, Stack } from "../ui";
 
+const Line = ({ label, href, children }) => (
+  <Stack gap={1}>
+    <Eyebrow accent>{label}</Eyebrow>
+    <a href={href}>{children}</a>
+  </Stack>
+);
+
+/** Empty contact fields are not shown. */
 export default function Contact({ profile }) {
   return (
     <Page label="Contact" meta={profile.location}>
       <Grid columns={2} gap={6} align="end">
         <Stack gap={1}>
-          <Heading size="lg" accent="Thank" />
-          <Script size={72}>you</Script>
+          <Heading size="lg" accent={<>Thank<span className="sr-only"> you</span></>} />
+          <Script size={72} aria-hidden="true">you</Script>
         </Stack>
         <Stack gap={3}>
-          <Stack gap={1}>
-            <Eyebrow accent>E-mail</Eyebrow>
-            <Text>{profile.email}</Text>
-          </Stack>
-          {profile.phone && (
-            <Stack gap={1}>
-              <Eyebrow accent>Phone</Eyebrow>
-              <Text>{profile.phone}</Text>
-            </Stack>
-          )}
-          {profile.website && (
-            <Stack gap={1}>
-              <Eyebrow accent>Web</Eyebrow>
-              <Text>{profile.website}</Text>
-            </Stack>
-          )}
+          {profile.email && <Line label="E-mail" href={`mailto:${profile.email}`}>{profile.email}</Line>}
+          {profile.phone && <Line label="Phone" href={`tel:${profile.phone}`}>{profile.phone}</Line>}
+          {profile.website && <Line label="Web" href={`https://${profile.website}`}>{profile.website}</Line>}
+          {profile.linkedin && <Line label="LinkedIn" href={profile.linkedin}>{profile.linkedin.replace(/^https?:\/\/(www\.)?/, "")}</Line>}
         </Stack>
       </Grid>
     </Page>

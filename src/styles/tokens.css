@@ -6,7 +6,7 @@
   --muted: #6e6a64;
   --line: #d9d4cc;
   --placeholder: #dcd8d1;
-  --accent: #d9341f;
+  --accent: #b8301c; /* 5.4:1 on --bg, passes WCAG AA for small text */
 
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Anton", "Impact", sans-serif;

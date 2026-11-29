@@ -8,6 +8,7 @@ export default function Heading({ children, accent, as: Tag = "h2", variant = "s
   return (
     <Tag className={`${s.heading} ${s[variant]} ${s[size]}`}>
       {children && <span className={s.line}>{children}</span>}
+      {children && accent && " "}
       {accent && <span className={`${s.line} ${s.accent}`}>{accent}</span>}
     </Tag>
   );

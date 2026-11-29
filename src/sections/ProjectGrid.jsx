@@ -6,7 +6,7 @@ export default function ProjectGrid({ projects = [], intro }) {
     <Page label="Work">
       <Stack gap={5}>
         <Grid columns={2} align="end">
-          <Heading variant="serif" accent="Projects">Selected</Heading>
+          <Heading variant="serif" accent="Work">Selected</Heading>
           {intro && <Text size="sm">{intro}</Text>}
         </Grid>
         <Grid columns={4} gap={4}>
