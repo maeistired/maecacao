@@ -1,11 +1,5 @@
 import { Page, Heading, Eyebrow, Script, Grid, Stack } from "../ui";
-
-const Line = ({ label, href, children }) => (
-  <Stack gap={1}>
-    <Eyebrow accent>{label}</Eyebrow>
-    <a href={href}>{children}</a>
-  </Stack>
-);
+import { contactLinks } from "./contactLinks";
 
 /** Empty contact fields are not shown. */
 export default function Contact({ profile }) {
@@ -17,11 +11,12 @@ export default function Contact({ profile }) {
           <Script size={72} aria-hidden="true">you</Script>
         </Stack>
         <Stack gap={3}>
-          {profile.email && <Line label="E-mail" href={`mailto:${profile.email}`}>{profile.email}</Line>}
-          {profile.phone && <Line label="Phone" href={`tel:${profile.phone}`}>{profile.phone}</Line>}
-          {profile.linkedin && <Line label="LinkedIn" href={`https://${profile.linkedin}`}>{profile.linkedin}</Line>}
-          {profile.instagram && <Line label="Instagram" href={`https://instagram.com/${profile.instagram}`}>@{profile.instagram}</Line>}
-          {profile.website && <Line label="Web" href={`https://${profile.website}`}>{profile.website}</Line>}
+          {contactLinks(profile).map((l) => (
+            <Stack key={l.key} gap={1}>
+              <Eyebrow accent>{l.label}</Eyebrow>
+              <a href={l.href}>{l.text}</a>
+            </Stack>
+          ))}
         </Stack>
       </Grid>
     </Page>
