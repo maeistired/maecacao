@@ -7,12 +7,15 @@
 .hero { margin-block: var(--space-6); }
 .band {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-6);
+  grid-template-columns: repeat(var(--count, 2), minmax(0, 1fr));
+  gap: clamp(var(--space-4), 4vw, var(--space-6));
   align-items: start;
 }
-/* Stagger alternate pieces so the pair reads as objects laid on a table, not a grid of thumbnails. */
-.band > :nth-child(even) { margin-top: var(--space-7); }
+/* Stagger alternate pieces so they read as objects laid on a table, not a grid of thumbnails. */
+.band > :nth-child(even) { margin-top: clamp(var(--space-5), 6vw, var(--space-7)); }
+@media (max-width: 1024px) {
+  .band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .story {
   display: grid;
   grid-template-columns: 5fr 7fr;

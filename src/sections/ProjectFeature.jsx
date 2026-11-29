@@ -3,13 +3,19 @@ import s from "./ProjectFeature.module.css";
 
 /**
  * Editorial case study for projects with strong visuals (opt in with layout: "feature").
- * images[0] → wide hero · middle images → tinted comparison band · last image → pinned beside the write-up.
+ * Where each image goes: images[0] → wide hero · last → pinned beside the write-up · the rest → tinted band.
+ * An image can override this with place: "hero" | "band" | "aside" | "story" (story = inside the write-up).
  * Optional project fields: tint (band colour), bandTitle. Optional image field: caption.
  */
+const defaultPlace = (i, count) => (i === 0 ? "hero" : i === count - 1 && count > 2 ? "aside" : "band");
+
 export default function ProjectFeature({ project, number }) {
-  const [hero, ...more] = project.images;
-  const aside = more.length > 1 ? more.at(-1) : null;
-  const band = aside ? more.slice(0, -1) : more;
+  const placed = project.images.map((img, i) => ({ ...img, place: img.place ?? defaultPlace(i, project.images.length) }));
+  const at = (place) => placed.filter((img) => img.place === place);
+  const [hero] = at("hero");
+  const [aside] = at("aside");
+  const band = at("band");
+  const story = at("story");
   const links = (project.links ?? []).filter((l) => l.href);
 
   return (
@@ -50,7 +56,7 @@ export default function ProjectFeature({ project, number }) {
         <Bleed tint={project.tint}>
           <Stack gap={5}>
             {project.bandTitle && <Heading as="h3" size="md">{project.bandTitle}</Heading>}
-            <div className={s.band}>
+            <div className={s.band} style={{ "--count": band.length }}>
               {band.map((item, i) => (
                 <Figure key={i} {...item} ratio={item.ratio ?? "4 / 5"} lifted />
               ))}
@@ -75,6 +81,9 @@ export default function ProjectFeature({ project, number }) {
             ]}
             columns={1}
           />
+          {story.map((item, i) => (
+            <Figure key={i} {...item} ratio={item.ratio ?? "1 / 1"} />
+          ))}
           {project.details.length > 0 && (
             <Stack gap={2}>
               <Eyebrow accent>{project.detailsLabel || "Highlights"}</Eyebrow>
