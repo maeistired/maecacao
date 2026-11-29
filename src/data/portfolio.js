@@ -146,24 +146,50 @@ export const seedProjects = [
   },
   {
     id: "advocacy-poster",
-    title: "Advocacy Poster",
+    title: "Pull the Thread",
     category: "Typography",
     context: "Typography course",
-    year: "[YEAR]",
+    year: "Fall 2026",
     role: "Designer",
-    tools: "[ADD]",
+    tools: "",
     description:
-      "A type-driven poster that uses letterforms instead of imagery to advocate for a message I care about.",
-    brief: "Communicate a message I care about using type alone, with no photography or illustration.",
+      "A type-only advocacy poster and Instagram carousel exposing mulesing in merino wool, using letterforms instead of imagery.",
+    brief:
+      "Mulesing is a painful procedure done to around 10 million lambs a year in Australia, and merino labels never mention it. Using type alone, make knitters, crocheters and everyday merino buyers, who already read yarn labels, check before they buy.",
     process:
-      "Hierarchy built through scale, weight and spacing on a structured grid, so the message reads in the right order.\n[ADD: the message, grid structure, typefaces and why you chose them]",
-    accessibility: "[ADD: e.g. contrast, legibility at a distance, message readable without colour]",
-    outcome: "[ADD]",
-    details: ["Typographic hierarchy", "Grid structure", "Visual storytelling with type alone"],
+      "The concept is “pull the thread.” The yarn ball is built entirely from merino marketing copy (soft, natural, cozy) set on curved paths, so the reassuring language literally forms the product. A repeating “pull the thread” line unwinds from the ball across the page.\nA ball band wraps the yarn with normal product specs (100% Merino Wool, DK | 100g | 230m) beside “MULESED” and “Dye lot no. 10,000,000 lambs a year,” which puts the hidden fact where buyers already look.\nMyriad Pro, a humanist sans, carries the headlines, stats and call to action, because its open counters stay readable at a distance and at phone size. Minion Pro sets the secondary lines, like “What the label does not tell you.” The palette is limited to cream, wool beige, near-black and deep red, with red reserved for the key words.\nThe hierarchy reads in order: the headline (what is this), the ball and band (why care), the call to action in heavy caps (what to do), then the body copy and sources. Everything is flush left on one consistent margin, with generous negative space around the ball.\nThe 5-square Instagram carousel tells the story in sequence: the ball shrinks from square to square as it unravels, and the thread runs off each edge to pull the viewer to the next one.",
+    accessibility:
+      "Body text is near-black on cream (13.8:1), and the deep red used for key words and the call to action passes WCAG AA at every size (6.3:1). The curved decorative type never carries essential information, and every statistic is credited (RSPCA Australia, 2023; FOUR PAWS).",
+    outcome: "The campaign was later extended into an 8-page informational brochure.",
+    detailsLabel: "Highlights",
+    details: [
+      "Type only: no photos or illustration",
+      "Myriad Pro + Minion Pro",
+      "Flush left on one margin",
+      "Palette: cream, wool beige, near-black, deep red",
+      "CTA: Check the label. Find non-mulesed.",
+      "Paired 5-square Instagram carousel",
+    ],
     images: [
-      { src: "", alt: "The final advocacy poster, built entirely from type" },
-      { src: "", alt: "The advocacy poster with its grid overlay visible" },
-      { src: "", alt: "Early sketches and type studies for the advocacy poster" },
+      {
+        src: "/images/advocacy-poster/poster.jpg",
+        ratio: "11 / 17",
+        alt: "The “Pull the Thread” poster: a cream page with the headline in near-black and red, a yarn ball made of curved merino marketing copy wrapped in a label reading “MULESED,” and the call to action “Check the label. Find non-mulesed.” above the body copy and sources",
+      },
+      {
+        src: "/images/advocacy-poster/yarn-ball-band.jpg",
+        alt: "Close-up of the yarn ball: phrases like “naturally breathable” and “care from farm to needle” curve around it, under a ball band reading “Merino, 100% Merino Wool, DK | 100g | 230m” beside “MULESED” and “Dye lot no. 10,000,000 Lambs a year”",
+      },
+      {
+        src: "/images/advocacy-poster/ideation-sketches.jpg",
+        alt: "Four pencil ideation sketches: a sheep whose body is a yarn ball, a care tag with “MULESED” in red, a page of repeated “lamb” with a large red “10M,” and a scribbled yarn ball wrapped in a “MULESED” band",
+      },
+      {
+        src: "/images/advocacy-poster/instagram-carousel.jpg",
+        ratio: "2464 / 480",
+        wide: true,
+        alt: "The five Instagram carousel squares in order: “Your yarn has a secret,” a definition of mulesing, “10,000,000 lambs are mulesed,” “New Zealand was the last to ban it in 2018. Australia still does it,” and “Choose non-mulesed. Check the label.” A thread links the squares as the yarn ball shrinks",
+      },
     ],
   },
   {

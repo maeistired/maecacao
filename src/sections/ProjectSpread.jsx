@@ -1,11 +1,14 @@
 import { Page, Heading, Eyebrow, Text, BulletList, ImageFrame, VideoFrame, TextLink, Numeral, Stack, FactList } from "../ui";
 
-/** media item: { src, alt } for images, { type: "video", src, captions, alt } for video. */
+/**
+ * media item: { src, alt } for images, { type: "video", src, captions, alt } for video.
+ * Optional: ratio (e.g. "11 / 17") to show the whole piece uncropped; wide: true to span the full collage width.
+ */
 const Media = ({ item, ratio }) =>
   item?.type === "video" ? (
-    <VideoFrame src={item.src} captions={item.captions} title={item.alt} />
+    <VideoFrame src={item.src} captions={item.captions} title={item.alt} ratio={item.ratio} />
   ) : (
-    <ImageFrame src={item?.src} alt={item?.alt} ratio={ratio} />
+    <ImageFrame src={item?.src} alt={item?.alt} ratio={item?.ratio ?? ratio} />
   );
 import s from "./ProjectSpread.module.css";
 
@@ -56,7 +59,9 @@ export default function ProjectSpread({ project, number, reverse = false }) {
               <Media item={lead} ratio="4 / 3" />
             </div>
             {rest.slice(0, 4).map((item, i) => (
-              <Media key={i} item={item} ratio="1 / 1" />
+              <div key={i} className={item.wide ? s.lead : undefined}>
+                <Media item={item} ratio="1 / 1" />
+              </div>
             ))}
           </div>
         </div>
