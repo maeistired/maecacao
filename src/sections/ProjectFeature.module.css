@@ -12,7 +12,8 @@
   align-items: start;
 }
 /* Stagger alternate pieces so they read as objects laid on a table, not a grid of thumbnails. */
-.band > :nth-child(even) { margin-top: clamp(var(--space-5), 6vw, var(--space-7)); }
+.band > :nth-child(even):not(.wide) { margin-top: clamp(var(--space-5), 6vw, var(--space-7)); }
+.wide { grid-column: 1 / -1; }
 @media (max-width: 1024px) {
   .band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

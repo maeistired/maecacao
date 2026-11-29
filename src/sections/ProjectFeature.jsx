@@ -5,7 +5,9 @@ import s from "./ProjectFeature.module.css";
  * Editorial case study for projects with strong visuals (opt in with layout: "feature").
  * Where each image goes: images[0] → wide hero · last → pinned beside the write-up · the rest → tinted band.
  * An image can override this with place: "hero" | "band" | "aside" | "story" (story = inside the write-up).
- * Optional project fields: tint (band colour), bandTitle. Optional image field: caption.
+ * Optional project fields: tint (band colour), bandInk (band text colour), bandTitle,
+ * bandColumns (defaults to one column per band image).
+ * Optional image fields: caption; wide: true to span the whole band row.
  */
 const defaultPlace = (i, count) => (i === 0 ? "hero" : i === count - 1 && count > 2 ? "aside" : "band");
 
@@ -53,12 +55,14 @@ export default function ProjectFeature({ project, number }) {
       )}
 
       {band.length > 0 && (
-        <Bleed tint={project.tint}>
+        <Bleed tint={project.tint} ink={project.bandInk}>
           <Stack gap={5}>
             {project.bandTitle && <Heading as="h3" size="md">{project.bandTitle}</Heading>}
-            <div className={s.band} style={{ "--count": band.length }}>
+            <div className={s.band} style={{ "--count": project.bandColumns ?? (band.filter((item) => !item.wide).length || 1) }}>
               {band.map((item, i) => (
-                <Figure key={i} {...item} ratio={item.ratio ?? "4 / 5"} lifted />
+                <div key={i} className={item.wide ? s.wide : undefined}>
+                  <Figure {...item} ratio={item.ratio ?? "4 / 5"} lifted />
+                </div>
               ))}
             </div>
           </Stack>
