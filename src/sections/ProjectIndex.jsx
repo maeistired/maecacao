@@ -3,7 +3,10 @@ import s from "./ProjectIndex.module.css";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-/** Typographic list of projects; hovering or focusing a row previews its main image. */
+/**
+ * Typographic list of projects. Hovering or focusing a row shows project.thumb (one complete piece,
+ * falling back to the first image) on a card in the project's tint. The image is never cropped.
+ */
 export default function ProjectIndex({ projects = [], intro }) {
   return (
     <Page id="work" label="Work">
@@ -23,7 +26,11 @@ export default function ProjectIndex({ projects = [], intro }) {
                   <span className={s.meta}>{p.category}</span>
                   <span className={`${s.meta} ${s.year}`}>{p.year}</span>
                 </a>
-                {thumb && <img className={s.thumb} src={thumb} alt="" loading="lazy" />}
+                {thumb && (
+                  <span className={s.preview} style={{ "--tint": p.tint ?? "var(--line)" }} aria-hidden="true">
+                    <img src={thumb} alt="" loading="lazy" />
+                  </span>
+                )}
               </li>
             );
           })}

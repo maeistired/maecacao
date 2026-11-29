@@ -4,14 +4,21 @@
   gap: var(--space-6);
   align-items: end;
 }
-.hero { margin-block: var(--space-6); }
+.hero {
+  /* one shared height for every project's main image, so each fits on screen */
+  --hero-h: clamp(240px, 52vh, 460px);
+  /* and one shared maximum width, so wide pieces don't outweigh the rest */
+  --hero-w: 720px;
+  margin-block: var(--space-6);
+}
+/* every main image fits inside the same --hero-w × --hero-h box at its own ratio, so nothing is cropped */
+.heroPiece, .stagePiece { width: min(100%, var(--hero-w), calc(var(--hero-h) * (var(--ratio)))); }
 .stage {
   display: flex;
   justify-content: center;
   padding: clamp(var(--space-5), 6vw, var(--space-7)) var(--space-4);
   background: var(--stage);
 }
-.stagePiece { width: 100%; }
 .band {
   display: grid;
   grid-template-columns: repeat(var(--count, 2), minmax(0, 1fr));

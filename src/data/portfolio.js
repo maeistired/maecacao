@@ -89,6 +89,7 @@ export const skills = [
 export const seedProjects = [
   {
     id: "dual-format-portfolio",
+    thumb: "/images/dual-format-portfolio/interactive-cover.jpg", // preview in the Selected Work list: one complete piece, never cropped
     title: "Dual-Format Portfolio",
     tint: "#c4c1cf",
     bandTitle: "One layout, two formats",
@@ -125,7 +126,7 @@ export const seedProjects = [
     images: [
       {
         src: "/images/dual-format-portfolio/printed-booklet-and-cover.jpg",
-        ratio: "3 / 2",
+        ratio: "4 / 3",
         alt: "The printed portfolio: a wire-bound booklet open to the AMACSS Branding page, beside the lavender cover with keyboard keycaps spelling MAE resting on it",
       },
       {
@@ -150,6 +151,7 @@ export const seedProjects = [
   },
   {
     id: "amacss",
+    thumb: "/images/amacss/brand-sheet.jpg",
     title: "AMACSS Brand & Campaigns",
     tint: "#d1d3d4",
     bandTitle: "Campaigns, from feed to inbox",
@@ -231,6 +233,7 @@ export const seedProjects = [
   },
   {
     id: "top-rope-checklist",
+    thumb: "/images/top-rope-checklist/infographic.jpg",
     title: "Top Rope Checklist Infographic",
     tint: "#2f5873",
     bandInk: "#ffffff",
@@ -298,6 +301,7 @@ export const seedProjects = [
   },
   {
     id: "aqualens",
+    thumb: "/images/aqualens/poster.jpg",
     title: "AquaLens Brand Identity",
     tint: "#73cae6",
     bandTitle: "One brand, every format",
@@ -363,6 +367,7 @@ export const seedProjects = [
   },
   {
     id: "print-speak",
+    thumb: "/images/print-speak/about.jpg",
     title: "Print Speak Website",
     tint: "#13214f",
     bandInk: "#ffffff",
@@ -506,6 +511,7 @@ export const seedProjects = [
   },
   {
     id: "advocacy-poster",
+    thumb: "/images/advocacy-poster/poster.jpg",
     title: "Pull the Thread",
     tint: "#d8c7a8",
     bandTitle: "Swipe to unravel it",
