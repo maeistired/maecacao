@@ -79,9 +79,8 @@ export const skills = [
  * Projects, ordered by relevance to a graphic design co-op:
  * print, layout, typography and brand first; web last.
  *
- * images: media shown in the case study. The first one is the cover.
- *   Image: { src, alt }
- *   Video: { type: "video", src, captions, alt }   captions = a .vtt file
+ * images: { src, alt } shown in the case study. The first one is the cover.
+ * Placement, tint and captions are explained in src/sections/ProjectFeature.jsx.
  * Put files in /public/images/<project id>/ and set src to "/images/<project id>/<file>".
  * Slots with an empty src show as grey placeholders.
  *
@@ -91,7 +90,6 @@ export const seedProjects = [
   {
     id: "dual-format-portfolio",
     title: "Dual-Format Portfolio",
-    layout: "feature",
     tint: "#c4c1cf",
     bandTitle: "One layout, two formats",
     category: "Print Production · Layout",
@@ -151,217 +149,8 @@ export const seedProjects = [
     ],
   },
   {
-    id: "advocacy-poster",
-    title: "Pull the Thread",
-    layout: "feature",
-    tint: "#d8c7a8",
-    bandTitle: "Swipe to unravel it",
-    category: "Typography",
-    context: "Typography course",
-    year: "Fall 2026",
-    role: "Designer",
-    tools: "",
-    description:
-      "A type-only advocacy poster and Instagram carousel exposing mulesing in merino wool, using letterforms instead of imagery.",
-    brief:
-      "Mulesing is a painful procedure done to around 10 million lambs a year in Australia, and merino labels never mention it. Using type alone, make knitters, crocheters and everyday merino buyers, who already read yarn labels, check before they buy.",
-    process:
-      "The concept is “pull the thread.” The yarn ball is built entirely from merino marketing copy (soft, natural, cozy) set on curved paths, so the reassuring language literally forms the product. A repeating “pull the thread” line unwinds from the ball across the page.\nA ball band wraps the yarn with normal product specs (100% Merino Wool, DK | 100g | 230m) beside “MULESED” and “Dye lot no. 10,000,000 lambs a year,” which puts the hidden fact where buyers already look.\nMyriad Pro, a humanist sans, carries the headlines, stats and call to action, because its open counters stay readable at a distance and at phone size. Minion Pro sets the secondary lines, like “What the label does not tell you.” The palette is limited to cream, wool beige, near-black and deep red, with red reserved for the key words.\nThe hierarchy reads in order: the headline (what is this), the ball and band (why care), the call to action in heavy caps (what to do), then the body copy and sources. Everything is flush left on one consistent margin, with generous negative space around the ball.\nThe 5-square Instagram carousel tells the story in sequence: the ball shrinks from square to square as it unravels, and the thread runs off each edge to pull the viewer to the next one.",
-    accessibility:
-      "Body text is near-black on cream (13.8:1), and the deep red used for key words and the call to action passes WCAG AA at every size (6.3:1). The curved decorative type never carries essential information, and every statistic is credited (RSPCA Australia, 2023; FOUR PAWS).",
-    outcome: "The campaign was later extended into an 8-page informational brochure.",
-    detailsLabel: "Highlights",
-    details: [
-      "Type only: no photos or illustration",
-      "Myriad Pro + Minion Pro",
-      "Flush left on one margin",
-      "Palette: cream, wool beige, near-black, deep red",
-      "CTA: Check the label. Find non-mulesed.",
-      "Paired 5-square Instagram carousel",
-    ],
-    images: [
-      {
-        src: "/images/advocacy-poster/hero-yarn-ball.jpg",
-        ratio: "3 / 2",
-        alt: "Detail of the poster's yarn ball: merino marketing phrases like “naturally breathable” and “care from farm to needle” curve around it, under a ball band reading “Merino, 100% Merino Wool, DK | 100g | 230m” beside “MULESED” and “Dye lot no. 10,000,000 Lambs a year,” while a “pull the thread” line unwinds below",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-1.jpg",
-        ratio: "1 / 1",
-        caption: "1 · The hook",
-        alt: "Carousel square 1: “Your yarn has a secret.” with a thread looping into a yarn ball and “Swipe to unravel it”",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-2.jpg",
-        ratio: "1 / 1",
-        caption: "2 · What mulesing is",
-        alt: "Carousel square 2: “Mulesing:” followed by a short explanation of flystrike and cutting skin from a lamb's rear, and “The label does not mention it”",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-3.jpg",
-        ratio: "1 / 1",
-        caption: "3 · The scale",
-        alt: "Carousel square 3: “Every year in Australia: 10,000,000 lambs are mulesed,” noting pain relief is not always given, with source RSPCA Australia (2023)",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-4.jpg",
-        ratio: "1 / 1",
-        caption: "4 · Still happening",
-        alt: "Carousel square 4: “New Zealand was the last to ban it in 2018. Australia still does it,” with a note on breeding smoother-skinned sheep",
-      },
-      {
-        src: "/images/advocacy-poster/carousel-5.jpg",
-        ratio: "1 / 1",
-        caption: "5 · The ask",
-        alt: "Carousel square 5: a green block reading “Choose non-mulesed. Check the label. If it's silent, ask,” then “Look for: Non-Mulesed, RWS | ZQ | NATIVA” as the thread ends in a small yarn ball",
-      },
-      {
-        src: "/images/advocacy-poster/ideation-sketches.jpg",
-        place: "story",
-        caption: "Ideation: a sheep made of yarn, a care tag, a “lamb” repeat with 10M, and the scribbled ball with a MULESED band that became the final",
-        alt: "Four pencil ideation sketches: a sheep whose body is a yarn ball, a care tag with “MULESED” in red, a page of repeated “lamb” with a large red “10M,” and a scribbled yarn ball wrapped in a “MULESED” band",
-      },
-      {
-        src: "/images/advocacy-poster/poster.jpg",
-        ratio: "11 / 17",
-        caption: "Final poster, 11 × 17 in. Reads headline → ball and band → call to action → body and sources",
-        alt: "The full “Pull the Thread” poster: a cream page with the headline in near-black and red, a yarn ball made of curved merino marketing copy wrapped in a label reading “MULESED,” and the call to action “Check the label. Find non-mulesed.” above the body copy and sources",
-      },
-    ],
-  },
-  {
-    id: "aqualens",
-    title: "AquaLens Brand Identity",
-    layout: "feature",
-    tint: "#73cae6",
-    bandTitle: "One brand, every format",
-    category: "Branding",
-    context: "Design & Layout course",
-    year: "Fall 2024",
-    role: "Designer",
-    tools: "Illustrator",
-    description:
-      "A brand identity for AquaLens, a swim-analysis app that turns training videos into pacing stats and technique feedback. Logo system, palette, type and guidelines, adapted from a large poster down to a phone screen and a web banner.",
-    brief:
-      "Create an identity for a modern tech startup and keep it consistent across very different sizes and aspect ratios.",
-    process:
-      "The logo mark is a camera aperture whose blades curve like moving water, joining the two halves of the idea: a lens, and the pool.\nThe system has four versions: a horizontal primary combination mark, a stacked secondary mark for tight spaces, an app icon, and a one-colour version.\nThe palette takes its cues from a competition pool: Deep Blue and Fire Red as primaries (the colours of lane ropes), Mariana Blue for text, and Shallow and Surface Blue as secondary colours, each documented in CMYK, RGB and hex. Bahnschrift, a condensed sans, carries headlines and titles; Acumin Variable Concept sets subheadings.\nI applied the identity at three very different sizes: a 20 × 28 in poster, a 1080 × 1920 Instagram story and a wide web banner. Lane-rope stripes, a rippled water pattern and flat swimmer illustrations hold them together.",
-    accessibility:
-      "Text in the identity is set in Mariana Blue, which passes WCAG AA on every light background in the palette (7.3:1 on Surface Blue), and Deep Blue on white reaches 8.4:1. Fire Red is limited to large display type and the logo: it passes on white (5.0:1) but not on Surface Blue (2.7:1).",
-    outcome: "",
-    detailsLabel: "Highlights",
-    details: [
-      "Aperture-meets-water logo mark",
-      "Primary, stacked, app icon and one-colour versions",
-      "5-colour palette in CMYK, RGB and hex",
-      "Bahnschrift + Acumin Variable Concept",
-      "Poster, Instagram story and web banner",
-    ],
-    images: [
-      {
-        src: "/images/aqualens/logo-system.jpg",
-        ratio: "1804 / 703",
-        alt: "The AquaLens logo system: the primary horizontal combination mark, a stacked secondary mark, an app icon, and a one-colour version. The mark is a circular camera aperture whose blades swirl like water, beside “Aqua” in deep blue and “Lens” in red",
-      },
-      {
-        src: "/images/aqualens/poster.jpg",
-        ratio: "5 / 7",
-        caption: "Poster, 20 × 28 in",
-        alt: "AquaLens poster in three panels separated by lane-rope stripes: a swimmer diving off the blocks beside “Spend less time reviewing videos,” a swimmer over a pacing graph reading “Track your pacing with precise statistics,” and a technique diagram labelling high elbow, kick amplitude, shoulder extension and pointed toes beside a phone showing three steps to use the app",
-      },
-      {
-        src: "/images/aqualens/instagram-story.jpg",
-        ratio: "9 / 16",
-        caption: "Instagram story, 1080 × 1920",
-        alt: "AquaLens Instagram story: a swimmer diving across rippled pool water between “Effortless Edits” and “Instant Insights,” with the AquaLens logo and “Swipe Up” at the bottom",
-      },
-      {
-        src: "/images/aqualens/web-banner.jpg",
-        ratio: "2795 / 350",
-        wide: true,
-        caption: "Web banner: the same story compressed into a single line",
-        alt: "Wide AquaLens web banner: “Effortless Edits” and “Instant Insights” on either side of a diving swimmer, with the logo and “Click HERE to learn more!” on the right",
-      },
-      {
-        src: "/images/aqualens/palette-and-type.jpg",
-        ratio: "1100 / 998",
-        caption: "From the brand guidelines: colour palette and type",
-        alt: "AquaLens brand guidelines showing the colour palette, Deep Blue #264A98, Fire Red #D92128, Mariana Blue #1C2C58, Shallow Blue #00AEE6 and Surface Blue #73CAE6 with CMYK and RGB values, above the fonts: Bahnschrift as primary and Acumin Variable Concept as secondary",
-      },
-    ],
-  },
-  {
-    id: "top-rope-checklist",
-    title: "Top Rope Checklist Infographic",
-    layout: "feature",
-    tint: "#2f5873",
-    bandInk: "#ffffff",
-    bandTitle: "Four checks, one glance",
-    bandColumns: 2,
-    category: "Information Design · Layout",
-    context: "Design & Layout course",
-    year: "Fall 2024",
-    role: "Designer",
-    tools: "Illustrator",
-    description:
-      "A pre-climb safety checklist for a climbing gym, turning harness, knot, belay device and wall checks into a layout a climber can scan in seconds.",
-    brief:
-      "Turn rock-climbing safety checks and gear requirements into something a climber can scan quickly, right before they climb.",
-    process:
-      "I split the content the way climbers actually check: a Self Check (your own harness), then a Partner Check (the climber's knot and the belayer's GriGri), then the wall itself.\nEach check is a card with a bold heading, underlined keywords (No Twists, Figure 8 Knot, Locked Carabiner) and one short instruction, so a climber can scan the keywords and read only what they need. Hints like “Remove harness completely to untwist” are set in italics.\nFlat illustrations of the harness, figure 8 knot and GriGri sit beside each card so the gear is easy to match to the text. A single rope runs through the whole layout, tying the sections together and ending in the closing line: “Not sure? Ask. Don't guess.”\nType: Sketchnote Square for the hand-drawn title, Puffin Display Soft for section headings, and Realist for the checklist text, in a palette of slate and pale climbing-chalk blues.",
-    accessibility:
-      "Checklist text is dark slate on pale blue at 10.2:1, well above WCAG AAA, and the title and footer are reversed out in near-white on dark slate. Keywords are marked with bold and underline as well as position, so meaning never relies on colour, and each step is one short sentence.",
-    outcome: "",
-    detailsLabel: "Highlights",
-    details: [
-      "Self check → partner check → wall",
-      "Scannable keywords, one instruction each",
-      "Gear illustrations beside each card",
-      "One rope line guiding the eye",
-      "Text contrast 10.2:1",
-    ],
-    images: [
-      {
-        src: "/images/top-rope-checklist/title.jpg",
-        ratio: "3 / 1",
-        alt: "Top of the infographic: “TOP ROPE” in hand-drawn capitals with “Pre-Climb Checklist” beneath, on dark slate with a pale blue rope looping through a figure 8 knot, above the “Self Check” heading",
-      },
-      {
-        src: "/images/top-rope-checklist/harness.jpg",
-        ratio: "1095 / 315",
-        caption: "Self check: climbing harness",
-        alt: "Climbing harness card: No Twists, Above Hips and Secure Fit, each with a one-line instruction, beside an illustration of a harness worn at the waist",
-      },
-      {
-        src: "/images/top-rope-checklist/climbers-knot.jpg",
-        ratio: "1095 / 343",
-        caption: "Partner check: climber's knot",
-        alt: "Climber's knot card: Tie-In Point, Figure 8 Knot and Stopper Knot checks, beside an illustration of a figure 8 knot tied into a harness",
-      },
-      {
-        src: "/images/top-rope-checklist/belayers-grigri.jpg",
-        ratio: "1095 / 309",
-        caption: "Partner check: belayer's GriGri",
-        alt: "Belayer's GriGri card: Belay Loop, Locked Carabiner and GriGri Handle checks, beside an illustration of a GriGri clipped to a harness belay loop",
-      },
-      {
-        src: "/images/top-rope-checklist/climbing-wall.jpg",
-        ratio: "1095 / 240",
-        caption: "Before you climb: the wall",
-        alt: "Climbing wall card: No Twists, Correct Line and Communication checks, beside illustrated climbing holds",
-      },
-      {
-        src: "/images/top-rope-checklist/infographic.jpg",
-        ratio: "1005 / 1787",
-        caption: "The full infographic, 1080 × 1920",
-        alt: "The full Top Rope Pre-Climb Checklist: a Self Check section for the climbing harness, a Partner Check section for the climber's knot and the belayer's GriGri, a climbing wall section, and the footer “Not sure? Ask. Don't guess. Please ask any staff member for assistance,” connected by one continuous rope",
-      },
-    ],
-  },
-  {
     id: "amacss",
     title: "AMACSS Brand & Campaigns",
-    layout: "feature",
     tint: "#d1d3d4",
     bandTitle: "Campaigns, from feed to inbox",
     category: "Brand · Marketing · Email · Web",
@@ -441,9 +230,213 @@ export const seedProjects = [
     ],
   },
   {
+    id: "advocacy-poster",
+    title: "Pull the Thread",
+    tint: "#d8c7a8",
+    bandTitle: "Swipe to unravel it",
+    category: "Typography",
+    context: "Typography course",
+    year: "Fall 2026",
+    role: "Designer",
+    tools: "",
+    description:
+      "A type-only advocacy poster and Instagram carousel exposing mulesing in merino wool, using letterforms instead of imagery.",
+    brief:
+      "Mulesing is a painful procedure done to around 10 million lambs a year in Australia, and merino labels never mention it. Using type alone, make knitters, crocheters and everyday merino buyers, who already read yarn labels, check before they buy.",
+    process:
+      "The concept is “pull the thread.” The yarn ball is built entirely from merino marketing copy (soft, natural, cozy) set on curved paths, so the reassuring language literally forms the product. A repeating “pull the thread” line unwinds from the ball across the page.\nA ball band wraps the yarn with normal product specs (100% Merino Wool, DK | 100g | 230m) beside “MULESED” and “Dye lot no. 10,000,000 lambs a year,” which puts the hidden fact where buyers already look.\nMyriad Pro, a humanist sans, carries the headlines, stats and call to action, because its open counters stay readable at a distance and at phone size. Minion Pro sets the secondary lines, like “What the label does not tell you.” The palette is limited to cream, wool beige, near-black and deep red, with red reserved for the key words.\nThe hierarchy reads in order: the headline (what is this), the ball and band (why care), the call to action in heavy caps (what to do), then the body copy and sources. Everything is flush left on one consistent margin, with generous negative space around the ball.\nThe 5-square Instagram carousel tells the story in sequence: the ball shrinks from square to square as it unravels, and the thread runs off each edge to pull the viewer to the next one.",
+    accessibility:
+      "Body text is near-black on cream (13.8:1), and the deep red used for key words and the call to action passes WCAG AA at every size (6.3:1). The curved decorative type never carries essential information, and every statistic is credited (RSPCA Australia, 2023; FOUR PAWS).",
+    outcome: "The campaign was later extended into an 8-page informational brochure.",
+    detailsLabel: "Highlights",
+    details: [
+      "Type only: no photos or illustration",
+      "Myriad Pro + Minion Pro",
+      "Flush left on one margin",
+      "Palette: cream, wool beige, near-black, deep red",
+      "CTA: Check the label. Find non-mulesed.",
+      "Paired 5-square Instagram carousel",
+    ],
+    images: [
+      {
+        src: "/images/advocacy-poster/hero-yarn-ball.jpg",
+        ratio: "3 / 2",
+        alt: "Detail of the poster's yarn ball: merino marketing phrases like “naturally breathable” and “care from farm to needle” curve around it, under a ball band reading “Merino, 100% Merino Wool, DK | 100g | 230m” beside “MULESED” and “Dye lot no. 10,000,000 Lambs a year,” while a “pull the thread” line unwinds below",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-1.jpg",
+        ratio: "1 / 1",
+        caption: "1 · The hook",
+        alt: "Carousel square 1: “Your yarn has a secret.” with a thread looping into a yarn ball and “Swipe to unravel it”",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-2.jpg",
+        ratio: "1 / 1",
+        caption: "2 · What mulesing is",
+        alt: "Carousel square 2: “Mulesing:” followed by a short explanation of flystrike and cutting skin from a lamb's rear, and “The label does not mention it”",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-3.jpg",
+        ratio: "1 / 1",
+        caption: "3 · The scale",
+        alt: "Carousel square 3: “Every year in Australia: 10,000,000 lambs are mulesed,” noting pain relief is not always given, with source RSPCA Australia (2023)",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-4.jpg",
+        ratio: "1 / 1",
+        caption: "4 · Still happening",
+        alt: "Carousel square 4: “New Zealand was the last to ban it in 2018. Australia still does it,” with a note on breeding smoother-skinned sheep",
+      },
+      {
+        src: "/images/advocacy-poster/carousel-5.jpg",
+        ratio: "1 / 1",
+        caption: "5 · The ask",
+        alt: "Carousel square 5: a green block reading “Choose non-mulesed. Check the label. If it's silent, ask,” then “Look for: Non-Mulesed, RWS | ZQ | NATIVA” as the thread ends in a small yarn ball",
+      },
+      {
+        src: "/images/advocacy-poster/ideation-sketches.jpg",
+        place: "story",
+        caption: "Ideation: a sheep made of yarn, a care tag, a “lamb” repeat with 10M, and the scribbled ball with a MULESED band that became the final",
+        alt: "Four pencil ideation sketches: a sheep whose body is a yarn ball, a care tag with “MULESED” in red, a page of repeated “lamb” with a large red “10M,” and a scribbled yarn ball wrapped in a “MULESED” band",
+      },
+      {
+        src: "/images/advocacy-poster/poster.jpg",
+        ratio: "11 / 17",
+        caption: "Final poster, 11 × 17 in. Reads headline → ball and band → call to action → body and sources",
+        alt: "The full “Pull the Thread” poster: a cream page with the headline in near-black and red, a yarn ball made of curved merino marketing copy wrapped in a label reading “MULESED,” and the call to action “Check the label. Find non-mulesed.” above the body copy and sources",
+      },
+    ],
+  },
+  {
+    id: "aqualens",
+    title: "AquaLens Brand Identity",
+    tint: "#73cae6",
+    bandTitle: "One brand, every format",
+    category: "Branding",
+    context: "Design & Layout course",
+    year: "Fall 2024",
+    role: "Designer",
+    tools: "Illustrator",
+    description:
+      "A brand identity for AquaLens, a swim-analysis app that turns training videos into pacing stats and technique feedback. Logo system, palette, type and guidelines, adapted from a large poster down to a phone screen and a web banner.",
+    brief:
+      "Create an identity for a modern tech startup and keep it consistent across very different sizes and aspect ratios.",
+    process:
+      "The logo mark is a camera aperture whose blades curve like moving water, joining the two halves of the idea: a lens, and the pool.\nThe system has four versions: a horizontal primary combination mark, a stacked secondary mark for tight spaces, an app icon, and a one-colour version.\nThe palette takes its cues from a competition pool: Deep Blue and Fire Red as primaries (the colours of lane ropes), Mariana Blue for text, and Shallow and Surface Blue as secondary colours, each documented in CMYK, RGB and hex. Bahnschrift, a condensed sans, carries headlines and titles; Acumin Variable Concept sets subheadings.\nI applied the identity at three very different sizes: a 20 × 28 in poster, a 1080 × 1920 Instagram story and a wide web banner. Lane-rope stripes, a rippled water pattern and flat swimmer illustrations hold them together.",
+    accessibility:
+      "Text in the identity is set in Mariana Blue, which passes WCAG AA on every light background in the palette (7.3:1 on Surface Blue), and Deep Blue on white reaches 8.4:1. Fire Red is limited to large display type and the logo: it passes on white (5.0:1) but not on Surface Blue (2.7:1).",
+    outcome: "",
+    detailsLabel: "Highlights",
+    details: [
+      "Aperture-meets-water logo mark",
+      "Primary, stacked, app icon and one-colour versions",
+      "5-colour palette in CMYK, RGB and hex",
+      "Bahnschrift + Acumin Variable Concept",
+      "Poster, Instagram story and web banner",
+    ],
+    images: [
+      {
+        src: "/images/aqualens/logo-system.jpg",
+        ratio: "1804 / 703",
+        alt: "The AquaLens logo system: the primary horizontal combination mark, a stacked secondary mark, an app icon, and a one-colour version. The mark is a circular camera aperture whose blades swirl like water, beside “Aqua” in deep blue and “Lens” in red",
+      },
+      {
+        src: "/images/aqualens/poster.jpg",
+        ratio: "5 / 7",
+        caption: "Poster, 20 × 28 in",
+        alt: "AquaLens poster in three panels separated by lane-rope stripes: a swimmer diving off the blocks beside “Spend less time reviewing videos,” a swimmer over a pacing graph reading “Track your pacing with precise statistics,” and a technique diagram labelling high elbow, kick amplitude, shoulder extension and pointed toes beside a phone showing three steps to use the app",
+      },
+      {
+        src: "/images/aqualens/instagram-story.jpg",
+        ratio: "9 / 16",
+        caption: "Instagram story, 1080 × 1920",
+        alt: "AquaLens Instagram story: a swimmer diving across rippled pool water between “Effortless Edits” and “Instant Insights,” with the AquaLens logo and “Swipe Up” at the bottom",
+      },
+      {
+        src: "/images/aqualens/web-banner.jpg",
+        ratio: "2795 / 350",
+        wide: true,
+        caption: "Web banner: the same story compressed into a single line",
+        alt: "Wide AquaLens web banner: “Effortless Edits” and “Instant Insights” on either side of a diving swimmer, with the logo and “Click HERE to learn more!” on the right",
+      },
+      {
+        src: "/images/aqualens/palette-and-type.jpg",
+        ratio: "1100 / 998",
+        caption: "From the brand guidelines: colour palette and type",
+        alt: "AquaLens brand guidelines showing the colour palette, Deep Blue #264A98, Fire Red #D92128, Mariana Blue #1C2C58, Shallow Blue #00AEE6 and Surface Blue #73CAE6 with CMYK and RGB values, above the fonts: Bahnschrift as primary and Acumin Variable Concept as secondary",
+      },
+    ],
+  },
+  {
+    id: "top-rope-checklist",
+    title: "Top Rope Checklist Infographic",
+    tint: "#2f5873",
+    bandInk: "#ffffff",
+    bandTitle: "Four checks, one glance",
+    bandColumns: 2,
+    category: "Information Design · Layout",
+    context: "Design & Layout course",
+    year: "Fall 2024",
+    role: "Designer",
+    tools: "Illustrator",
+    description:
+      "A pre-climb safety checklist for a climbing gym, turning harness, knot, belay device and wall checks into a layout a climber can scan in seconds.",
+    brief:
+      "Turn rock-climbing safety checks and gear requirements into something a climber can scan quickly, right before they climb.",
+    process:
+      "I split the content the way climbers actually check: a Self Check (your own harness), then a Partner Check (the climber's knot and the belayer's GriGri), then the wall itself.\nEach check is a card with a bold heading, underlined keywords (No Twists, Figure 8 Knot, Locked Carabiner) and one short instruction, so a climber can scan the keywords and read only what they need. Hints like “Remove harness completely to untwist” are set in italics.\nFlat illustrations of the harness, figure 8 knot and GriGri sit beside each card so the gear is easy to match to the text. A single rope runs through the whole layout, tying the sections together and ending in the closing line: “Not sure? Ask. Don't guess.”\nType: Sketchnote Square for the hand-drawn title, Puffin Display Soft for section headings, and Realist for the checklist text, in a palette of slate and pale climbing-chalk blues.",
+    accessibility:
+      "Checklist text is dark slate on pale blue at 10.2:1, well above WCAG AAA, and the title and footer are reversed out in near-white on dark slate. Keywords are marked with bold and underline as well as position, so meaning never relies on colour, and each step is one short sentence.",
+    outcome: "",
+    detailsLabel: "Highlights",
+    details: [
+      "Self check → partner check → wall",
+      "Scannable keywords, one instruction each",
+      "Gear illustrations beside each card",
+      "One rope line guiding the eye",
+      "Text contrast 10.2:1",
+    ],
+    images: [
+      {
+        src: "/images/top-rope-checklist/title.jpg",
+        ratio: "3 / 1",
+        alt: "Top of the infographic: “TOP ROPE” in hand-drawn capitals with “Pre-Climb Checklist” beneath, on dark slate with a pale blue rope looping through a figure 8 knot, above the “Self Check” heading",
+      },
+      {
+        src: "/images/top-rope-checklist/harness.jpg",
+        ratio: "1095 / 315",
+        caption: "Self check: climbing harness",
+        alt: "Climbing harness card: No Twists, Above Hips and Secure Fit, each with a one-line instruction, beside an illustration of a harness worn at the waist",
+      },
+      {
+        src: "/images/top-rope-checklist/climbers-knot.jpg",
+        ratio: "1095 / 343",
+        caption: "Partner check: climber's knot",
+        alt: "Climber's knot card: Tie-In Point, Figure 8 Knot and Stopper Knot checks, beside an illustration of a figure 8 knot tied into a harness",
+      },
+      {
+        src: "/images/top-rope-checklist/belayers-grigri.jpg",
+        ratio: "1095 / 309",
+        caption: "Partner check: belayer's GriGri",
+        alt: "Belayer's GriGri card: Belay Loop, Locked Carabiner and GriGri Handle checks, beside an illustration of a GriGri clipped to a harness belay loop",
+      },
+      {
+        src: "/images/top-rope-checklist/climbing-wall.jpg",
+        ratio: "1095 / 240",
+        caption: "Before you climb: the wall",
+        alt: "Climbing wall card: No Twists, Correct Line and Communication checks, beside illustrated climbing holds",
+      },
+      {
+        src: "/images/top-rope-checklist/infographic.jpg",
+        ratio: "1005 / 1787",
+        caption: "The full infographic, 1080 × 1920",
+        alt: "The full Top Rope Pre-Climb Checklist: a Self Check section for the climbing harness, a Partner Check section for the climber's knot and the belayer's GriGri, a climbing wall section, and the footer “Not sure? Ask. Don't guess. Please ask any staff member for assistance,” connected by one continuous rope",
+      },
+    ],
+  },
+  {
     id: "print-speak",
     title: "Print Speak Website",
-    layout: "feature",
     tint: "#13214f",
     bandInk: "#ffffff",
     bandTitle: "One home for a 12-person team",
@@ -513,7 +506,6 @@ export const seedProjects = [
   {
     id: "mta-redesign",
     title: "MTA Website Redesign",
-    layout: "feature",
     tint: "#e5e8f0",
     bandTitle: "Designed to be run by students",
     bandColumns: 2,

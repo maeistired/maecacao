@@ -15,7 +15,6 @@ export { default as Field } from "./Field";
 export { default as Panel } from "./Panel";
 export { default as ListRow } from "./ListRow";
 export { default as FactList } from "./FactList";
-export { default as VideoFrame } from "./VideoFrame";
 export { default as TextLink } from "./TextLink";
 export { default as Bleed } from "./Bleed";
 export { default as Figure } from "./Figure";

@@ -2,7 +2,7 @@ import { Page, Heading, Eyebrow, Text, BulletList, TextLink, Numeral, Stack, Fac
 import s from "./ProjectFeature.module.css";
 
 /**
- * Editorial case study for projects with strong visuals (opt in with layout: "feature").
+ * Editorial case study, used for every project.
  * Where each image goes: images[0] → wide hero · last → pinned beside the write-up · the rest → tinted band.
  * An image can override this with place: "hero" | "band" | "aside" | "story" (story = inside the write-up).
  * Optional project fields: tint (band colour), bandInk (band text colour), bandTitle,
