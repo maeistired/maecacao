@@ -24,12 +24,12 @@
 .name {
   flex: none;
   white-space: nowrap;
-  /* bold caps: the serif's small lowercase read faint beside the sans links */
-  font: 700 20px/1 var(--font-serif);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
+  /* the secondary logo: the serif in upper and lower case (brand sheet, secondary logo C).
+     Set large and at medium weight, because the serif's lowercase reads faint at small sizes. */
+  font: 500 28px/1 var(--font-serif);
+  letter-spacing: -0.005em;
   text-decoration: none;
+  color: var(--ink);
 }
 
 .links {
@@ -157,11 +157,16 @@
 }
 @media (max-width: 480px) {
   .inner { gap: var(--space-2); }
-  .name { font-size: 17px; letter-spacing: 0.06em; }
+  .name { font-size: 24px; }
   .links { gap: 0; }
   .link { padding: 0 2px 0 6px; font-size: 13px; }
   .homeItem { display: none; } /* the name beside it already goes home */
   .resumeItem { display: none; } /* no room; the hero links the résumé instead */
   .chevron { width: 24px; }
   .contact { margin-left: 4px; padding: 0 14px; }
+}
+/* the narrowest phones: a smaller logo block so Contact still fits */
+@media (max-width: 400px) {
+  .name { font-size: 22px; }
+  .contact { padding: 0 12px; }
 }

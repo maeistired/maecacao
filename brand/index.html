@@ -16,7 +16,7 @@
 <style>
   :root {
     --bg: #f4f1ec; --stone: #e7e1d8; --ink: #161616; --muted: #5f5b55; --line: #d9d4cc;
-    --accent: #8f3a22; --espresso: #2a201b; --cream-ink: #f4ede4; --salmon: #f0937a;
+    --accent: #6f2a20; --espresso: #2a201b; --cream-ink: #f4ede4; --salmon: #f0937a;
     --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
     --display: "Anton", Impact, sans-serif; --script: "Mrs Saint Delafield", cursive;
   }
@@ -79,7 +79,7 @@
   .wm-rule i { display: block; width: 56px; height: 2px; margin: 12px 0 10px; background: var(--accent); }
   .wm-rule small { font: 600 11px var(--sans); letter-spacing: .16em; color: var(--ink); }
   .wm-caps { font: 700 24px/1 var(--serif); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-  .wm-lower { font: 400 28px/1 var(--serif); white-space: nowrap; }
+  .wm-lower { font: 500 32px/1 var(--serif); white-space: nowrap; }
   .wm-dot { font: 700 24px/1 var(--serif); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
   .wm-dot b { color: var(--accent); margin: 0 .2em; }
   .dark .wm-stacked em, .dark .wm-line em { color: var(--salmon); }
@@ -206,7 +206,7 @@
 <main class="sheet">
   <header class="masthead">
     <h1>Mae Cacao<em>Brand guidelines</em></h1>
-    <p class="meta">maecacao.ca<br />Portfolio ’26 · v1</p>
+    <p class="meta">maecacao.ca<br />Portfolio ’26 · v3</p>
   </header>
 
   <!-- LOGOS -->
@@ -231,21 +231,21 @@
     <h2 style="margin-top:40px">Secondary logo</h2>
     <p class="sub">A one-line version for small or narrow places: the nav bar, page footers, social headers.</p>
     <div class="opts" data-group="secondary" data-title="Secondary logo">
-      <div class="opt" role="button" tabindex="0" data-value="caps" data-label="Bold tracked caps (current nav)">
+      <div class="opt" role="button" tabindex="0" data-value="caps" data-label="Bold tracked caps">
         <div class="art"><div class="wm-caps">Mae Cacao</div></div>
-        <div class="cap"><b>A · Bold caps</b><small>What the nav uses now. Most legible at small sizes.</small></div>
+        <div class="cap"><b>A · Bold caps</b><small>Ink caps on paper. Most legible at small sizes.</small></div>
       </div>
       <div class="opt" role="button" tabindex="0" data-value="dot" data-label="Caps with rust middle dot">
         <div class="art"><div class="wm-dot">Mae<b>·</b>Cacao</div></div>
         <div class="cap"><b>B · Caps with dot</b><small>Same, with a small rust mark tying it to the palette.</small></div>
       </div>
-      <div class="opt" role="button" tabindex="0" data-value="lower" data-label="Regular upper and lower case">
+      <div class="opt" role="button" tabindex="0" data-value="lower" data-label="Upper and lower case (current nav)">
         <div class="art"><div class="wm-lower">Mae Cacao</div></div>
-        <div class="cap"><b>C · Upper &amp; lower</b><small>The old nav. Softer, but faint below 24px.</small></div>
+        <div class="cap"><b>C · Upper &amp; lower</b><small>What the nav uses now: medium weight, 22–28px so it stays legible.</small></div>
       </div>
       <div class="opt" role="button" tabindex="0" data-value="reversed" data-label="Bold caps reversed on espresso">
         <div class="art dark"><div class="wm-caps">Mae Cacao</div></div>
-        <div class="cap"><b>D · Reversed</b><small>On the dark footer colour, for dark backgrounds.</small></div>
+        <div class="cap"><b>D · Reversed</b><small>Cream caps on an espresso block.</small></div>
       </div>
     </div>
 
@@ -256,9 +256,9 @@
         <div class="art"><div class="sm sm-mc">MC</div></div>
         <div class="cap"><b>A · MC</b><small>Tight serif monogram in ink.</small></div>
       </div>
-      <div class="opt" role="button" tabindex="0" data-value="m" data-label="Italic M in rust">
+      <div class="opt" role="button" tabindex="0" data-value="m" data-label="Italic M (favicon: cream on an oxblood circle)">
         <div class="art"><div class="sm sm-m">M</div></div>
-        <div class="cap"><b>B · Italic M</b><small>Echoes the rust italic “Portfolio”.</small></div>
+        <div class="cap"><b>B · Italic M</b><small>The favicon, set cream on an oxblood circle.</small></div>
       </div>
       <div class="opt" role="button" tabindex="0" data-value="arch" data-label="MC in the stone arch">
         <div class="art"><div class="sm sm-arch">MC</div></div>
@@ -281,7 +281,7 @@
     <div class="two">
       <div>
         <h2>About the brand</h2>
-        <p class="about" contenteditable="true" data-edit="About the brand" spellcheck="true">I designed my own identity the way I build brand systems for clients: a small, fixed palette and a few typefaces doing clear jobs. A warm paper background and ink type keep the focus on the work itself, and a single rust accent marks what matters. Cormorant Garamond gives the name an editorial, print-minded voice, while Inter keeps every label and paragraph easy to read on screen. Accessibility is built in from the start: every colour pairing in this sheet is checked against WCAG AA contrast.</p>
+        <p class="about" contenteditable="true" data-edit="About the brand" spellcheck="true">I designed my own identity the way I build brand systems for clients: a small, fixed palette and a few typefaces doing clear jobs. A warm paper background and ink type keep the focus on the work itself, and a single oxblood accent marks what matters. Cormorant Garamond gives the name an editorial, print-minded voice, while Inter keeps every label and paragraph easy to read on screen. Accessibility is built in from the start: every colour pairing in this sheet is checked against WCAG AA contrast.</p>
       </div>
       <div>
         <h2>Tagline</h2>
@@ -307,10 +307,10 @@
     <h2>Accent colour</h2>
     <p class="sub">The one colour that marks what matters. Picking one here recolours this whole sheet so you can judge it.</p>
     <div class="opts" data-group="accent" data-title="Accent colour">
-      <div class="opt" role="button" tabindex="0" data-value="#8f3a22" data-label="Rust #8F3A22 (current)"><div class="art accent-art"></div><div class="cap"><b>A · Rust</b><small>Current. Warm and earthy.</small></div></div>
-      <div class="opt" role="button" tabindex="0" data-value="#6f2a20" data-label="Oxblood #6F2A20"><div class="art accent-art"></div><div class="cap"><b>B · Oxblood</b><small>Deeper and quieter, close to the brown vest.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="#8f3a22" data-label="Rust #8F3A22"><div class="art accent-art"></div><div class="cap"><b>A · Rust</b><small>The previous accent. Warm and earthy.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="#6f2a20" data-label="Oxblood #6F2A20 (current)"><div class="art accent-art"></div><div class="cap"><b>B · Oxblood</b><small>Current. Deeper and quieter, close to the brown vest.</small></div></div>
       <div class="opt" role="button" tabindex="0" data-value="#a33a24" data-label="Brick #A33A24"><div class="art accent-art"></div><div class="cap"><b>C · Brick</b><small>A little brighter, still clearly not terracotta.</small></div></div>
-      <div class="opt" role="button" tabindex="0" data-value="#b8301c" data-label="Signal red #B8301C (previous)"><div class="art accent-art"></div><div class="cap"><b>D · Signal red</b><small>The previous site red, for comparison.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="#b8301c" data-label="Signal red #B8301C (original)"><div class="art accent-art"></div><div class="cap"><b>D · Signal red</b><small>The original site red, for comparison.</small></div></div>
     </div>
 
     <h2 style="margin-top:40px">Full palette</h2>
@@ -401,8 +401,8 @@
 
 <script>
 (() => {
-  const KEY = "mc-brand-sheet-v1";
-  const DEFAULTS = { primary: "stacked", secondary: "caps", submark: "mc", tagline: "skills", accent: "#8f3a22", pattern: "none" };
+  const KEY = "mc-brand-sheet-v3"; // v3: picks from the second review round are now the defaults
+  const DEFAULTS = { primary: "stacked", secondary: "lower", submark: "m", tagline: "skills", accent: "#6f2a20", pattern: "none" };
   const state = Object.assign({ picks: { ...DEFAULTS }, notes: {}, edits: {} }, JSON.parse(localStorage.getItem(KEY) || "{}"));
   state.picks = { ...DEFAULTS, ...state.picks };
   const saved = document.getElementById("saved");
@@ -439,7 +439,7 @@
 
   function paintProfiles() {
     const src = document.querySelector(`[data-group="submark"] .opt[data-value="${state.picks.submark}"] .sm`);
-    const looks = [["round cream", "Circle · paper"], ["round dark", "Circle · espresso"], ["stone", "Square · stone"], ["round rust", "Circle · accent"]];
+    const looks = [["round cream", "Circle · paper"], ["round dark", "Circle · espresso"], ["stone", "Square · stone"], ["round rust", "Circle · accent (favicon)"]];
     document.getElementById("profiles").innerHTML = looks.map(([cls, cap]) => `<div><div class="pf ${cls}">${src.outerHTML}</div><p class="pf-cap">${cap}</p></div>`).join("");
   }
 

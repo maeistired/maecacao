@@ -8,7 +8,7 @@
   --ink: #161616;     /* text, heavy rules */
   --muted: #5f5b55;   /* secondary text: 6.0:1 on paper, 5.2:1 on stone */
   --line: #d9d4cc;    /* hairline dividers between sections and rows */
-  --accent: #8f3a22;  /* rust, accents only: 6.7:1 on paper, 5.8:1 on stone */
+  --accent: #6f2a20;  /* oxblood, accents only: 9.2:1 on paper, 8.0:1 on stone */
   --surface: var(--stone);
   --placeholder: var(--stone);
   --status: #3fae6a;  /* the "available" dot only */

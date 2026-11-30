@@ -1,6 +1,6 @@
 .heading { font-weight: 500; line-height: 1.02; }
 .line { display: block; }
-/* The second line of a heading keeps the heading colour; rust is saved for small accents. */
+/* The second line of a heading keeps the heading colour; oxblood is saved for small accents. */
 .accent { color: inherit; }
 
 .sans { font-family: var(--font-sans); letter-spacing: -0.02em; }

@@ -26,6 +26,15 @@
         ],
         "createdAt": "2026-11-30T18:35:19.240Z",
         "reason": "Claude: the 'Ruled' swatch is a pattern option shown for the user to choose, not page decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "brand/sheet.html"
+        ],
+        "createdAt": "2026-11-30T18:49:47.651Z",
+        "reason": "Claude: the arch swatch stands on the tile's bottom edge on purpose, as the hero arch stands on its rule"
       }
     ]
   }

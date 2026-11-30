@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<title>Mae Cacao — Brand guidelines (final sheet)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=block" rel="stylesheet" />
+<!--
+  The finished one-page brand sheet: letter portrait, 1275 × 1650 CSS px (8.5 × 11 in at 150 px/in).
+  The working sheet with options and notes is brand/index.html. This one has the final picks only.
+  Exported to public/images/maecacao-site/brand-sheet.jpg (see the project's README note in portfolio.js).
+-->
+<style>
+  :root {
+    --bg: #f4f1ec; --stone: #e7e1d8; --ink: #161616; --muted: #5f5b55; --line: #d9d4cc;
+    --accent: #6f2a20; --espresso: #2a201b; --cream: #f4ede4; --salmon: #f0937a;
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+    --display: "Anton", Impact, sans-serif; --script: "Mrs Saint Delafield", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #cfc8bd; }
+  body { font: 13px/1.5 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .page { width: 1275px; height: 1650px; margin: 0 auto; background: var(--bg); padding: 56px 72px 40px; display: flex; flex-direction: column; overflow: hidden; }
+
+  .mast { display: flex; justify-content: space-between; align-items: end; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .mast h1 { font: 500 68px/.84 var(--serif); letter-spacing: -.02em; text-transform: uppercase; }
+  .mast h1 em { display: block; margin-top: 12px; font-size: 38px; font-style: italic; text-transform: none; letter-spacing: -.01em; color: var(--accent); }
+  .mast p { text-align: right; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); line-height: 1.8; }
+
+  .row { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .row:last-of-type { border-bottom: 0; }
+  h2 { font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px; display: flex; gap: 10px; align-items: baseline; }
+  h2 span { font-weight: 400; letter-spacing: .02em; text-transform: none; color: var(--muted); font-size: 12px; }
+
+  .tile { display: grid; place-items: center; padding: 16px; border: 1px solid var(--line); }
+  .tile.dark { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+
+  /* logos */
+  .logos, .mid { display: grid; gap: 20px; }
+  .logos { grid-template-columns: 1.25fr 1fr 0.72fr; }
+  .primary .tile { height: 300px; }
+  .wm-stacked { font: 500 68px/.84 var(--serif); letter-spacing: -.02em; text-transform: uppercase; }
+  .wm-stacked span { display: block; }
+  .wm-stacked em { display: block; margin-top: 10px; font-size: 38px; font-style: italic; text-transform: none; color: var(--accent); letter-spacing: -.01em; }
+  .pair { display: grid; gap: 12px; }
+  .secondary .tile { height: 144px; }
+  .wm-caps { font: 700 30px/1 var(--serif); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .block { background: var(--espresso); color: var(--cream); padding: 14px 18px 13px 21px; }
+  .submark .tile { height: 144px; }
+  .sm { font: italic 600 100px/1 var(--serif); color: var(--accent); transform: translate(-3px, 4px); }
+  .dark .sm { color: var(--salmon); }
+  .wm-lower { font: 500 46px/1 var(--serif); letter-spacing: -.005em; white-space: nowrap; }
+  .fav { width: 104px; height: 104px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+  .fav .sm { font-size: 76px; color: var(--cream); transform: translate(-2px, 3px); }
+
+  /* profile + about */
+  .mid { grid-template-columns: 1fr 1.1fr; gap: 48px; }
+  .profiles { display: flex; gap: 18px; }
+  .pf { width: 96px; height: 96px; display: grid; place-items: center; }
+  .pf .sm { font-size: 70px; transform: translate(-2px, 3px); }
+  .pf.round { border-radius: 50%; } .pf.paper { border: 1px solid var(--line); }
+  .pf.dark { background: var(--espresso); } .pf.dark .sm { color: var(--salmon); }
+  .pf.stone { background: var(--stone); border-radius: 22px; }
+  .pf.ox { background: var(--accent); } .pf.ox .sm { color: var(--cream); }
+  .pfc { font-size: 12px; color: var(--muted); text-align: center; margin-top: 6px; }
+  .about p { font: 400 17px/1.5 var(--serif); }
+  .about .tagline { font: 600 11px var(--sans); letter-spacing: .14em; }
+  .tagline { margin-top: 16px; display: flex; align-items: center; gap: 12px; font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .tagline::before { content: ""; width: 40px; height: 2px; background: var(--accent); }
+
+  /* fonts */
+  .fonts { grid-template-columns: 1.5fr 1.5fr 1fr 1fr; gap: 14px; }
+  .font { border: 1px solid var(--line); padding: 16px 18px 14px; display: flex; flex-direction: column; }
+  .font .aa { height: 88px; display: flex; align-items: center; }
+  .font b { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .font small { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .font .set { font-size: 13px; margin: 4px 0 8px; color: var(--ink); letter-spacing: .02em; }
+
+  /* palette */
+  .palette { grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  .sw { height: 200px; padding: 11px 10px 10px; display: flex; flex-direction: column; border: 1px solid transparent; }
+  .sw b { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+  .sw .r { font-size: 11px; line-height: 1.35; opacity: .85; margin-top: 2px; }
+  .sw dl { margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 0 6px; font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sw dt { opacity: .75; } .sw dd { margin: 0; }
+  .ratio { margin-top: 8px; padding-top: 6px; border-top: 1px solid currentColor; font-size: 11px; opacity: .9; }
+  .groups { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 8px; font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .groups span:nth-child(1) { grid-column: span 3; } .groups span:nth-child(2) { grid-column: span 5; }
+  .groups span { border-top: 1px solid var(--muted); padding-top: 5px; }
+
+  /* elements */
+  .els { grid-template-columns: .6fr 1fr 1fr 1.4fr; gap: 14px; align-items: stretch; }
+  .el { border: 1px solid var(--line); height: 120px; padding: 12px 12px 0; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .el .cap { position: absolute; left: 12px; bottom: 8px; font-size: 12px; color: var(--muted); }
+  .arch { width: 54px; height: 72px; border-radius: 999px 999px 0 0; background: var(--stone); align-self: end; margin-bottom: 0; }
+  .lbl { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .lbl::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+  .pills { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .pill { border: 1px solid var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 500; }
+  .pill.solid { background: var(--ink); color: var(--bg); }
+  .pill.ox { background: var(--accent); border-color: var(--accent); color: var(--cream); }
+
+  .foot { margin-top: auto; display: flex; justify-content: space-between; padding-top: 14px; border-top: 2px solid var(--ink); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="mast">
+    <h1>Mae Cacao<em>Brand guidelines</em></h1>
+    <p>maecacao.ca<br />Portfolio ’26</p>
+  </header>
+
+  <section class="row logos">
+    <div class="primary">
+      <h2>Primary logo <span>hero, covers, résumé</span></h2>
+      <div class="tile"><div class="wm-stacked"><span>Mae</span><span>Cacao</span><em>Portfolio ’26</em></div></div>
+    </div>
+    <div class="secondary">
+      <h2>Secondary logo <span>nav bar, small spaces</span></h2>
+      <div class="pair">
+        <div class="tile"><div class="wm-lower">Mae Cacao</div></div>
+        <div class="tile dark"><div class="wm-lower">Mae Cacao</div></div>
+      </div>
+    </div>
+    <div class="submark">
+      <h2>Submark <span>favicon</span></h2>
+      <div class="pair">
+        <div class="tile"><div class="sm">M</div></div>
+        <div class="tile"><div class="fav"><span class="sm">M</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row mid">
+    <div>
+      <h2>Profile options</h2>
+      <div class="profiles">
+        <div><div class="pf round paper"><span class="sm">M</span></div><p class="pfc">Paper</p></div>
+        <div><div class="pf round dark"><span class="sm">M</span></div><p class="pfc">Espresso</p></div>
+        <div><div class="pf stone"><span class="sm">M</span></div><p class="pfc">Stone</p></div>
+        <div><div class="pf round ox"><span class="sm">M</span></div><p class="pfc">Oxblood · favicon</p></div>
+      </div>
+    </div>
+    <div class="about">
+      <h2>About design</h2>
+      <p>I designed my own identity the way I build brand systems for clients: a small, fixed palette and a few typefaces doing clear jobs. Warm paper and ink keep the focus on the work, and a single oxblood accent marks what matters. Every colour pairing here is checked against WCAG AA contrast.</p>
+      <p class="tagline about-tag">Typography · Layout · Print · Accessible design</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Fonts</h2>
+    <div class="fonts" style="display:grid">
+      <div class="font"><div class="aa" style="font:500 72px/1 var(--serif)">Aa</div><b>Cormorant Garamond</b><p class="set" style="font-family:var(--serif);font-size:16px">Medium · Bold · <i>Italic</i></p><small>Primary. Name, headings, project titles.</small></div>
+      <div class="font"><div class="aa" style="font:400 62px/1 var(--sans)">Aa</div><b>Inter</b><p class="set">Regular · Medium · Semibold</p><small>Secondary. Body, labels, navigation, buttons.</small></div>
+      <div class="font"><div class="aa" style="font:400 70px/1 var(--display)">01</div><b>Anton</b><small>Numerals only.</small></div>
+      <div class="font"><div class="aa" style="font:400 66px/1 var(--script)">you</div><b>Mrs Saint Delafield</b><small>One word, once per piece.</small></div>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Colour palette <span>CMYK is a starting conversion; proof before print</span></h2>
+    <div class="palette" id="palette" style="display:grid">
+      <div class="sw" data-hex="#f4f1ec" data-name="Paper" data-role="Background"></div>
+      <div class="sw" data-hex="#161616" data-name="Ink" data-role="Text"></div>
+      <div class="sw" data-hex="#6f2a20" data-name="Oxblood" data-role="Accent, 10% max"></div>
+      <div class="sw" data-hex="#2a201b" data-name="Espresso" data-role="Dark areas, footer"></div>
+      <div class="sw" data-hex="#e7e1d8" data-name="Stone" data-role="Fills, the arch"></div>
+      <div class="sw" data-hex="#5f5b55" data-name="Muted" data-role="Supporting text"></div>
+      <div class="sw" data-hex="#d9d4cc" data-name="Line" data-role="Hairline rules"></div>
+      <div class="sw" data-hex="#f0937a" data-name="Salmon" data-role="Accent on espresso"></div>
+    </div>
+    <div class="groups"><span>Primary</span><span>Secondary</span></div>
+  </section>
+
+  <section class="row">
+    <h2>Graphic elements</h2>
+    <div class="els" style="display:grid">
+      <div class="el" style="justify-items:end;padding-right:22px"><div class="arch"></div><span class="cap">The arch</span></div>
+      <div class="el"><p class="tagline" style="margin:0 0 14px">Tagline rule</p><span class="cap">2px oxblood rule</span></div>
+      <div class="el"><p class="lbl">Section label</p><span class="cap">Hairline lead-in, 11px caps</span></div>
+      <div class="el"><div class="pills"><span class="pill solid">See my work</span><span class="pill">Get in touch</span><span class="pill ox">Contact</span></div><span class="cap">Pill buttons, 44px tall</span></div>
+    </div>
+  </section>
+
+  <footer class="foot"><span>Mae Cacao · Brand guidelines</span><span>maecacao.ca</span></footer>
+</main>
+<script>
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (h) => { const c = rgb(h).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const cmyk = (h) => { const [r, g, b] = rgb(h).map((v) => v / 255); const k = 1 - Math.max(r, g, b); return [(1 - r - k) / (1 - k), (1 - g - k) / (1 - k), (1 - b - k) / (1 - k), k].map((v) => Math.round(v * 100)); };
+  document.querySelectorAll(".sw").forEach((sw) => {
+    const hex = sw.dataset.hex, dark = lum(hex) < .2, fg = dark ? "#f4ede4" : "#161616";
+    const [r, g, b] = rgb(hex), [c, m, y, k] = cmyk(hex);
+    sw.style.background = hex; sw.style.color = fg;
+    if (hex === "#f4f1ec") sw.style.borderColor = "#d9d4cc";
+    const pair = hex === "#f4f1ec" ? "Ink " + ratio(hex, "#161616").toFixed(1) + ":1" : (dark ? "Cream " : "Ink ") + ratio(hex, fg).toFixed(1) + ":1";
+    sw.innerHTML = `<b>${sw.dataset.name}</b><span class="r">${sw.dataset.role}</span>
+      <dl><dt>HEX</dt><dd>${hex.slice(1).toUpperCase()}</dd><dt>RGB</dt><dd>${r} ${g} ${b}</dd><dt>CMYK</dt><dd>${c} ${m} ${y} ${k}</dd></dl>
+      <p class="ratio">${pair}</p>`;
+  });
+</script>
+</body>
+</html>

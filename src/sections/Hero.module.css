@@ -41,7 +41,7 @@
 }
 .name > span { display: block; }
 
-/* "Portfolio '26": the serif's italic in rust, about half the name's size, read as part of the name. */
+/* "Portfolio '26": the serif's italic in oxblood, about half the name's size, read as part of the name. */
 .name > .edition {
   margin-top: 0.12em;
   font-size: 0.52em;
@@ -53,7 +53,7 @@
   color: var(--accent);
 }
 
-/* A short rust rule ties the name to the tagline beneath it. */
+/* A short oxblood rule ties the name to the tagline beneath it. */
 .tagline {
   display: flex;
   align-items: center;
@@ -87,7 +87,7 @@
 .primary:hover { background: var(--accent); border-color: var(--accent); }
 .secondary:hover { color: var(--accent); border-color: var(--accent); }
 
-/* The résumé is a quiet text link beside the two buttons, underlined in rust. */
+/* The résumé is a quiet text link beside the two buttons, underlined in oxblood. */
 .resume {
   display: inline-flex;
   align-items: center;
