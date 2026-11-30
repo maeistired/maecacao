@@ -41,6 +41,18 @@
 }
 .name > span { display: block; }
 
+/* "Portfolio '26": the serif's italic in rust, about half the name's size, read as part of the name. */
+.name > .edition {
+  margin-top: 0.12em;
+  font-size: 0.52em;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--accent);
+}
+
 /* A short rust rule ties the name to the tagline beneath it. */
 .tagline {
   display: flex;
