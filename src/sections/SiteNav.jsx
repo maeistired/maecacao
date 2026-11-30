@@ -73,7 +73,7 @@ function MenuRow({ to, title, count, end }) {
 
 /**
  * Site navigation: one bar at the top of every page.
- * The name and Home go home; Work and About open menus; Contact jumps to the footer on the current page.
+ * The name and Home go home; Work and About open menus; Résumé opens the PDF; Contact jumps to the footer.
  * categories: the ones with projects. hidden: tuck the bar away while scrolling down.
  */
 export default function SiteNav({ profile, categories = [], projects = [], hidden = false }) {
@@ -120,6 +120,13 @@ export default function SiteNav({ profile, categories = [], projects = [], hidde
               <MenuRow to={`${paths.about}#approach`} title="How I work" />
               <MenuRow to={`${paths.about}#skills`} title="Skills & tools" />
             </MenuItem>
+            {profile.resume && (
+              <li className={`${s.item} ${s.resumeItem}`}>
+                <a href={profile.resume} className={`${s.link} ${s.plain}`} target="_blank" rel="noreferrer">
+                  Résumé<span className="sr-only"> (PDF, opens in a new tab)</span>
+                </a>
+              </li>
+            )}
             <li className={s.item}>
               <a href="#contact" className={`${s.link} ${s.contact}`}>Contact</a>
             </li>

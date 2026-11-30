@@ -158,6 +158,7 @@
   .links { gap: 0; }
   .link { padding: 0 2px 0 6px; font-size: 13px; }
   .homeItem { display: none; } /* the name beside it already goes home */
+  .resumeItem { display: none; } /* no room; the hero links the résumé instead */
   .chevron { width: 24px; }
   .contact { margin-left: 4px; padding: 0 14px; }
 }

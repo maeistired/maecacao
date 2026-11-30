@@ -27,6 +27,11 @@ export default function Hero({ profile }) {
           <div className={s.actions}>
             <a className={s.primary} href="#work">See my work</a>
             <a className={s.secondary} href="#contact">Get in touch</a>
+            {profile.resume && (
+              <a className={s.resume} href={profile.resume} target="_blank" rel="noreferrer">
+                Résumé (PDF)<span className="sr-only">, opens in a new tab</span>
+              </a>
+            )}
           </div>
         </div>
         {profile.photo && (

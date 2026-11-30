@@ -25,7 +25,7 @@ export const profile = {
   website: "maecacao.ca",
   linkedin: "linkedin.com/in/maecacao",
   instagram: "", // [ADD: Instagram handle, without the @]
-  resume: "", // [ADD: résumé PDF in /public, e.g. "/Mae-Cacao-Resume.pdf"; the link stays hidden until set]
+  resume: "", // [ADD: résumé PDF in /public, e.g. "/files/Mae-Cacao-Resume.pdf"; the links stay hidden until set]
   location: "Toronto, ON",
 };
 
