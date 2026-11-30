@@ -1,111 +1,132 @@
 /*
- * One screen, edge to edge: the hero is exactly the window's height minus the nav bar
- * (never shorter than 520px, e.g. a phone turned sideways), and spans the full width.
+ * Landscape: one screen under the nav bar (never shorter than 560px). Name and intro on the left,
+ * the portrait arch on the right, standing on the hero's bottom rule.
  */
 .hero {
-  --hero-h: max(calc(100svh - var(--nav-h)), 520px);
-  /* the wordmark spans the width, unless the screen is short; then height decides */
-  --wordmark-size: min((100vw - 2 * var(--page-pad)) / 3.8, var(--hero-h) * 0.43);
-  --rise: calc(var(--wordmark-size) * 0.4); /* how far the head rises into the wordmark */
+  --hero-h: max(calc(100svh - var(--nav-h)), 560px);
   display: flex;
   flex-direction: column;
-  height: var(--hero-h);
-  max-width: none;
+  min-height: var(--hero-h);
   padding-top: var(--space-4);
   padding-bottom: 0;
 }
-.hero > header { margin-bottom: var(--space-3); }
+.hero > header { margin-bottom: 0; }
 
-/* Landscape: name and intro on the left, the portrait on the right, filling the rest of the height. */
 .body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "head portrait"
-    "text portrait";
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   column-gap: var(--space-6);
-  row-gap: var(--space-4);
-  margin-top: var(--space-4);
+  align-items: stretch;
 }
-.head { grid-area: head; }
-.head h1 { font-size: min(clamp(40px, 6vw, 80px), 8.5svh); }
-.text { grid-area: text; min-height: 0; padding-bottom: var(--space-4); }
-.text p { max-width: 62ch; }
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-6);
+}
+
+/* The name is the wordmark: the serif in caps, one word per line. */
+.name {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(56px, min(10vw, 14svh), 168px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.name > span { display: block; }
+
+/* A short rust rule ties the name to the tagline beneath it. */
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.tagline::before { content: ""; flex: none; width: 48px; height: 2px; background: var(--accent); }
+
+.intro { margin-top: var(--space-4); }
+.intro p { max-width: 52ch; }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.primary { background: var(--ink); color: var(--bg); }
+.primary:hover { background: var(--accent); border-color: var(--accent); }
+.secondary:hover { color: var(--accent); border-color: var(--accent); }
 
 /*
- * Cut-out portrait: the head rises into the bottom of the wordmark, the figure stands on
- * an accent disc, and the hero's bottom rule crops both (clip-path cuts the bottom edge only).
+ * Portrait: a tall stone arch standing on the bottom rule. The figure stands in it, and its head
+ * clears the top of the arch a little; the bottom edge crops both.
  */
 .portrait {
-  grid-area: portrait;
   position: relative;
-  z-index: 1;
   align-self: end;
-  justify-self: end;
-  height: calc(100% + var(--rise));
-  max-width: 46vw;
-  aspect-ratio: 1000 / 1380; /* shows the figure down to the crossed arms */
-  margin-top: calc(-1 * var(--rise));
-  clip-path: inset(-100vmax -100vmax 0 -100vmax);
+  justify-self: center;
+  width: min(100%, 520px);
+  height: calc(100% - var(--space-5));
+  max-height: 820px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0;
 }
-.disc {
+.arch {
   position: absolute;
-  left: -8%;
-  width: 108%;
-  top: 24%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--accent);
+  inset: 12% 0 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--stone);
 }
 .figure {
-  position: relative;
-  width: 100%;
-  height: auto;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
 }
 
-/* small phones: keep the two labels on one line */
+/* Upright screens and phones: the arch first, then the name and intro, at natural height. */
+@media (max-aspect-ratio: 1/1), (max-width: 720px) {
+  .hero { min-height: 0; }
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .portrait { order: -1; height: min(48svh, 560px); width: min(100%, 420px); margin-top: var(--space-4); }
+  .copy { padding-block: var(--space-5) var(--space-6); border-top: 1px solid var(--line); }
+}
+
 @media (max-width: 400px) {
   .hero > header { font-size: 10px; letter-spacing: 0.08em; white-space: nowrap; }
 }
 
-/* only used on phones, see below */
-.introBelow { display: none; }
-
-/* Short, wide screens (laptops): tighten so the left column still fits. */
-@media (max-height: 760px) and (min-aspect-ratio: 1/1) {
-  .signature { display: none; }
-  .body { row-gap: var(--space-3); margin-top: var(--space-3); }
-  .hero > header { margin-bottom: var(--space-2); }
-}
-
-/*
- * Upright screens (tablets held upright, phones): the portrait takes the middle of the screen,
- * standing on a rule, with the name below it.
- */
-@media (max-aspect-ratio: 1/1), (max-width: 720px) {
-  .body {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    grid-template-areas: "portrait" "head" "text";
-    row-gap: 0;
-  }
-  .portrait { justify-self: center; max-width: 100%; }
-  .head { padding: var(--space-4) 0; border-top: 1px solid var(--line); }
-  .text { padding-bottom: var(--space-5); }
-}
-
-/* Phones: the intro paragraph moves just below the hero. */
-@media (max-width: 720px) {
-  .text { display: none; }
-  .head { padding: var(--space-3) 0 var(--space-4); }
-  .introBelow {
-    display: block;
-    max-width: var(--page-width);
-    margin: 0 auto;
-    padding: var(--space-5) var(--page-pad);
-    border-bottom: 1px solid var(--line);
-  }
+/* Short, wide screens (laptops): tighten the column so both actions stay in the first screen. */
+@media (max-height: 800px) and (min-aspect-ratio: 1/1) {
+  .copy { padding-block: var(--space-4); }
+  .name { font-size: clamp(56px, min(10vw, 12svh), 168px); }
+  .intro p { max-width: 64ch; }
+  .tagline { margin-top: var(--space-4); }
+  .intro { margin-top: var(--space-3); }
+  .actions { margin-top: var(--space-4); }
 }

@@ -13,7 +13,7 @@ component.
 | `--ink` | `#161616` | Text, heavy rules, the outlined Contact button |
 | `--muted` | `#5f5b55` | Secondary text (6.0:1 on paper, 5.2:1 on stone) |
 | `--line` | `#d9d4cc` | Hairline dividers between sections and rows |
-| `--accent` Red | `#b8301c` | Accent only (5.4:1 on paper): hero disc, current-page underline, hover titles, the second word of headings |
+| `--accent` Rust | `#8f3a22` | Accent only (6.7:1 on paper, 5.8:1 on stone): the hero's tagline rule, current-page underline, Contact button, hover titles and links |
 | `--status` | `#3fae6a` | The "available" dot in Contact, nothing else |
 
 **Contact footer** (the one dark area): `--footer-bg #2a201b`, `--footer-ink #f4ede4`,
@@ -21,16 +21,16 @@ component.
 
 ### Rules
 1. No other hues in the site's own interface. If something needs a fill, use `--stone`.
-2. Red is an accent: roughly 10% of any screen at most. Never a section background.
+2. Rust is an accent: roughly 10% of any screen at most. Never a section background.
 3. Sections are separated by a 1px `--line` rule, never by a change of background. Contact is the only exception.
 4. Project colours (`tint`, `bandInk` in `src/data/portfolio.js`) appear only on that project's own page. Everywhere else, project images sit on `--stone`.
 5. Every text/background pairing passes WCAG AA (4.5:1 for body text).
 
 ## Type
-- **Anton** (`--font-display`): the PORTFOLIO wordmark and numerals.
-- **Cormorant Garamond** (`--font-serif`): headings, project titles, the name in the bar.
+- **Anton** (`--font-display`): numerals only.
+- **Cormorant Garamond** (`--font-serif`): headings, project titles, the name in the bar, and the hero wordmark (the name in caps, one word per line). Both lines of a heading are ink; colour never marks the second word.
 - **Inter** (`--font-sans`): body, navigation, labels. Small labels in caps with wide tracking.
-- **Mrs Saint Delafield** (`--font-script`): the signature only.
+- **Mrs Saint Delafield** (`--font-script`): the "you" in Contact only.
 - Menus and secondary navigation use the nav bar's own type (14px Inter 500); nothing in a menu is larger than the bar.
 
 ## Shape and layout
