@@ -1,50 +1,178 @@
-import { useOutletContext, useParams } from "react-router";
-import { Page, Heading, Text, Grid, Stack } from "../ui";
-import { ProjectIndex, ProjectFeature, CategoryTabs, BusinessShowcase } from "../sections";
+import { useState } from "react";
+import { useNavigate, useOutletContext, useParams, useSearchParams } from "react-router";
+import { Page, Heading } from "../ui";
+import { ProjectIndex, ProjectFeature, BusinessShowcase } from "../sections";
 import { usePageTitle } from "../features/navigation";
-import { projectsIn } from "../features/projects";
+import { projectsIn, paths } from "../features/projects";
 import NotFoundPage from "./NotFoundPage";
+import s from "./WorkPage.module.css";
+
+const plural = (n) => `${n} ${n === 1 ? "project" : "projects"}`;
+const list = (value) => (value ? value.split(",").filter(Boolean) : []);
+
+/** Everything a visitor might type: title, tags, tools, role, context and summary. */
+const haystack = (p) =>
+  [p.title, ...(p.tags ?? []), p.tools, p.role, p.context, p.description, p.year].filter(Boolean).join(" ").toLowerCase();
+const matchesQuery = (p, query) => {
+  const text = haystack(p);
+  return query.toLowerCase().split(/\s+/).filter(Boolean).every((w) => text.includes(w));
+};
 
 /**
- * /work lists every project, then each one's full write-up below; /work/:categoryId narrows both
- * to one category (or shows the business showcase). Index rows jump to the write-ups.
+ * /work works like a shop's results page: filters in a sidebar (Area and Skill checkboxes with
+ * counts, ticks in one group widen, groups narrow each other), a search box and a results line
+ * above the list, then each project's write-up below. Filters live in the address
+ * (?area=…&skill=…&q=…) so a filtered list can be shared. /work/:categoryId opens with that area
+ * ticked; a "showcase" category (the business) keeps its own page.
  */
 export default function WorkPage() {
   const { categoryId } = useParams();
   const { projects, categories } = useOutletContext();
-  const category = categoryId ? categories.find((c) => c.id === categoryId) : null;
-  usePageTitle(category ? category.title : "Work");
-  if (categoryId && !category) return <NotFoundPage />;
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const [panelOpen, setPanelOpen] = useState(false);
 
-  const list = category ? projectsIn(projects, category.id) : projects;
-  const showcase = category?.kind === "showcase";
+  const routeCategory = categoryId ? categories.find((c) => c.id === categoryId) : null;
+  const showcase = routeCategory?.kind === "showcase";
+  const areaOptions = categories.filter((c) => c.kind !== "showcase" && projectsIn(projects, c.id).length > 0);
+  const skillOptions = [...new Set(projects.flatMap((p) => p.tags ?? []))].sort((a, b) => a.localeCompare(b));
+
+  const query = params.get("q") ?? "";
+  const areas = categoryId && !showcase ? [categoryId] : list(params.get("area"));
+  const skills = list(params.get("skill"));
+  const single = areas.length === 1 ? categories.find((c) => c.id === areas[0]) : null;
+
+  usePageTitle(showcase ? routeCategory.title : single ? single.title : "Work");
+  if (categoryId && !routeCategory) return <NotFoundPage />;
+
+  /** Writes the filters to /work?… (leaving an area's own address once its filters change). */
+  const apply = (next) => {
+    const merged = { area: areas, skill: skills, q: query, ...next };
+    const search = new URLSearchParams();
+    if (merged.area.length) search.set("area", merged.area.join(","));
+    if (merged.skill.length) search.set("skill", merged.skill.join(","));
+    if (merged.q) search.set("q", merged.q);
+    if (categoryId) navigate({ pathname: paths.work, search: search.toString() }, { replace: true, preventScrollReset: true });
+    else setParams(search, { replace: true, preventScrollReset: true });
+  };
+  const toggle = (key, values, value) =>
+    apply({ [key]: values.includes(value) ? values.filter((v) => v !== value) : [...values, value] });
+
+  // Each filter group narrows by the others but not by itself, so its counts show what ticking adds.
+  const byQuery = query.trim() ? projects.filter((p) => matchesQuery(p, query)) : projects;
+  const inAreas = (p, ids) => !ids.length || ids.some((id) => projectsIn([p], id).length);
+  const hasSkills = (p, tags) => !tags.length || tags.some((t) => (p.tags ?? []).includes(t));
+  const results = byQuery.filter((p) => inAreas(p, areas) && hasSkills(p, skills));
+  const areaCount = (id) => byQuery.filter((p) => hasSkills(p, skills) && projectsIn([p], id).length).length;
+  const skillCount = (tag) => byQuery.filter((p) => inAreas(p, areas) && (p.tags ?? []).includes(tag)).length;
+  const activeCount = areas.length + skills.length + (query.trim() ? 1 : 0);
+
+  if (showcase) {
+    return (
+      <Page id="work" label="Work" meta={plural(projectsIn(projects, routeCategory.id).length)}>
+        <Heading as="h1" variant="serif" accent={routeCategory.title} />
+        <BusinessShowcase category={routeCategory} projects={projectsIn(projects, routeCategory.id)} />
+      </Page>
+    );
+  }
+
+  const group = (title, key, options, selected, count) => (
+    <fieldset className={s.group}>
+      <legend className={s.legend}>{title}</legend>
+      {options.map(({ value, label }) => {
+        const n = count(value);
+        const checked = selected.includes(value);
+        return (
+          <label key={value} className={`${s.option} ${!n && !checked ? s.none : ""}`}>
+            <input type="checkbox" className={s.box} checked={checked} onChange={() => toggle(key, selected, value)} />
+            <span className={s.optionLabel}>{label}</span>
+            <span className={s.optionCount}>{n}</span>
+          </label>
+        );
+      })}
+    </fieldset>
+  );
 
   return (
     <>
-      <Page id="work" label="Work" meta={`${list.length} ${list.length === 1 ? "project" : "projects"}`}>
-        <Stack gap={5}>
-          <Grid columns={2} align="end">
-            {category ? (
-              <Heading as="h1" variant="serif" accent={category.title} />
+      <Page id="work" label="Work" meta={plural(projects.length)}>
+        {single ? (
+          <Heading as="h1" variant="serif" accent={single.title} />
+        ) : (
+          <Heading as="h1" variant="serif" accent="Work">All</Heading>
+        )}
+
+        <div className={s.layout}>
+          <aside className={s.sidebar} aria-label="Filters">
+            <button
+              type="button"
+              className={s.toggle}
+              aria-expanded={panelOpen}
+              aria-controls="work-filters"
+              onClick={() => setPanelOpen((o) => !o)}
+            >
+              Filters{activeCount > 0 && <span className={s.badge}>{activeCount}</span>}
+              <svg viewBox="0 0 12 12" aria-hidden="true" className={s.chevron}><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+            </button>
+            <div id="work-filters" className={`${s.panel} ${panelOpen ? s.open : ""}`}>
+              {group("Area", "area", areaOptions.map((c) => ({ value: c.id, label: c.title })), areas, areaCount)}
+              {group("Skill", "skill", skillOptions.map((t) => ({ value: t, label: t })), skills, skillCount)}
+              {activeCount > 0 && (
+                <button type="button" className={s.clearAll} onClick={() => apply({ area: [], skill: [], q: "" })}>
+                  Clear all filters
+                </button>
+              )}
+            </div>
+          </aside>
+
+          <div className={s.main}>
+            <div className={s.search} role="search">
+              <label htmlFor="project-search" className="sr-only">Search projects</label>
+              <svg className={s.icon} viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              <input
+                id="project-search"
+                type="search"
+                className={s.input}
+                placeholder="Search projects, tools or skills"
+                value={query}
+                onChange={(e) => apply({ q: e.target.value })}
+                autoComplete="off"
+                spellCheck="false"
+              />
+              {query && (
+                <button type="button" className={s.clear} onClick={() => apply({ q: "" })}>
+                  <span aria-hidden="true">×</span>
+                  <span className="sr-only">Clear search</span>
+                </button>
+              )}
+            </div>
+
+            <p className={s.results} role="status">
+              <span className={s.count}>
+                {results.length === projects.length ? plural(projects.length) : `${results.length} of ${plural(projects.length)}`}
+                {query.trim() && <> for “{query.trim()}”</>}
+              </span>
+              {single?.audience && <span className={s.hint}>{single.audience}</span>}
+            </p>
+
+            {results.length > 0 ? (
+              <ProjectIndex projects={results} label="Projects" to={(p) => `#${p.id}`} />
             ) : (
-              <Heading as="h1" variant="serif" accent="Work">All</Heading>
+              <div className={s.empty}>
+                <p>No projects match these filters.</p>
+                <p className={s.emptyHint}>Try removing a filter, or search for a tool like Figma or InDesign.</p>
+                <button type="button" className={s.reset} onClick={() => apply({ area: [], skill: [], q: "" })}>
+                  Clear all filters
+                </button>
+              </div>
             )}
-            <Text size="sm">{category ? category.blurb : "Every project. Choose an area to narrow the list."}</Text>
-          </Grid>
-          <CategoryTabs categories={categories} projects={projects} />
-          {showcase ? (
-            <BusinessShowcase category={category} projects={list} />
-          ) : (
-            <ProjectIndex
-              projects={list}
-              label={category ? `${category.title} projects` : "All projects"}
-              to={(p) => `#${p.id}`}
-            />
-          )}
-        </Stack>
+          </div>
+        </div>
       </Page>
-      {!showcase &&
-        list.map((p, i) => <ProjectFeature key={p.id} project={p} number={i + 1} headingAs="h2" pageLink />)}
+      {results.map((p, i) => <ProjectFeature key={p.id} project={p} number={i + 1} headingAs="h2" pageLink />)}
     </>
   );
 }

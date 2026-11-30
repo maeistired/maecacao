@@ -1,0 +1,193 @@
+/* Work page: filters in a sidebar, search and a results line above the list. */
+
+.layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-top: var(--space-5);
+}
+
+/* Sidebar: stays in view while the list scrolls. */
+.sidebar { position: sticky; top: calc(var(--nav-h) + var(--space-4)); }
+.toggle { display: none; }
+.panel { display: grid; gap: var(--space-5); }
+
+.group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.legend {
+  width: 100%;
+  padding: 0 0 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.option:hover .optionLabel { color: var(--accent); }
+.box {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: var(--bg);
+  cursor: pointer;
+}
+.box::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: solid var(--bg);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+}
+.box:checked { background: var(--ink); }
+.box:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+.box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.optionCount { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* No matches with the current filters: still clickable, but quieter. */
+.none { color: var(--muted); }
+.none .box { border-color: var(--muted); }
+
+.clearAll {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 14px var(--font-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.clearAll:hover { color: var(--accent); }
+
+/* Search */
+.main { min-width: 0; }
+.search { position: relative; }
+.icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 52px 0 48px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px var(--font-sans);
+  appearance: none;
+}
+.input::placeholder { color: var(--muted); }
+.input::-webkit-search-cancel-button { display: none; } /* our own clear button is larger and labelled */
+.input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.clear:hover { color: var(--ink); background: var(--stone); }
+
+/* Results line: the count, and with one area ticked, who it suits. */
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: var(--space-4) 0 0;
+  padding-bottom: var(--space-3);
+  font-size: 14px;
+  color: var(--muted);
+}
+.count { color: var(--ink); font-weight: 500; }
+.hint { display: inline-flex; align-items: baseline; gap: 16px; }
+.hint::before { content: ""; width: 1px; height: 12px; background: var(--line); align-self: center; }
+
+.empty { padding: var(--space-5) 0; border-top: 1px solid var(--ink); }
+.empty p { margin: 0; font: 500 24px/1.3 var(--font-serif); }
+.empty .emptyHint { margin-top: 6px; font: 400 15px var(--font-sans); color: var(--muted); }
+.reset {
+  margin-top: var(--space-3);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: 500 14px var(--font-sans);
+  cursor: pointer;
+}
+.reset:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Tablets and phones: the sidebar folds into a "Filters" button above the results. */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-top: var(--space-4); }
+  .sidebar { position: static; }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink);
+    font: 500 14px var(--font-sans);
+    cursor: pointer;
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12px;
+  }
+  .chevron { width: 12px; height: 12px; transition: transform 0.2s; }
+  .toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+  .panel { display: none; padding: var(--space-4) 0 var(--space-2); }
+  .panel.open { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); column-gap: var(--space-5); }
+  .panel.open .clearAll { grid-column: 1 / -1; }
+  .hint::before { display: none; } /* the hint wraps under the count here, so no divider */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron { transition: none; }
+}
