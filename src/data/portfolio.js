@@ -24,6 +24,7 @@ export const profile = {
   phone: "",
   website: "maecacao.ca",
   linkedin: "linkedin.com/in/maecacao",
+  github: "maeistired", // GitHub username
   instagram: "", // [ADD: Instagram handle, without the @]
   resume: "", // [ADD: résumé PDF in /public, e.g. "/files/Mae-Cacao-Resume.pdf"; the links stay hidden until set]
   location: "Toronto, ON",
