@@ -11,6 +11,21 @@
         ],
         "createdAt": "2026-11-30T18:34:07.902Z",
         "reason": "Claude: L372 is the tone-on-tone decorative pattern swatch (aria-hidden), not readable text"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T18:35:11.187Z",
+        "reason": "Claude: Inter is the site's established body/UI face per DESIGN.md; the brand sheet documents it"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "brand/index.html"
+        ],
+        "createdAt": "2026-11-30T18:35:19.240Z",
+        "reason": "Claude: the 'Ruled' swatch is a pattern option shown for the user to choose, not page decoration"
       }
     ]
   }
