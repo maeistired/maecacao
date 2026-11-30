@@ -77,7 +77,53 @@ export const skills = [
 ];
 
 /**
+ * Categories: the tabs on the Work page and the cards on the home page, in this order.
+ *
+ * featured: id of the project shown for this category on the home page
+ *   (if empty, the first project in that category is used).
+ * A category with no projects yet is hidden everywhere.
+ * kind: "showcase" gives the category its own page (intro + all its pieces grouped by `group`)
+ *   instead of the usual list. Used for the business.
+ */
+export const categories = [
+  {
+    id: "print-layout",
+    title: "Print & Layout",
+    blurb: "Print-ready production, editorial layout, information design and typography.",
+    featured: "dual-format-portfolio",
+  },
+  {
+    id: "branding-marketing",
+    title: "Branding & Marketing",
+    blurb: "Identities, brand guidelines and the campaigns, social posts and emails built on them.",
+    featured: "amacss",
+  },
+  {
+    id: "web-ui",
+    title: "Web & UI",
+    blurb: "Accessible websites and interfaces, from Figma prototype to launch.",
+    featured: "print-speak",
+  },
+  {
+    id: "business",
+    kind: "showcase",
+    title: "Choco Makes",
+    blurb: "My small business: handmade sketchbooks and notepads, plus 3D-printed clickers, made in small batches.",
+    intro:
+      "Choco Makes is the small business I run on my own: handmade sketchbooks and notepads, plus 3D-printed clicker fidgets, made about 10 to 20 at a time. I design everything for it, from the products to the brand and the shop website.",
+    role: "Owner & designer",
+    link: "https://chocomakes.shop/",
+    featured: "",
+  },
+];
+
+/**
  * Projects, in the order they appear on the site.
+ *
+ * categories: one or more category ids from above; the first is the project's home
+ *   (used for the breadcrumb and previous / next links).
+ * tags: short labels shown with the project (not filters).
+ * group: business pieces only, e.g. "Brand", "Packaging", "Social", "Web"; groups the showcase page.
  *
  * images: { src, alt } shown in the case study. The first one is the cover.
  * Placement, tint and captions are explained in src/sections/ProjectFeature.jsx.
@@ -89,11 +135,12 @@ export const skills = [
 export const seedProjects = [
   {
     id: "dual-format-portfolio",
-    thumb: "/images/dual-format-portfolio/interactive-cover.jpg", // preview in the Selected Work list: one complete piece, never cropped
+    thumb: "/images/dual-format-portfolio/interactive-cover.jpg", // preview on the home page and in the Work list: one complete piece, never cropped
     title: "Dual-Format Portfolio",
     tint: "#c4c1cf",
     bandTitle: "One layout, two formats",
-    category: "Print Production · Layout",
+    categories: ["print-layout"],
+    tags: ["Print Production", "Layout"],
     context: "Prepress & Print Production course",
     year: "Winter 2026",
     role: "Designer & prepress",
@@ -155,7 +202,8 @@ export const seedProjects = [
     title: "AMACSS Brand & Campaigns",
     tint: "#d1d3d4",
     bandTitle: "Campaigns, from feed to inbox",
-    category: "Brand · Marketing · Email · Web",
+    categories: ["branding-marketing", "web-ui"],
+    tags: ["Brand", "Marketing", "Email", "Web"],
     context: "AMACSS, University of Toronto Scarborough",
     year: "2025–2026",
     role: "Director of Marketing & Technology",
@@ -239,7 +287,8 @@ export const seedProjects = [
     bandInk: "#ffffff",
     bandTitle: "Four checks, one glance",
     bandColumns: 2,
-    category: "Information Design · Layout",
+    categories: ["print-layout"],
+    tags: ["Information Design", "Layout"],
     context: "Design & Layout course",
     year: "Fall 2024",
     role: "Designer",
@@ -305,7 +354,8 @@ export const seedProjects = [
     title: "AquaLens Brand Identity",
     tint: "#73cae6",
     bandTitle: "One brand, every format",
-    category: "Branding",
+    categories: ["branding-marketing"],
+    tags: ["Branding"],
     context: "Design & Layout course",
     year: "Fall 2024",
     role: "Designer",
@@ -373,7 +423,8 @@ export const seedProjects = [
     bandInk: "#ffffff",
     bandTitle: "One home for a 12-person team",
     bandColumns: 2,
-    category: "Web Design · Accessibility",
+    categories: ["web-ui"],
+    tags: ["Web Design", "Accessibility"],
     context: "Project Management course, Toronto Metropolitan University",
     year: "Fall 2026",
     role: "Website Manager",
@@ -441,7 +492,8 @@ export const seedProjects = [
     tint: "#e5e8f0",
     bandTitle: "Designed to be run by students",
     bandColumns: 2,
-    category: "UI Design",
+    categories: ["web-ui"],
+    tags: ["UI Design"],
     context: "MTA, University of Toronto Scarborough",
     year: "2025",
     role: "Front End Web Designer",
@@ -515,7 +567,8 @@ export const seedProjects = [
     title: "Pull the Thread",
     tint: "#d8c7a8",
     bandTitle: "Swipe to unravel it",
-    category: "Typography",
+    categories: ["print-layout"],
+    tags: ["Typography"],
     context: "Typography course",
     year: "Fall 2026",
     role: "Designer",

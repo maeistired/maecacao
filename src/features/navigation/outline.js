@@ -1,5 +1,5 @@
 /**
- * The site outline shown in the sidebar: every project, and the parts of each case study.
+ * The parts of a case study, shown under the open project in the sidebar.
  * ProjectFeature uses partId() for its anchors, so the sidebar links and the page always match.
  */
 export const partId = (projectId, part) => `${projectId}-${part}`;
@@ -24,6 +24,3 @@ export function projectParts(project) {
   }
   return parts;
 }
-
-export const buildOutline = (projects) =>
-  projects.map((p, i) => ({ id: p.id, title: p.title, number: i + 1, tint: p.tint, parts: projectParts(p) }));

@@ -1,12 +1,25 @@
-/* Swap these to re-theme everything (e.g. --accent: #c8664a for terracotta). */
+/*
+ * Brand palette: the only colours the site's own interface may use (see DESIGN.md).
+ * Project colours live in src/data/portfolio.js and appear only on that project's page.
+ */
 :root {
-  --bg: #f4f1ec;
-  --surface: #ffffff;
-  --ink: #161616;
-  --muted: #6e6a64;
-  --line: #d9d4cc;
-  --placeholder: #dcd8d1;
-  --accent: #b8301c; /* 5.4:1 on --bg, passes WCAG AA for small text */
+  --bg: #f4f1ec;      /* paper: every page and section */
+  --stone: #e7e1d8;   /* the one fill besides paper: image mounts, cards, hover rows */
+  --ink: #161616;     /* text, heavy rules */
+  --muted: #5f5b55;   /* secondary text: 6.0:1 on paper, 5.2:1 on stone */
+  --line: #d9d4cc;    /* hairline dividers between sections and rows */
+  --accent: #b8301c;  /* red, accents only: 5.4:1 on paper, 4.7:1 on stone */
+  --surface: var(--stone);
+  --placeholder: var(--stone);
+  --status: #3fae6a;  /* the "available" dot only */
+
+  /* Contact footer, the one dark area */
+  --footer-bg: #2a201b;
+  --footer-ink: #f4ede4;
+  --footer-muted: #c4b8aa;
+  --footer-line: #4a3d35;
+  --footer-accent: #f0937a;
+  --footer-surface: #362a24;
 
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Anton", "Impact", sans-serif;
@@ -21,17 +34,18 @@
   --space-6: 64px;
   --space-7: 96px;
 
-  --page-width: 1200px;
+  --page-width: 1360px;
   --page-pad: 40px;
-  --sidebar: 280px; /* site navigation; 0 on phones, where it becomes a top bar */
+  --nav-h: 65px; /* top bar height including its bottom rule */
+  --sidebar: 0px; /* the site navigation is a top bar; kept so a side column can return without touching layouts */
 
   /* PORTFOLIO wordmark: sized so the word spans the content width (content width / word width in em) */
   --wordmark-size: calc((min(100vw - var(--sidebar), var(--page-width)) - 2 * var(--page-pad)) / 3.8);
 }
 
-@media (max-width: 900px) {
-  :root { --sidebar: 0px; }
-}
 @media (max-width: 720px) {
   :root { --page-pad: 20px; }
+}
+@media (max-width: 480px) {
+  :root { --nav-h: 57px; }
 }

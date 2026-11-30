@@ -1,246 +1,163 @@
-/* Desktop sidebar: same paper colour as the page, so it recedes behind the work. */
-.sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
+/* One bar across the top: name on the left, Work ▾ · About ▾ · Contact on the right. */
+.bar {
+  position: sticky;
+  top: 0;
   z-index: 30;
-  width: var(--sidebar);
-  display: flex;
-  flex-direction: column;
   background: var(--bg);
-  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: transform 0.25s ease;
 }
-.sidebar a, .sheet a, .card a { color: inherit; text-decoration: none; }
+.tucked { transform: translateY(-100%); }
+.bar:focus-within { transform: none; }
 
-/* shared hover tint for anything clickable in the sidebar */
-.me:hover, .project:hover, .moreRow:hover, .row:hover, .iconButton:hover {
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-}
-
-/* ── Name: opens the contact card ─────────────────────── */
-.me {
+.inner {
+  position: relative; /* phones: menus span the bar's width */
   display: flex;
-  gap: 10px;
   align-items: center;
-  margin: var(--space-3) 8px 0;
-  padding: 10px 8px;
-  border: 0;
-  border-radius: 10px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: calc(var(--nav-h) - 1px);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
 }
-.meText { flex: 1; min-width: 0; }
-.meText .status {
-  white-space: nowrap;
-  /* a touch darker than --muted so it keeps AA contrast on the hover/open tint */
-  color: color-mix(in srgb, var(--muted) 75%, var(--ink));
-}
-.chevron { display: grid; color: var(--muted); transition: transform 0.2s; }
-.me[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.me[aria-expanded="true"] .chevron { transform: rotate(180deg); }
 
-.avatar {
-  position: relative;
+.name {
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  white-space: nowrap;
+  font: 400 22px/1 var(--font-serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item { position: relative; display: flex; align-items: center; }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-decoration: none;
+  text-underline-offset: 6px;
+  transition: color 0.2s;
+}
+.item:hover .link, .link:hover { color: var(--ink); }
+.plain { padding-right: 10px; } /* no chevron beside it */
+.link[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.chevron {
   display: grid;
   place-items: center;
-  background: var(--accent);
-  color: #fff;
-  font: 400 19px var(--font-serif);
+  width: 26px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
 }
-/* "available" dot */
-.avatar::after {
-  content: "";
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #2e7d4f;
-  border: 2px solid var(--bg);
-}
-.avatarLg { width: 52px; height: 52px; font-size: 24px; }
-.avatarLg::after { display: none; }
-.name { display: block; font: 400 21px/1.1 var(--font-serif); }
-.role { display: block; margin-top: 2px; font-size: 13px; }
-.status { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-.liveDot { width: 8px; height: 8px; border-radius: 50%; background: #2e7d4f; }
+.chevron :global(svg) { width: 15px; height: 15px; transition: transform 0.2s ease; }
+.chevron:hover, .item:hover .chevron { color: var(--ink); }
+.chevronOpen { color: var(--ink); }
+.chevronOpen :global(svg) { transform: rotate(180deg); }
 
-/* ── Contact card (native popover, top layer) ─────────── */
-.card {
-  position: fixed;
-  inset: 76px auto auto 16px;
-  width: calc(var(--sidebar) - 32px);
-  margin: 0;
-  padding: var(--space-3);
+/*
+ * The menu: a plain list on the page's own background, set in the same type as the bar.
+ * Square edges, one hairline border; counts sit quietly on the right.
+ */
+.panel {
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 0; /* the bar's links sit at the right edge, so menus open towards the middle */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 230px;
+  padding: 6px 0;
   border: 1px solid var(--line);
-  border-radius: 12px;
   background: var(--bg);
-  color: var(--ink);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.06), 0 24px 48px -12px rgb(0 0 0 / 0.28);
+  box-shadow: 0 12px 24px -16px rgb(40 24 12 / 0.25);
+  animation: drop 0.15s ease-out;
 }
-.profileHead { display: flex; gap: 14px; align-items: center; padding: 4px 6px var(--space-3); }
-.contactList { list-style: none; margin: 0; padding: var(--space-2) 0; border-block: 1px solid var(--line); }
-.contactRow { display: flex; gap: 4px; align-items: center; }
-.contactRow .row { flex: 1; min-width: 0; }
+.panel[hidden] { display: none; }
+/* an invisible bridge over the gap, so moving the mouse down keeps the menu open */
+.panel::before { content: ""; position: absolute; inset: -14px 0 100% 0; }
+@keyframes drop { from { opacity: 0; } }
+
 .row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 0 10px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-.rowText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.row :global(svg) { color: var(--muted); }
-.toTop { margin-top: var(--space-2); font-weight: 500; }
-.iconButton {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-/* ── Work list ────────────────────────────────────────── */
-.scroll { flex: 1; overflow-y: auto; padding: 0 var(--space-3) var(--space-3); }
-.labelLink { display: block; }
-.label {
-  display: flex;
   justify-content: space-between;
-  padding: var(--space-3) 10px var(--space-2);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.projects, .parts, .more { list-style: none; margin: 0; padding: 0; }
-.project {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 36px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 14px;
-  line-height: 1.3;
-}
-.num { flex: none; width: 22px; font: 400 15px var(--font-display); color: var(--muted); }
-.title { flex: 1; }
-.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
-.open { font-weight: 600; }
-.open .num { color: var(--accent); }
-
-.parts { margin: 2px 0 var(--space-2) 21px; padding-left: var(--space-3); border-left: 1px solid var(--line); }
-.part { display: block; padding: 5px 10px; font-size: 13px; color: var(--muted); }
-.part:hover { color: var(--ink); }
-.part[aria-current] {
-  margin-left: calc(-1 * var(--space-3) - 1px);
-  padding-left: calc(var(--space-3) + 11px);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: inset 2px 0 0 var(--accent);
-}
-
-/* ── More: rows + Get in touch ────────────────────────── */
-.foot { padding: 0 var(--space-3) var(--space-3); border-top: 1px solid var(--line); }
-.moreRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 36px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-.moreRow :global(svg) { width: 22px; color: var(--muted); }
-.moreRow[aria-current] { font-weight: 600; box-shadow: inset 2px 0 0 var(--accent); border-radius: 0 8px 8px 0; }
-.moreRow[aria-current] :global(svg) { color: var(--accent); }
-.cta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  margin-top: var(--space-2);
-  padding: 0 14px;
-  border-radius: 8px;
-  background: var(--accent);
-  font-size: 14px;
-  font-weight: 600;
-  transition: background 0.2s;
-}
-.sidebar .cta, .sheet .cta { color: #fff; }
-.cta span { flex: 1; }
-.cta :global(svg:last-child) { transition: transform 0.2s; }
-.cta:hover { background: color-mix(in srgb, var(--accent) 85%, #000); }
-.cta:hover :global(svg:last-child) { transform: translateX(3px); }
-.cta[aria-current] { background: color-mix(in srgb, var(--accent) 80%, #000); }
-.cta:focus-visible { outline-offset: 3px; }
-
-/* ── Phones: slim bar + menu ──────────────────────────── */
-.bar { display: none; }
-.sheet { display: none; }
-@media (max-width: 900px) {
-  .sidebar { display: none; }
-  .bar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 6px var(--page-pad);
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    transition: transform 0.25s ease;
-  }
-  .tucked { transform: translateY(-100%); }
-  .bar:focus-within { transform: none; }
-  .barName { margin-right: auto; font: 400 21px var(--font-serif); text-decoration: none; color: var(--ink); }
-  .chapter { font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
-  .chapter b { color: var(--accent); }
-  .sheet[open] { display: block; }
-}
-.menuButton {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  background: none;
-  color: inherit;
+  gap: var(--space-4);
+  min-height: 40px;
+  padding: 0 18px;
   font-size: 14px;
   font-weight: 500;
-  cursor: pointer;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
 }
-.sheet {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--bg);
-  color: var(--ink);
+.row:hover, .row:focus-visible { color: var(--ink); }
+.row:focus-visible { outline-offset: -3px; }
+.rowCount { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.row[aria-current="page"] { color: var(--ink); }
+.row[aria-current="page"] .rowTitle {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
-.sheet::backdrop { background: rgb(0 0 0 / 0.3); }
-.sheetInner { padding: var(--space-3) var(--page-pad) var(--space-5); }
-.sheetHead { display: flex; justify-content: flex-end; margin-bottom: var(--space-2); }
-.sheet .project, .sheet .moreRow { min-height: 44px; font-size: 16px; }
-.sheet .part { font-size: 15px; padding: 8px 10px; }
-.sheet .row { min-height: 44px; font-size: 15px; }
-.sheet .iconButton { width: 44px; height: 44px; }
-.sheetFoot { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--line); }
-.sheet .cta { min-height: 48px; font-size: 16px; }
+.divider { height: 1px; margin: 6px 18px; background: var(--line); }
+
+/* the one action: a red pill (like the old "Get in touch" button) that deepens on hover */
+.contact {
+  min-height: 40px;
+  margin-left: var(--space-2);
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  transition: background 0.2s, border-color 0.2s;
+}
+/* repeated class: outranks ".item:hover .link", which would turn the text dark */
+.contact.contact, .item:hover .contact { color: var(--bg); }
+.contact:hover, .contact:focus-visible {
+  background: color-mix(in srgb, var(--accent) 82%, var(--ink));
+  border-color: color-mix(in srgb, var(--accent) 82%, var(--ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .item { position: static; }
+  .panel { top: 100%; left: var(--page-pad); right: var(--page-pad); width: auto; }
+}
+@media (max-width: 480px) {
+  .inner { gap: var(--space-2); }
+  .name { font-size: 19px; }
+  .links { gap: 0; }
+  .link { padding: 0 2px 0 6px; font-size: 13px; }
+  .homeItem { display: none; } /* the name beside it already goes home */
+  .chevron { width: 24px; }
+  .contact { margin-left: 4px; padding: 0 14px; }
+}

@@ -1,0 +1,121 @@
+.top { margin-bottom: var(--space-6); }
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.item { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+
+/* The area leads: its name in Anton caps on an ink rule, with how many projects it holds. */
+.area {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--ink);
+  font: 400 20px/1.1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.areaCount { font: 500 12px/1 var(--font-sans); letter-spacing: 0.08em; color: var(--muted); }
+a.area:hover { color: var(--accent); }
+
+.tile { display: flex; flex-direction: column; gap: var(--space-3); color: var(--ink); text-decoration: none; }
+.mount {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  padding: 14%;
+  background: var(--stone);
+  overflow: hidden;
+}
+.mount img {
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1), 0 14px 28px -12px rgb(0 0 0 / 0.4);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.title { font: 400 clamp(20px, 1.9vw, 26px)/1.15 var(--font-serif); transition: color 0.2s; }
+.tile:hover .title, .tile:focus-visible .title { color: var(--accent); }
+.tile:hover .mount img, .tile:focus-visible .mount img { transform: scale(1.03); }
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.more:hover { color: var(--ink); text-decoration-color: var(--accent); }
+.more :global(svg) { width: 14px; height: 14px; }
+
+/* The last tile: every area and the full list, on the same stone as the image mounts. */
+.moreTile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  aspect-ratio: 4 / 5;
+  padding: var(--space-5);
+  background: var(--stone);
+  color: var(--ink);
+}
+.moreHead { margin: 0; font: 400 clamp(26px, 2.6vw, 36px)/1.05 var(--font-serif); }
+.moreList { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.moreList a {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.moreCount { color: var(--muted); font-variant-numeric: tabular-nums; }
+.moreList a:hover, .moreList a:focus-visible { color: var(--accent); }
+.moreAll {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--accent);
+  font: 400 22px/1 var(--font-serif);
+  color: inherit;
+  text-decoration: none;
+}
+.moreAll :global(svg) { width: 18px; height: 18px; color: var(--accent); transition: transform 0.25s; }
+.moreAll:hover :global(svg), .moreAll:focus-visible :global(svg) { transform: translateX(5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mount img, .moreAll :global(svg) { transition: none; }
+}
+@media (max-width: 1100px) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mount { aspect-ratio: 5 / 4; }
+  .moreTile { aspect-ratio: 5 / 4; }
+}
+@media (max-width: 1000px) {
+  .list { gap: var(--space-3) var(--space-4); }
+  .mount { padding: 10%; }
+}
+@media (max-width: 640px) {
+  .moreTile { aspect-ratio: auto; }
+  .list { grid-template-columns: 1fr; gap: var(--space-6); }
+  .mount { aspect-ratio: 5 / 4; }
+}

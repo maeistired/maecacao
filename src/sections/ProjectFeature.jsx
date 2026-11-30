@@ -1,5 +1,6 @@
 import { Page, Heading, Eyebrow, Text, BulletList, TextLink, Numeral, Stack, FactList, Bleed, Figure } from "../ui";
 import { partId } from "../features/navigation";
+import { tagLine } from "../features/projects";
 import s from "./ProjectFeature.module.css";
 
 /**
@@ -24,12 +25,12 @@ export default function ProjectFeature({ project, number }) {
   const links = (project.links ?? []).filter((l) => l.href);
 
   return (
-    <Page id={project.id} label={project.category} meta={project.year}>
+    <Page id={project.id} label={tagLine(project)} meta={project.year}>
       <div className={s.intro}>
         <Stack gap={4}>
           <Numeral value={number} size="lg" />
           <Stack gap={1}>
-            <Heading accent={project.title} />
+            <Heading as="h1" accent={project.title} />
             <Eyebrow>{project.context}</Eyebrow>
           </Stack>
         </Stack>
@@ -72,7 +73,7 @@ export default function ProjectFeature({ project, number }) {
       {band.length > 0 && (
         <Bleed id={partId(project.id, "work")} tint={project.tint} ink={project.bandInk}>
           <Stack gap={5}>
-            {project.bandTitle && <Heading as="h3" size="md">{project.bandTitle}</Heading>}
+            {project.bandTitle && <Heading as="h2" size="md">{project.bandTitle}</Heading>}
             <div className={s.band} style={{ "--count": project.bandColumns ?? (band.filter((item) => !item.wide).length || 1) }}>
               {band.map((item, i) => (
                 <div key={i} className={item.wide ? s.wide : undefined}>

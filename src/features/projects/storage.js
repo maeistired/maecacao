@@ -1,9 +1,11 @@
-const KEY = "portfolio.projects.v4";
+const KEY = "portfolio.projects.v5";
 
 /** Fill missing fields and upgrade plain-string images to { src, alt }. */
 export function normalize(project) {
   return {
     details: [],
+    categories: [],
+    tags: [],
     ...project,
     images: (project.images ?? []).map((img) => (typeof img === "string" ? { src: img, alt: "" } : img)),
   };

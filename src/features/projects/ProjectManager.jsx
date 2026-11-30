@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Panel, ListRow, ImageFrame, Button, Stack, Text, Grid } from "../../ui";
 import ProjectForm from "./ProjectForm";
+import { tagLine } from "./selectors";
 
 /**
  * Editor drawer: list, reorder, add, edit, delete, reset, export.
  * Receives the actions from useProjects, so it isn't tied to how projects are stored.
  */
-export default function ProjectManager({ open, onClose, projects, add, update, remove, move, reset, saveFailed }) {
+export default function ProjectManager({ open, onClose, categories = [], projects, add, update, remove, move, reset, saveFailed }) {
   const [editing, setEditing] = useState(null); // null | "new" | project id
   const [copied, setCopied] = useState(false);
 
@@ -39,7 +40,7 @@ export default function ProjectManager({ open, onClose, projects, add, update, r
       {saveFailed && <Text size="sm">⚠ Couldn't save. Images may be too large; try image URLs instead.</Text>}
 
       {editing ? (
-        <ProjectForm key={editing} initial={current} onSubmit={submit} onCancel={close} />
+        <ProjectForm key={editing} initial={current} categories={categories} onSubmit={submit} onCancel={close} />
       ) : (
         <Stack gap={4}>
           <div>
@@ -48,7 +49,7 @@ export default function ProjectManager({ open, onClose, projects, add, update, r
                 key={p.id}
                 leading={<div style={{ width: 44 }}><ImageFrame src={p.images[0]?.src} alt="" ratio="1 / 1" /></div>}
                 title={p.title}
-                subtitle={[p.category, p.year].filter(Boolean).join(" · ")}
+                subtitle={[tagLine(p), p.year].filter(Boolean).join(" · ")}
                 actions={
                   <>
                     <Button variant="link" aria-label={`Move ${p.title} up`} disabled={i === 0} onClick={() => move(p.id, -1)}>↑</Button>

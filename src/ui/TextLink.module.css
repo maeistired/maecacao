@@ -8,3 +8,5 @@
   text-decoration-color: var(--accent);
 }
 .link:hover { color: var(--accent); }
+.icon { display: inline-flex; vertical-align: -3px; margin-left: 6px; transition: transform 0.2s; }
+.link:hover .icon { transform: translateX(3px); }

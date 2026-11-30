@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Field, Button, ImageFrame, Stack, Grid, Eyebrow } from "../../ui";
+import s from "./ProjectForm.module.css";
 
 /** Text fields shown in the form, in order. Add a row here to add a field. */
 const FIELDS = [
   { key: "title", label: "Title", required: true },
-  { key: "category", label: "Category" },
+  { key: "group", label: "Group (business pieces only)", hint: 'e.g. "Brand", "Packaging", "Social", "Web"' },
   { key: "context", label: "Course / organization" },
   { key: "year", label: "Date" },
   { key: "role", label: "Role" },
@@ -27,9 +28,15 @@ const readFile = (file) =>
   });
 
 /** Add / edit form. Owns only its draft state; hands the result to onSubmit. */
-export default function ProjectForm({ initial, onSubmit, onCancel }) {
-  const [draft, setDraft] = useState({ ...empty, details: [], images: [], ...initial });
+export default function ProjectForm({ initial, categories = [], onSubmit, onCancel }) {
+  const [draft, setDraft] = useState({ ...empty, details: [], images: [], categories: [], tags: [], ...initial });
   const [detailsText, setDetailsText] = useState(draft.details.join("\n"));
+  const [tagsText, setTagsText] = useState(draft.tags.join(", "));
+  const toggleCategory = (id) => (e) =>
+    setDraft((d) => ({
+      ...d,
+      categories: e.target.checked ? [...d.categories, id] : d.categories.filter((c) => c !== id),
+    }));
   const [imageUrl, setImageUrl] = useState("");
 
   const set = (key) => (e) => setDraft((d) => ({ ...d, [key]: e.target.value }));
@@ -46,12 +53,28 @@ export default function ProjectForm({ initial, onSubmit, onCancel }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const details = detailsText.split("\n").map((l) => l.trim()).filter(Boolean);
-    onSubmit({ ...draft, details });
+    const tags = tagsText.split(",").map((t) => t.trim()).filter(Boolean);
+    onSubmit({ ...draft, details, tags });
   };
 
   return (
     <form onSubmit={handleSubmit}>
       <Stack gap={3}>
+        <fieldset className={s.categories}>
+          <legend>Categories (the first one ticked is its home)</legend>
+          {categories.map((c) => (
+            <label key={c.id}>
+              <input type="checkbox" checked={draft.categories.includes(c.id)} onChange={toggleCategory(c.id)} />
+              {c.title}
+            </label>
+          ))}
+        </fieldset>
+        <Field
+          label="Tags"
+          hint="Comma-separated, e.g. Print Production, Layout"
+          value={tagsText}
+          onChange={(e) => setTagsText(e.target.value)}
+        />
         {FIELDS.map(({ key, ...field }) => (
           <Field key={key} {...field} value={draft[key] ?? ""} onChange={set(key)} />
         ))}

@@ -1,33 +1,54 @@
-/* The portrait runs down to the section's bottom rule, so the hero drops its bottom padding. */
-.hero { padding-bottom: 0; }
+/*
+ * One screen, edge to edge: the hero is exactly the window's height minus the nav bar
+ * (never shorter than 520px, e.g. a phone turned sideways), and spans the full width.
+ */
+.hero {
+  --hero-h: max(calc(100svh - var(--nav-h)), 520px);
+  /* the wordmark spans the width, unless the screen is short; then height decides */
+  --wordmark-size: min((100vw - 2 * var(--page-pad)) / 3.8, var(--hero-h) * 0.43);
+  --rise: calc(var(--wordmark-size) * 0.4); /* how far the head rises into the wordmark */
+  display: flex;
+  flex-direction: column;
+  height: var(--hero-h);
+  max-width: none;
+  padding-top: var(--space-4);
+  padding-bottom: 0;
+}
+.hero > header { margin-bottom: var(--space-3); }
 
-/* Wide: name and intro on the left, the portrait beside them down to the section rule. */
+/* Landscape: name and intro on the left, the portrait on the right, filling the rest of the height. */
 .body {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(34%, 360px);
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr;
   grid-template-areas:
     "head portrait"
     "text portrait";
   column-gap: var(--space-6);
-  row-gap: var(--space-3);
-  margin-top: var(--space-5);
+  row-gap: var(--space-4);
+  margin-top: var(--space-4);
 }
 .head { grid-area: head; }
-.text { grid-area: text; padding-bottom: var(--space-5); }
+.head h1 { font-size: min(clamp(40px, 6vw, 80px), 8.5svh); }
+.text { grid-area: text; min-height: 0; padding-bottom: var(--space-4); }
+.text p { max-width: 62ch; }
 
 /*
  * Cut-out portrait: the head rises into the bottom of the wordmark, the figure stands on
- * an accent disc, and a rule crops both (clip-path cuts the bottom edge only).
+ * an accent disc, and the hero's bottom rule crops both (clip-path cuts the bottom edge only).
  */
 .portrait {
   grid-area: portrait;
   position: relative;
   z-index: 1;
   align-self: end;
+  justify-self: end;
+  height: calc(100% + var(--rise));
+  max-width: 46vw;
   aspect-ratio: 1000 / 1380; /* shows the figure down to the crossed arms */
-  min-height: 0; /* keep the ratio instead of growing to the image height */
-  margin-top: calc(var(--wordmark-size) * -0.4);
+  margin-top: calc(-1 * var(--rise));
   clip-path: inset(-100vmax -100vmax 0 -100vmax);
 }
 .disc {
@@ -45,33 +66,46 @@
   height: auto;
 }
 
-/*
- * Narrower: the intro would outgrow the portrait, so only the name sits beside it and the
- * intro moves below the rule that crops the figure.
- */
-@media (max-width: 1399px) {
-  .body {
-    grid-template-columns: minmax(0, 1fr) min(40%, 320px);
-    grid-template-rows: auto auto;
-    grid-template-areas:
-      "head portrait"
-      "text text";
-    row-gap: 0;
-    column-gap: var(--space-5);
-  }
-  .head { align-self: end; padding-bottom: var(--space-5); }
-  .text {
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--line);
-  }
-  .text p { max-width: 62ch; }
+/* small phones: keep the two labels on one line */
+@media (max-width: 400px) {
+  .hero > header { font-size: 10px; letter-spacing: 0.08em; white-space: nowrap; }
 }
 
-@media (max-width: 720px) {
+/* only used on phones, see below */
+.introBelow { display: none; }
+
+/* Short, wide screens (laptops): tighten so the left column still fits. */
+@media (max-height: 760px) and (min-aspect-ratio: 1/1) {
+  .signature { display: none; }
+  .body { row-gap: var(--space-3); margin-top: var(--space-3); }
+  .hero > header { margin-bottom: var(--space-2); }
+}
+
+/*
+ * Upright screens (tablets held upright, phones): the portrait takes the middle of the screen,
+ * standing on a rule, with the name below it.
+ */
+@media (max-aspect-ratio: 1/1), (max-width: 720px) {
   .body {
-    grid-template-columns: minmax(0, 1fr) 46%;
-    column-gap: var(--space-3);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "portrait" "head" "text";
+    row-gap: 0;
   }
-  .head { padding-bottom: var(--space-4); }
-  .portrait { margin-top: calc(var(--wordmark-size) * -0.3); }
+  .portrait { justify-self: center; max-width: 100%; }
+  .head { padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+  .text { padding-bottom: var(--space-5); }
+}
+
+/* Phones: the intro paragraph moves just below the hero. */
+@media (max-width: 720px) {
+  .text { display: none; }
+  .head { padding: var(--space-3) 0 var(--space-4); }
+  .introBelow {
+    display: block;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--space-5) var(--page-pad);
+    border-bottom: 1px solid var(--line);
+  }
 }

@@ -13,3 +13,29 @@
   text-transform: uppercase;
   color: var(--muted);
 }
+/* a short rule before each section's label, like a running head in print */
+.header > span:first-child { display: inline-flex; align-items: center; gap: 12px; }
+.header > span:first-child::before { content: ""; flex: none; width: 32px; height: 1px; background: currentColor; }
+.header { gap: var(--space-3); }
+@media (max-width: 480px) {
+  .header > span:first-child::before { display: none; }
+}
+
+/*
+ * Sections share the paper background and are separated by the rule above. The one exception is
+ * tone="dark" (Contact): its own band, with the footer colours from tokens.css.
+ */
+.band { background: var(--bg); color: var(--ink); }
+.band > .page { border-bottom: 0; padding-block: var(--space-7); }
+.dark {
+  --bg: var(--footer-bg);
+  --ink: var(--footer-ink);
+  --muted: var(--footer-muted);
+  --line: var(--footer-line);
+  --accent: var(--footer-accent);
+  --surface: var(--footer-surface);
+}
+
+@media (max-width: 720px) {
+  .band > .page { padding-block: var(--space-6); }
+}

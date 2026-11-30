@@ -1,0 +1,59 @@
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-6);
+  align-items: end;
+  margin-bottom: var(--space-6);
+}
+
+/* numbered practices: a row of cards, one step off the band's colour */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border-top: 3px solid var(--ink);
+  background: var(--stone);
+}
+.num { font: 400 44px/1 var(--font-display); color: var(--accent); }
+.title { margin-top: var(--space-2); font: 600 16px/1.3 var(--font-sans); }
+.text { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.brief .text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.more { margin-top: var(--space-5); }
+
+@media (max-width: 1100px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* an odd last card takes the full row instead of sitting alone */
+  .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .top { grid-template-columns: 1fr; gap: var(--space-4); }
+}
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+  /* home page: the practices swipe sideways instead of stacking */
+  .brief {
+    display: flex;
+    gap: var(--space-2);
+    margin-inline: calc(-1 * var(--page-pad));
+    padding-inline: var(--page-pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-pad);
+    scrollbar-width: none;
+  }
+  .brief .card { flex: 0 0 72%; scroll-snap-align: start; }
+}
