@@ -104,6 +104,7 @@ export const skills = [
  * featured: id of the project shown for this category on the home page
  *   (if empty, the first project in that category is used).
  * A category with no projects yet is hidden everywhere.
+ * audience: short hint shown beside the result count when this area is picked, e.g. "For print roles".
  * kind: "showcase" gives the category its own page (intro + all its pieces grouped by `group`)
  *   instead of the usual list. Used for the business.
  */
@@ -112,18 +113,21 @@ export const categories = [
     id: "print-layout",
     title: "Print & Layout",
     blurb: "Print-ready production, editorial layout, information design and typography.",
+    audience: "For print production and publishing roles",
     featured: "dual-format-portfolio",
   },
   {
     id: "branding-marketing",
     title: "Branding & Marketing",
     blurb: "Identities, brand guidelines and the campaigns, social posts and emails built on them.",
+    audience: "For agency, marketing and brand roles",
     featured: "amacss",
   },
   {
     id: "web-ui",
     title: "Web & UI",
     blurb: "Accessible websites and interfaces, from Figma prototype to launch.",
+    audience: "For web, UI and accessibility roles",
     featured: "print-speak",
   },
   {
@@ -131,6 +135,7 @@ export const categories = [
     kind: "showcase",
     title: "Choco Makes",
     blurb: "My small business: handmade sketchbooks and notepads, plus 3D-printed clickers, made in small batches.",
+    audience: "Products, brand and shop, all by me",
     intro:
       "Choco Makes is the small business I run on my own: handmade sketchbooks and notepads, plus 3D-printed clicker fidgets, made about 10 to 20 at a time. I design everything for it, from the products to the brand and the shop website.",
     role: "Owner & designer",
@@ -144,7 +149,8 @@ export const categories = [
  *
  * categories: one or more category ids from above; the first is the project's home
  *   (used for the breadcrumb and previous / next links).
- * tags: short labels shown with the project (not filters).
+ * tags: short labels shown with the project; they are also the Skill filters on the Work page,
+ *   so reuse an existing tag (e.g. "Branding") rather than a near-duplicate.
  * group: business pieces only, e.g. "Brand", "Packaging", "Social", "Web"; groups the showcase page.
  *
  * images: { src, alt } shown in the case study. The first one is the cover.
@@ -225,7 +231,7 @@ export const seedProjects = [
     tint: "#d1d3d4",
     bandTitle: "Campaigns, from feed to inbox",
     categories: ["branding-marketing", "web-ui"],
-    tags: ["Brand", "Marketing", "Email", "Web"],
+    tags: ["Branding", "Marketing", "Email", "Web"],
     context: "AMACSS, University of Toronto Scarborough",
     year: "2025–2026",
     role: "Director of Marketing & Technology",
@@ -580,6 +586,58 @@ export const seedProjects = [
         ratio: "1400 / 1262",
         caption: "The whole Figma file: every page in public and signed-in views, plus components",
         alt: "Overview of the Figma canvas: the full homepage, Upcoming Events, Events with admin controls, an event detail page, Resources in both views, Meet the Team in both views with the Add Member form, and the shared components",
+      },
+    ],
+  },
+  {
+    // DRAFT: written by Claude from what's in this repo. Rewrite anything in your own words.
+    id: "maecacao-site",
+    thumb: "/images/maecacao-site/brand-sheet.jpg",
+    title: "Personal Brand & Portfolio Site",
+    tint: "#e7e1d8",
+    bandTitle: "The brand at every size",
+    categories: ["web-ui", "branding-marketing"],
+    tags: ["Branding", "Web Design", "Accessibility"],
+    context: "Personal project, maecacao.ca",
+    year: "2026",
+    role: "Designer & developer",
+    tools: "React, Vite, HTML / CSS",
+    description:
+      "This site. I designed my own identity, wrote its brand guidelines, and built maecacao.ca by hand in React to show my work to co-op employers.",
+    brief:
+      "A portfolio that a recruiter can read in one screen (who I am, what I do, how to reach me) with an identity that is clearly mine, not a template's.",
+    process:
+      "Brand: a stacked serif wordmark with an italic “Portfolio ’26” line for the hero, the name in upper and lower case for the nav bar, and an italic M submark that became the favicon, cream on an oxblood circle. The palette is warm paper, ink, stone and espresso, with a single oxblood accent kept to about a tenth of any layout. Cormorant Garamond sets the name and headings, and Inter sets the text and interface.\nGuidelines: I built a working brand sheet with options for each logo, the accent colour, taglines and patterns, chose between them, then laid the final picks out on one letter-size page with HEX, RGB and CMYK values.\nWeb: the hero leads with my name as the wordmark beside my portrait in a stone arch, and stacks the portrait above the name on phones. I built the site in React and Vite, with each page prerendered so it loads and indexes as plain HTML.",
+    accessibility:
+      "The site is built to WCAG 2.1 AA: semantic headings, a skip link, keyboard navigation with visible focus, alt text on every image, and reduced motion when requested. Every colour pairing in the palette is checked for contrast; oxblood on paper reaches 9.2:1 and ink on paper 16.1:1. Buttons are at least 44px tall.",
+    outcome: "Live at maecacao.ca.",
+    detailsLabel: "Highlights",
+    details: [
+      "Primary, secondary and submark logos",
+      "One-page brand guidelines with HEX, RGB and CMYK",
+      "Favicon and home-screen icon from the submark",
+      "Hand-built in React + Vite, prerendered pages",
+      "WCAG 2.1 AA throughout",
+    ],
+    images: [
+      {
+        src: "/images/maecacao-site/home-devices.jpg",
+        ratio: "1600 / 860",
+        caption: "The home page on a laptop and a phone, where the portrait comes first",
+        alt: "The maecacao.ca home page on a laptop and a phone. On the laptop, “MAE CACAO” in large serif caps with “Portfolio ’26” in oxblood italic beneath, the tagline, an introduction and two buttons sit beside a cut-out portrait of Mae in a brown sweater vest standing in a pale stone arch; the nav bar shows “Mae Cacao” in the serif. On the phone, the portrait in its arch comes first, then the name, “Portfolio ’26” and the tagline",
+      },
+      {
+        src: "/images/maecacao-site/favicon-and-nav.jpg",
+        ratio: "1200 / 440",
+        wide: true,
+        caption: "The submark as the favicon, and the secondary logo in the nav bar",
+        alt: "Two details: a browser tab showing an oxblood italic M favicon beside “Mae Cacao — Graphic Design…”: a cream italic M on an oxblood circle, repeated at home-screen, app and tab sizes; and the nav bar with “Mae Cacao” in the serif, Home underlined in oxblood, Work, About and an oxblood Contact button",
+      },
+      {
+        src: "/images/maecacao-site/brand-sheet.jpg",
+        ratio: "1275 / 1650",
+        caption: "Brand guidelines: logos, profile options, fonts, palette and graphic elements",
+        alt: "Mae Cacao brand guidelines sheet. Logos: the stacked primary wordmark with “Portfolio ’26,” the secondary “Mae Cacao” in upper and lower case on paper and espresso, and the italic M submark in oxblood and as a cream M on an oxblood circle. Four profile icons of the M on paper, espresso, stone and oxblood. A short about paragraph and the tagline. Fonts: Cormorant Garamond, Inter, Anton for numerals and Mrs Saint Delafield script. Palette: Paper F4F1EC, Ink 161616 and Oxblood 6F2A20 as primary; Espresso 2A201B, Stone E7E1D8, Muted 5F5B55, Line D9D4CC and Salmon F0937A as secondary, each with RGB, CMYK and contrast. Graphic elements: the arch, the tagline rule, the section label and pill buttons",
       },
     ],
   },
