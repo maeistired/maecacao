@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Mae Cacao — Brand guidelines (working sheet)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+<!--
+  Working brand sheet for maecacao.ca. Open it with the dev server running: http://localhost:5173/brand/
+  (Vite only builds the site's own index.html, so this page never ships to maecacao.ca.)
+  Choices, notes and text edits save in this browser. "Copy my changes" puts a summary on the clipboard.
+-->
+<style>
+  :root {
+    --bg: #f4f1ec; --stone: #e7e1d8; --ink: #161616; --muted: #5f5b55; --line: #d9d4cc;
+    --accent: #8f3a22; --espresso: #2a201b; --cream-ink: #f4ede4; --salmon: #f0937a;
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+    --display: "Anton", Impact, sans-serif; --script: "Mrs Saint Delafield", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { background: #d8d2c8; }
+  body { margin: 0; font: 14px/1.55 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  button, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* Toolbar (screen only) */
+  .toolbar {
+    position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 12px 24px; background: var(--espresso); color: var(--cream-ink);
+  }
+  .toolbar strong { font: 700 15px var(--serif); letter-spacing: .08em; text-transform: uppercase; margin-right: auto; }
+  .toolbar span { font-size: 12px; color: #c4b8aa; }
+  .tb { border: 1px solid #f4ede4; background: none; color: var(--cream-ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500; }
+  .tb.primary { background: var(--cream-ink); color: var(--espresso); }
+  .tb:hover { border-color: var(--salmon); }
+  .help { max-width: 1100px; margin: 20px auto 0; padding: 0 24px; color: #3d3630; font-size: 13px; }
+
+  /* The sheet */
+  .sheet { max-width: 1100px; margin: 20px auto 60px; background: var(--bg); padding: 64px 72px 56px; box-shadow: 0 10px 40px rgba(42, 32, 27, .18); }
+  .masthead { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-bottom: 28px; border-bottom: 2px solid var(--ink); }
+  .masthead h1 { font: 500 64px/.86 var(--serif); letter-spacing: -.02em; text-transform: uppercase; }
+  .masthead h1 em { display: block; margin-top: 10px; font-size: 34px; font-style: italic; text-transform: none; letter-spacing: -.01em; color: var(--accent); }
+  .masthead .meta { text-align: right; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  section { padding: 40px 0 8px; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  .label { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .label::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+  h2 { font: 500 34px/1 var(--serif); text-transform: uppercase; margin-bottom: 6px; }
+  .sub { color: var(--muted); max-width: 70ch; margin-bottom: 22px; }
+
+  /* Option cards */
+  .opts { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .opts.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .opt { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--bg); cursor: pointer; text-align: left; padding: 0; transition: border-color .15s, box-shadow .15s; }
+  .opt:hover { border-color: var(--muted); }
+  .opt[aria-pressed="true"] { border: 2px solid var(--accent); box-shadow: 0 6px 18px rgba(143, 58, 34, .14); }
+  .opt[aria-pressed="true"]::after { content: "Chosen"; position: absolute; top: 10px; right: 10px; background: var(--accent); color: var(--bg); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+  .art { min-height: 150px; display: grid; place-items: center; padding: 28px 20px; background: var(--bg); }
+  .art.stone { background: var(--stone); }
+  .art.dark { background: var(--espresso); color: var(--cream-ink); }
+  .cap { padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+  .cap b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .cap small { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; margin-top: 3px; }
+
+  /* Wordmarks */
+  .wm-stacked { font: 500 46px/.86 var(--serif); text-transform: uppercase; letter-spacing: -.02em; }
+  .wm-stacked span { display: block; }
+  .wm-stacked em { display: block; margin-top: 6px; font-size: 24px; font-style: italic; text-transform: none; color: var(--accent); letter-spacing: -.01em; }
+  .wm-line { font: 500 30px/1 var(--serif); text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; }
+  .wm-line em { font-size: 26px; font-style: italic; text-transform: none; color: var(--accent); margin-left: 8px; }
+  .wm-rule { font: 500 42px/.86 var(--serif); text-transform: uppercase; text-align: left; }
+  .wm-rule span { display: block; }
+  .wm-rule i { display: block; width: 56px; height: 2px; margin: 12px 0 10px; background: var(--accent); }
+  .wm-rule small { font: 600 10px var(--sans); letter-spacing: .16em; color: var(--ink); }
+  .wm-caps { font: 700 24px/1 var(--serif); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .wm-lower { font: 400 28px/1 var(--serif); white-space: nowrap; }
+  .wm-dot { font: 700 24px/1 var(--serif); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .wm-dot b { color: var(--accent); margin: 0 .2em; }
+  .dark .wm-stacked em, .dark .wm-line em { color: var(--salmon); }
+
+  /* Submarks */
+  .sm { display: grid; place-items: center; }
+  .sm-mc { font: 500 64px/1 var(--serif); letter-spacing: -.06em; }
+  .sm-m { font: 500 italic 84px/1 var(--serif); color: var(--accent); }
+  .sm-arch { width: 84px; height: 108px; border-radius: 999px 999px 0 0; background: var(--stone); font: 500 46px/1 var(--serif); letter-spacing: -.06em; display: grid; place-items: end center; padding-bottom: 14px; }
+  .sm-rule { font: 500 56px/1 var(--serif); letter-spacing: -.05em; text-align: center; }
+  .sm-rule i { display: block; width: 100%; height: 2px; margin-top: 4px; background: var(--accent); }
+
+  /* Profile options (built from the chosen submark) */
+  .profiles { display: flex; flex-wrap: wrap; gap: 20px; }
+  .pf { width: 120px; height: 120px; display: grid; place-items: center; overflow: hidden; }
+  .pf .sm-mc { font-size: 50px; } .pf .sm-m { font-size: 64px; } .pf .sm-rule { font-size: 40px; }
+  .pf .sm-arch { width: 62px; height: 80px; font-size: 34px; padding-bottom: 10px; }
+  .pf.round { border-radius: 50%; } .pf.cream { background: var(--bg); border: 1px solid var(--line); }
+  .pf.stone { background: var(--stone); } .pf.dark { background: var(--espresso); color: var(--cream-ink); }
+  .pf.dark .sm-m { color: var(--salmon); } .pf.dark .sm-arch { background: #3a2d26; }
+  .pf.rust { background: var(--accent); color: var(--bg); } .pf.rust .sm-m { color: var(--bg); } .pf.rust .sm-rule i { background: var(--bg); } .pf.rust .sm-arch { background: color-mix(in srgb, var(--bg) 18%, var(--accent)); }
+  .pf-cap { font-size: 11px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+  /* About + tagline */
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  [contenteditable] { outline: 1px dashed transparent; outline-offset: 6px; border-radius: 2px; }
+  [contenteditable]:hover { outline-color: var(--line); }
+  [contenteditable]:focus { outline: 1px dashed var(--accent); }
+  .about { font: 400 19px/1.5 var(--serif); }
+  .tagline-art { font: 500 italic 26px/1.25 var(--serif); }
+  .tagline-caps { font: 600 12px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+  .tagline-caps::before { content: ""; flex: none; width: 40px; height: 2px; background: var(--accent); }
+
+  /* Palette */
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sw { display: flex; flex-direction: column; min-height: 210px; padding: 16px; border: 1px solid var(--line); }
+  .sw b { font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+  .sw .role { font-size: 12px; opacity: .85; }
+  .sw dl { margin: auto 0 0; display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .sw dt { opacity: .8; } .sw dd { margin: 0; }
+  .sw .aa { margin-top: 10px; font-size: 11px; padding-top: 8px; border-top: 1px solid currentColor; opacity: .9; }
+  .accent-art { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .accent-art .chip { width: 100%; height: 54px; }
+  .accent-art .demo { font: 500 italic 26px/1 var(--serif); }
+  .accent-art .ratio { font-size: 12px; color: var(--muted); }
+
+  /* Fonts */
+  .fonts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .font { border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .font .spec { min-height: 150px; display: grid; place-items: center; padding: 20px; }
+  .font .cap { margin-top: auto; }
+  .hier { margin-top: 22px; border: 1px solid var(--line); padding: 24px 28px; display: grid; gap: 10px; }
+  .hier .row { display: grid; grid-template-columns: 150px 1fr; align-items: baseline; gap: 16px; }
+  .hier .row > span:first-child { font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* Graphic elements */
+  .elements { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .el-arch { width: 90px; height: 120px; border-radius: 999px 999px 0 0; background: var(--stone); }
+  .el-label { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .el-label::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+  .el-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .pill { border: 1px solid var(--ink); border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .pill.solid { background: var(--ink); color: var(--bg); }
+  .el-link { font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+  .pat { width: 100%; height: 130px; }
+  .pat-arches { background:
+      radial-gradient(circle at 50% 100%, transparent 15px, var(--stone) 16px, var(--stone) 17px, transparent 18px) 0 0 / 40px 24px,
+      var(--bg); }
+  .pat-rules { background: repeating-linear-gradient(0deg, var(--bg) 0 13px, var(--line) 13px 14px); position: relative; }
+  .pat-rules::after { content: ""; position: absolute; left: 24px; top: 41px; width: 48px; height: 2px; background: var(--accent); }
+  .pat-type { overflow: hidden; display: grid; place-items: center; background: var(--stone); font: 500 italic 64px/1 var(--serif); color: color-mix(in srgb, var(--stone) 70%, var(--muted)); white-space: nowrap; }
+
+  /* Dos and don'ts */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rule-card { border: 1px solid var(--line); padding: 18px 20px; }
+  .rule-card h3 { font: 600 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+  .rule-card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .rule-card.do h3 { color: #2f7a4b; } .rule-card.dont h3 { color: var(--accent); }
+
+  /* Notes */
+  .note { margin-top: 22px; }
+  .note label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .note textarea { width: 100%; min-height: 64px; border: 1px dashed var(--muted); background: #fbf9f6; padding: 10px 12px; resize: vertical; }
+  .foot { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 16px; border-top: 2px solid var(--ink); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  dialog { border: 0; padding: 24px; max-width: 640px; width: 90vw; background: var(--bg); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  dialog textarea { width: 100%; height: 300px; font: 12px/1.5 ui-monospace, monospace; }
+  dialog::backdrop { background: rgba(42, 32, 27, .5); }
+
+  @media (max-width: 900px) {
+    .sheet { padding: 40px 24px; }
+    .two, .rules { grid-template-columns: 1fr; }
+    .palette, .fonts, .elements, .opts, .opts.wide { grid-template-columns: 1fr 1fr; }
+    .masthead { flex-direction: column; align-items: flex-start; }
+    .masthead .meta { text-align: left; }
+  }
+
+  /* Print: only the final sheet, with the chosen option in each group. */
+  @page { size: letter; margin: 0.4in; }
+  @media print {
+    html { background: none; }
+    .toolbar, .help, .note, .sub.opt-hint { display: none !important; }
+    .sheet { margin: 0; max-width: none; padding: 0; box-shadow: none; }
+    .opt[aria-pressed="false"] { display: none; }
+    .opt[aria-pressed="true"] { border: 1px solid var(--line); box-shadow: none; }
+    .opt[aria-pressed="true"]::after { display: none; }
+    section { break-inside: avoid; padding-top: 24px; }
+    [contenteditable] { outline: 0 !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar" role="toolbar" aria-label="Sheet actions">
+  <strong>Mae Cacao · Brand sheet</strong>
+  <span id="saved" aria-live="polite">Changes save in this browser</span>
+  <button class="tb primary" id="copy" type="button">Copy my changes</button>
+  <button class="tb" id="print" type="button">Print / Save PDF</button>
+  <button class="tb" id="reset" type="button">Reset</button>
+</div>
+<p class="help">Click an option to choose it (the rust border marks your pick). Click any dashed text to rewrite it, and leave notes in the boxes. <b>Copy my changes</b> gives you a summary to paste back to Claude; <b>Print / Save PDF</b> keeps only your picks, like the AMACSS and AquaLens sheets.</p>
+
+<main class="sheet">
+  <header class="masthead">
+    <h1>Mae Cacao<em>Brand guidelines</em></h1>
+    <p class="meta">maecacao.ca<br />Portfolio ’26 · v1</p>
+  </header>
+
+  <!-- LOGOS -->
+  <section>
+    <p class="label">Logos</p>
+    <h2>Primary logo</h2>
+    <p class="sub">The full wordmark, used where there's room: the website hero, a résumé header, a portfolio cover.</p>
+    <div class="opts wide" data-group="primary" data-title="Primary logo">
+      <div class="opt" role="button" tabindex="0" data-value="stacked" data-label="Stacked + italic Portfolio (current hero)">
+        <div class="art"><div class="wm-stacked"><span>Mae</span><span>Cacao</span><em>Portfolio ’26</em></div></div>
+        <div class="cap"><b>A · Stacked</b><small>What the site uses now. Name in caps on two lines, rust italic line beneath.</small></div>
+      </div>
+      <div class="opt" role="button" tabindex="0" data-value="line" data-label="One line + italic portfolio">
+        <div class="art"><div class="wm-line">Mae Cacao<em>portfolio</em></div></div>
+        <div class="cap"><b>B · One line</b><small>For wide spaces: email signatures, banners, a letterhead.</small></div>
+      </div>
+      <div class="opt" role="button" tabindex="0" data-value="rule" data-label="Stacked with rust rule + tagline">
+        <div class="art"><div class="wm-rule"><span>Mae</span><span>Cacao</span><i></i><small>GRAPHIC DESIGNER</small></div></div>
+        <div class="cap"><b>C · Stacked with rule</b><small>Swaps “Portfolio” for a role line; reads more like a business card.</small></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:40px">Secondary logo</h2>
+    <p class="sub">A one-line version for small or narrow places: the nav bar, page footers, social headers.</p>
+    <div class="opts" data-group="secondary" data-title="Secondary logo">
+      <div class="opt" role="button" tabindex="0" data-value="caps" data-label="Bold tracked caps (current nav)">
+        <div class="art"><div class="wm-caps">Mae Cacao</div></div>
+        <div class="cap"><b>A · Bold caps</b><small>What the nav uses now. Most legible at small sizes.</small></div>
+      </div>
+      <div class="opt" role="button" tabindex="0" data-value="dot" data-label="Caps with rust middle dot">
+        <div class="art"><div class="wm-dot">Mae<b>·</b>Cacao</div></div>
+        <div class="cap"><b>B · Caps with dot</b><small>Same, with a small rust mark tying it to the palette.</small></div>
+      </div>
+      <div class="opt" role="button" tabindex="0" data-value="lower" data-label="Regular upper and lower case">
+        <div class="art"><div class="wm-lower">Mae Cacao</div></div>
+        <div class="cap"><b>C · Upper &amp; lower</b><small>The old nav. Softer, but faint below 24px.</small></div>
+      </div>
+      <div class="opt" role="button" tabindex="0" data-value="reversed" data-label="Bold caps reversed on espresso">
+        <div class="art dark"><div class="wm-caps">Mae Cacao</div></div>
+        <div class="cap"><b>D · Reversed</b><small>On the dark footer colour, for dark backgrounds.</small></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:40px">Submark</h2>
+    <p class="sub">A compact mark for favicons, profile pictures, stickers and the corner of a page.</p>
+    <div class="opts" data-group="submark" data-title="Submark">
+      <div class="opt" role="button" tabindex="0" data-value="mc" data-label="MC monogram">
+        <div class="art"><div class="sm sm-mc">MC</div></div>
+        <div class="cap"><b>A · MC</b><small>Tight serif monogram in ink.</small></div>
+      </div>
+      <div class="opt" role="button" tabindex="0" data-value="m" data-label="Italic M in rust">
+        <div class="art"><div class="sm sm-m">M</div></div>
+        <div class="cap"><b>B · Italic M</b><small>Echoes the rust italic “Portfolio”.</small></div>
+      </div>
+      <div class="opt" role="button" tabindex="0" data-value="arch" data-label="MC in the stone arch">
+        <div class="art"><div class="sm sm-arch">MC</div></div>
+        <div class="cap"><b>C · MC in arch</b><small>Borrows the hero's arch behind your photo.</small></div>
+      </div>
+      <div class="opt" role="button" tabindex="0" data-value="rule" data-label="MC over a rust rule">
+        <div class="art"><div class="sm sm-rule">MC<i></i></div></div>
+        <div class="cap"><b>D · MC with rule</b><small>Matches the rust rule before the tagline.</small></div>
+      </div>
+    </div>
+
+    <h3 class="label" style="margin-top:36px">Profile options <span style="text-transform:none;letter-spacing:0;font-weight:400">(made from your chosen submark)</span></h3>
+    <div class="profiles" id="profiles"></div>
+
+    <div class="note"><label for="n-logos">Notes on logos</label><textarea id="n-logos" data-note="Logos" placeholder="e.g. I like B for the primary but bigger…"></textarea></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <p class="label">About design</p>
+    <div class="two">
+      <div>
+        <h2>About the brand</h2>
+        <p class="about" contenteditable="true" data-edit="About the brand" spellcheck="true">I designed my own identity the way I build brand systems for clients: a small, fixed palette and a few typefaces doing clear jobs. A warm paper background and ink type keep the focus on the work itself, and a single rust accent marks what matters. Cormorant Garamond gives the name an editorial, print-minded voice, while Inter keeps every label and paragraph easy to read on screen. Accessibility is built in from the start: every colour pairing in this sheet is checked against WCAG AA contrast.</p>
+      </div>
+      <div>
+        <h2>Tagline</h2>
+        <p class="sub opt-hint">Choose one, or click the text to write your own.</p>
+        <div class="opts" style="grid-template-columns:1fr" data-group="tagline" data-title="Tagline">
+          <div class="opt" role="button" tabindex="0" data-value="skills" data-label="Skills list (current)">
+            <div class="art" style="min-height:80px;place-items:center start"><p class="tagline-caps" contenteditable="true" data-edit="Tagline A">Typography · Layout · Print · Accessible design</p></div>
+          </div>
+          <div class="opt" role="button" tabindex="0" data-value="line1" data-label="Sentence tagline 1">
+            <div class="art" style="min-height:80px;place-items:center start"><p class="tagline-art" contenteditable="true" data-edit="Tagline B">“From print-ready files to accessible websites.”</p></div>
+          </div>
+          <div class="opt" role="button" tabindex="0" data-value="line2" data-label="Sentence tagline 2">
+            <div class="art" style="min-height:80px;place-items:center start"><p class="tagline-art" contenteditable="true" data-edit="Tagline C">“Clean type, balanced layouts, built for everyone.”</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><label for="n-about">Notes on the about text and tagline</label><textarea id="n-about" data-note="About & tagline"></textarea></div>
+  </section>
+
+  <!-- COLOUR -->
+  <section>
+    <p class="label">Colour palette</p>
+    <h2>Accent colour</h2>
+    <p class="sub">The one colour that marks what matters. Picking one here recolours this whole sheet so you can judge it.</p>
+    <div class="opts" data-group="accent" data-title="Accent colour">
+      <div class="opt" role="button" tabindex="0" data-value="#8f3a22" data-label="Rust #8F3A22 (current)"><div class="art accent-art"></div><div class="cap"><b>A · Rust</b><small>Current. Warm and earthy.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="#6f2a20" data-label="Oxblood #6F2A20"><div class="art accent-art"></div><div class="cap"><b>B · Oxblood</b><small>Deeper and quieter, close to the brown vest.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="#a33a24" data-label="Brick #A33A24"><div class="art accent-art"></div><div class="cap"><b>C · Brick</b><small>A little brighter, still clearly not terracotta.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="#b8301c" data-label="Signal red #B8301C (previous)"><div class="art accent-art"></div><div class="cap"><b>D · Signal red</b><small>The previous site red, for comparison.</small></div></div>
+    </div>
+
+    <h2 style="margin-top:40px">Full palette</h2>
+    <p class="sub">HEX and RGB are exact. CMYK is a starting conversion: proof it on the actual press and stock before printing.</p>
+    <div class="palette" id="palette">
+      <div class="sw" data-hex="#f4f1ec" data-name="Paper" data-role="Primary · background"></div>
+      <div class="sw" data-hex="#161616" data-name="Ink" data-role="Primary · text"></div>
+      <div class="sw" data-hex="accent" data-name="Accent" data-role="Primary · accent, ≈10% max"></div>
+      <div class="sw" data-hex="#2a201b" data-name="Espresso" data-role="Secondary · dark areas"></div>
+      <div class="sw" data-hex="#e7e1d8" data-name="Stone" data-role="Secondary · fills, image mounts"></div>
+      <div class="sw" data-hex="#5f5b55" data-name="Muted" data-role="Secondary · supporting text"></div>
+      <div class="sw" data-hex="#d9d4cc" data-name="Line" data-role="Hairline rules only"></div>
+      <div class="sw" data-hex="#f0937a" data-name="Salmon" data-role="Accent on espresso only"></div>
+    </div>
+    <div class="note"><label for="n-colour">Notes on colour</label><textarea id="n-colour" data-note="Colour"></textarea></div>
+  </section>
+
+  <!-- FONTS -->
+  <section>
+    <p class="label">Fonts</p>
+    <h2>Typefaces</h2>
+    <p class="sub">All four are free Google Fonts, so they work the same in Figma, InDesign and on the web.</p>
+    <div class="fonts">
+      <div class="font"><div class="spec" style="font:500 64px/1 var(--serif)">Aa</div><div class="cap"><b>Cormorant Garamond</b><small>Primary. Your name, headings and project titles.</small></div></div>
+      <div class="font"><div class="spec" style="font:400 56px/1 var(--sans)">Aa</div><div class="cap"><b>Inter</b><small>Secondary. Body text, labels, navigation and buttons.</small></div></div>
+      <div class="font"><div class="spec" style="font:400 64px/1 var(--display)">01</div><div class="cap"><b>Anton</b><small>Numerals only: counts and list numbers.</small></div></div>
+      <div class="font"><div class="spec" style="font:400 64px/1 var(--script)">you</div><div class="cap"><b>Mrs Saint Delafield</b><small>A single handwritten word, at most once per piece.</small></div></div>
+    </div>
+    <div class="hier" aria-label="Type hierarchy">
+      <div class="row"><span>Display · 64+</span><span style="font:500 52px/.9 var(--serif);text-transform:uppercase">Mae Cacao</span></div>
+      <div class="row"><span>Accent · italic</span><span style="font:500 italic 30px/1 var(--serif);color:var(--accent)">Portfolio ’26</span></div>
+      <div class="row"><span>Heading · 34</span><span style="font:500 34px/1 var(--serif);text-transform:uppercase">Selected projects</span></div>
+      <div class="row"><span>Label · 11 caps</span><span class="el-label" style="color:var(--muted)">Graphic designer</span></div>
+      <div class="row"><span>Body · 15</span><span style="color:var(--muted);max-width:60ch">I use clean typography, balanced layouts and disciplined grids for visual storytelling.</span></div>
+    </div>
+    <div class="note"><label for="n-fonts">Notes on fonts</label><textarea id="n-fonts" data-note="Fonts"></textarea></div>
+  </section>
+
+  <!-- ELEMENTS -->
+  <section>
+    <p class="label">Graphic elements</p>
+    <h2>Shapes &amp; details</h2>
+    <p class="sub">The small pieces that repeat across the site and make it recognisable.</p>
+    <div class="elements">
+      <div class="font"><div class="spec"><div class="el-arch"></div></div><div class="cap"><b>The arch</b><small>Stone arch behind the portrait. Flat, no shadow.</small></div></div>
+      <div class="font"><div class="spec"><div class="tagline-caps" style="font-size:10px">Tagline</div></div><div class="cap"><b>Rust rule</b><small>A short 2px rule leading into a tagline.</small></div></div>
+      <div class="font"><div class="spec"><div class="el-label">Selected work</div></div><div class="cap"><b>Section label</b><small>Hairline lead-in, 11px tracked caps.</small></div></div>
+      <div class="font"><div class="spec"><div class="el-pills"><span class="pill solid">See my work</span><span class="pill">Get in touch</span><span class="el-link">Résumé</span></div></div><div class="cap"><b>Buttons &amp; links</b><small>Pills for actions, rust-underlined text links.</small></div></div>
+    </div>
+
+    <h2 style="margin-top:40px">Pattern</h2>
+    <p class="sub opt-hint">For social headers, slide backgrounds and print backs. Choose one (or none).</p>
+    <div class="opts" data-group="pattern" data-title="Pattern">
+      <div class="opt" role="button" tabindex="0" data-value="arches" data-label="Arch outlines"><div class="art" style="padding:0"><div class="pat pat-arches"></div></div><div class="cap"><b>A · Arches</b><small>Repeating arch outlines in stone.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="rules" data-label="Ruled lines"><div class="art" style="padding:0"><div class="pat pat-rules"></div></div><div class="cap"><b>B · Ruled</b><small>Hairline rules like a layout grid, one rust mark.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="type" data-label="Oversized italic type"><div class="art" style="padding:0"><div class="pat pat-type" aria-hidden="true">Portfolio Portfolio</div></div><div class="cap"><b>C · Type</b><small>Cropped italic “Portfolio”, tone on tone.</small></div></div>
+      <div class="opt" role="button" tabindex="0" data-value="none" data-label="No pattern"><div class="art"><span style="color:var(--muted)">Plain paper</span></div><div class="cap"><b>D · None</b><small>Keep backgrounds plain.</small></div></div>
+    </div>
+    <div class="note"><label for="n-elements">Notes on elements and pattern</label><textarea id="n-elements" data-note="Elements & pattern"></textarea></div>
+  </section>
+
+  <!-- USAGE -->
+  <section>
+    <p class="label">Usage</p>
+    <h2>Do &amp; don't</h2>
+    <div class="rules" style="margin-top:18px">
+      <div class="rule-card do"><h3>Do</h3><ul contenteditable="true" data-edit="Do list">
+        <li>Keep the accent to about a tenth of any layout.</li>
+        <li>Separate sections with hairline rules, not colour blocks.</li>
+        <li>Let project colours appear only on that project's own page.</li>
+        <li>Check every text and background pairing for 4.5:1 contrast.</li>
+      </ul></div>
+      <div class="rule-card dont"><h3>Don't</h3><ul contenteditable="true" data-edit="Don't list">
+        <li>Stretch, outline or add shadows to the wordmark.</li>
+        <li>Set body text in Cormorant below 18px.</li>
+        <li>Use the accent as a full background.</li>
+        <li>Add hues outside this palette to the site's own interface.</li>
+      </ul></div>
+    </div>
+    <div class="note"><label for="n-usage">Notes on usage</label><textarea id="n-usage" data-note="Usage"></textarea></div>
+  </section>
+
+  <footer class="foot"><span>Mae Cacao · Brand guidelines</span><span>maecacao.ca</span></footer>
+</main>
+
+<dialog id="out">
+  <p style="margin-bottom:10px"><b>Your changes</b> (copied to the clipboard when allowed). Paste this to Claude to apply it.</p>
+  <textarea id="outText" readonly></textarea>
+  <p style="margin-top:12px;text-align:right"><button class="pill solid" type="button" onclick="this.closest('dialog').close()">Close</button></p>
+</dialog>
+
+<script>
+(() => {
+  const KEY = "mc-brand-sheet-v1";
+  const DEFAULTS = { primary: "stacked", secondary: "caps", submark: "mc", tagline: "skills", accent: "#8f3a22", pattern: "none" };
+  const state = Object.assign({ picks: { ...DEFAULTS }, notes: {}, edits: {} }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+  state.picks = { ...DEFAULTS, ...state.picks };
+  const saved = document.getElementById("saved");
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); saved.textContent = "Saved " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+
+  // colour maths
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (h) => { const c = rgb(h).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const cmyk = (h) => { const [r, g, b] = rgb(h).map((v) => v / 255); const k = 1 - Math.max(r, g, b); if (k === 1) return [0, 0, 0, 100]; return [(1 - r - k) / (1 - k), (1 - g - k) / (1 - k), (1 - b - k) / (1 - k), k].map((v) => Math.round(v * 100)); };
+  const PAPER = "#f4f1ec", INK = "#161616";
+  const grade = (r) => (r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA large" : "decorative");
+
+  // accent option art
+  document.querySelectorAll('[data-group="accent"] .opt').forEach((b) => {
+    const h = b.dataset.value, r = ratio(h, PAPER);
+    b.querySelector(".art").innerHTML = `<span class="chip" style="background:${h}"></span><span class="demo" style="color:${h}">Portfolio ’26</span><span class="ratio">${r.toFixed(1)}:1 on paper · ${grade(r)}</span>`;
+  });
+
+  function paintPalette() {
+    document.querySelectorAll(".sw").forEach((sw) => {
+      const hex = sw.dataset.hex === "accent" ? state.picks.accent : sw.dataset.hex;
+      const onDark = lum(hex) < .2;
+      const fg = onDark ? "#f4ede4" : INK;
+      const [r, g, b] = rgb(hex), [c, m, y, k] = cmyk(hex);
+      const vs = onDark ? ratio(hex, "#f4ede4") : ratio(hex, INK);
+      const vsPaper = ratio(hex, PAPER);
+      sw.style.background = hex; sw.style.color = fg; sw.style.borderColor = hex === PAPER ? "var(--line)" : hex;
+      sw.innerHTML = `<b>${sw.dataset.name}</b><span class="role">${sw.dataset.role}</span>
+        <dl><dt>HEX</dt><dd>${hex.toUpperCase()}</dd><dt>RGB</dt><dd>${r} ${g} ${b}</dd><dt>CMYK</dt><dd>${c} ${m} ${y} ${k}</dd></dl>
+        <p class="aa">${onDark ? "Cream text" : "Ink text"} ${vs.toFixed(1)}:1 · ${hex === PAPER ? "base" : "on paper " + vsPaper.toFixed(1) + ":1"}</p>`;
+    });
+  }
+
+  function paintProfiles() {
+    const src = document.querySelector(`[data-group="submark"] .opt[data-value="${state.picks.submark}"] .sm`);
+    const looks = [["round cream", "Circle · paper"], ["round dark", "Circle · espresso"], ["stone", "Square · stone"], ["round rust", "Circle · accent"]];
+    document.getElementById("profiles").innerHTML = looks.map(([cls, cap]) => `<div><div class="pf ${cls}">${src.outerHTML}</div><p class="pf-cap">${cap}</p></div>`).join("");
+  }
+
+  function apply() {
+    document.querySelectorAll("[data-group]").forEach((g) => {
+      g.querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.value === state.picks[g.dataset.group])));
+    });
+    document.documentElement.style.setProperty("--accent", state.picks.accent);
+    paintPalette(); paintProfiles();
+  }
+
+  document.querySelectorAll("[data-group] .opt").forEach((o) => {
+    const pick = () => { state.picks[o.closest("[data-group]").dataset.group] = o.dataset.value; apply(); save(); };
+    o.addEventListener("click", (e) => {
+      if (e.target.closest("[contenteditable]") && o.getAttribute("aria-pressed") === "true") return; // editing the chosen text
+      pick();
+    });
+    o.addEventListener("keydown", (e) => {
+      if (e.target !== o) return; // typing inside editable text
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+    });
+  });
+
+  document.querySelectorAll("[data-edit]").forEach((el) => {
+    const k = el.dataset.edit;
+    el.dataset.orig = el.innerText.trim(); // the sheet's own text, to tell what was rewritten
+    if (state.edits[k]) el.innerHTML = state.edits[k];
+    el.addEventListener("input", () => { state.edits[k] = el.innerHTML; save(); });
+  });
+  document.querySelectorAll("[data-note]").forEach((t) => {
+    t.value = state.notes[t.dataset.note] || "";
+    t.addEventListener("input", () => { state.notes[t.dataset.note] = t.value; save(); });
+  });
+
+  function summary() {
+    const lines = ["# Brand sheet changes (maecacao.ca)", "", "## Picks"];
+    document.querySelectorAll("[data-group]").forEach((g) => {
+      const o = g.querySelector(`.opt[data-value="${CSS.escape(state.picks[g.dataset.group])}"]`);
+      const changed = state.picks[g.dataset.group] !== DEFAULTS[g.dataset.group] ? "  ← changed" : "";
+      lines.push(`- ${g.dataset.title}: ${o ? o.dataset.label : state.picks[g.dataset.group]}${changed}`);
+    });
+    const edits = Object.keys(state.edits).filter((k) => { const el = document.querySelector(`[data-edit="${k}"]`); return el && el.innerText.trim() !== el.dataset.orig; });
+    if (edits.length) { lines.push("", "## Text I rewrote"); edits.forEach((k) => lines.push(`- ${k}: ${document.querySelector(`[data-edit="${k}"]`).innerText.trim().replace(/\n+/g, " / ")}`)); }
+    const notes = Object.entries(state.notes).filter(([, v]) => v.trim());
+    if (notes.length) { lines.push("", "## Notes"); notes.forEach(([k, v]) => lines.push(`- ${k}: ${v.trim()}`)); }
+    return lines.join("\n");
+  }
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const text = summary();
+    document.getElementById("outText").value = text;
+    try { await navigator.clipboard.writeText(text); } catch {}
+    document.getElementById("out").showModal();
+  });
+  document.getElementById("print").addEventListener("click", () => window.print());
+  document.getElementById("reset").addEventListener("click", () => {
+    if (!confirm("Clear your picks, notes and text edits on this sheet?")) return;
+    localStorage.removeItem(KEY); location.reload();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
