@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Page, Heading, Eyebrow, Text, BulletList, TextLink, Numeral, Stack, FactList, Bleed, Figure } from "../ui";
 import { partId } from "../features/navigation";
 import { tagLine, paths } from "../features/projects";
+import { ImageViewer } from "../features/viewer";
 import s from "./ProjectFeature.module.css";
 
 /**
@@ -27,6 +29,10 @@ export default function ProjectFeature({ project, number, headingAs = "h1", page
   const band = at("band");
   const story = at("story");
   const links = (project.links ?? []).filter((l) => l.href);
+  // Every image opens in the viewer, which steps through them in reading order.
+  const gallery = [hero, ...band, aside, ...story].filter((img) => img?.src);
+  const [viewing, setViewing] = useState(null);
+  const open = (img) => () => setViewing(gallery.indexOf(img));
 
   return (
     <Page id={project.id} label={tagLine(project)} meta={project.year}>
@@ -60,7 +66,7 @@ export default function ProjectFeature({ project, number, headingAs = "h1", page
       {hero && !hero.stage && (
         <div className={s.hero}>
           <div className={s.heroPiece} style={{ "--ratio": hero.ratio ?? "16 / 9" }}>
-            <Figure {...hero} ratio={hero.ratio ?? "16 / 9"} />
+            <Figure {...hero} ratio={hero.ratio ?? "16 / 9"} onOpen={open(hero)} />
           </div>
         </div>
       )}
@@ -70,7 +76,7 @@ export default function ProjectFeature({ project, number, headingAs = "h1", page
           style={{ "--stage": hero.stage, ...(hero.stageInk && { "--ink": hero.stageInk, color: hero.stageInk }) }}
         >
           <div className={s.stagePiece} style={{ "--ratio": hero.ratio ?? "4 / 5" }}>
-            <Figure {...hero} lifted />
+            <Figure {...hero} lifted onOpen={open(hero)} />
           </div>
         </div>
       )}
@@ -82,7 +88,7 @@ export default function ProjectFeature({ project, number, headingAs = "h1", page
             <div className={s.band} style={{ "--count": project.bandColumns ?? (band.filter((item) => !item.wide).length || 1) }}>
               {band.map((item, i) => (
                 <div key={i} className={item.wide ? s.wide : undefined}>
-                  <Figure {...item} ratio={item.ratio ?? "4 / 5"} lifted />
+                  <Figure {...item} ratio={item.ratio ?? "4 / 5"} lifted onOpen={open(item)} />
                 </div>
               ))}
             </div>
@@ -93,7 +99,7 @@ export default function ProjectFeature({ project, number, headingAs = "h1", page
       <div className={`${s.story} ${aside ? "" : s.solo}`}>
         {aside && (
           <div className={s.aside}>
-            <Figure {...aside} ratio={aside.ratio ?? "4 / 5"} lifted />
+            <Figure {...aside} ratio={aside.ratio ?? "4 / 5"} lifted onOpen={open(aside)} />
           </div>
         )}
         <Stack gap={5}>
@@ -107,7 +113,7 @@ export default function ProjectFeature({ project, number, headingAs = "h1", page
             columns={1}
           />
           {story.map((item, i) => (
-            <Figure key={i} {...item} ratio={item.ratio ?? "1 / 1"} />
+            <Figure key={i} {...item} ratio={item.ratio ?? "1 / 1"} onOpen={open(item)} />
           ))}
           {project.details.length > 0 && (
             <Stack gap={2}>
@@ -117,6 +123,9 @@ export default function ProjectFeature({ project, number, headingAs = "h1", page
           )}
         </Stack>
       </div>
+      {viewing !== null && (
+        <ImageViewer images={gallery} index={viewing} onIndex={setViewing} onClose={() => setViewing(null)} />
+      )}
     </Page>
   );
 }

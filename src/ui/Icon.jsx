@@ -13,6 +13,13 @@ const PATHS = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   download: <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  chevronLeft: <path d="m15 6-6 6 6 6" />,
+  chevronRight: <path d="m9 6 6 6-6 6" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  zoomIn: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 4.5 4.5M10.5 8v5M8 10.5h5" /></>,
+  fit: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
 };
 
 export default function Icon({ name, size = 16 }) {

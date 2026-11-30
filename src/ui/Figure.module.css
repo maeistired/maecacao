@@ -1,3 +1,36 @@
 .figure { margin: 0; display: grid; gap: var(--space-2); }
 .lifted .media { box-shadow: 0 2px 4px rgb(0 0 0 / 0.08), 0 24px 48px -16px rgb(0 0 0 / 0.35); }
 .caption { font-size: 13px; line-height: 1.5; color: var(--ink); }
+
+/* Opens the image viewer: a zoom-in cursor, and a small magnifier that shows on hover or focus. */
+.zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: zoom-in;
+}
+.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.zoom:hover .badge,
+.zoom:focus-visible .badge { opacity: 1; transform: none; }
+/* Touch screens have no hover, so the magnifier is always there. */
+@media (hover: none) { .badge { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .badge { transition: none; } }
