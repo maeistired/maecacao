@@ -4,7 +4,7 @@ import { SiteNav, Contact } from "../sections";
 import { useProjects, ProjectManager, visibleCategories } from "../features/projects";
 import { useHideOnScroll } from "../features/navigation";
 import { Button } from "../ui";
-import { profile, approach, skills, categories, seedProjects } from "../data/portfolio";
+import { profile, about, approach, skills, categories, seedProjects } from "../data/portfolio";
 
 /** The editor is only included when running locally (npm run dev), never on the published site. */
 const EDITABLE = import.meta.env.DEV;
@@ -19,7 +19,7 @@ export default function Layout() {
   const projects = EDITABLE ? store.projects : seedProjects;
   const shown = useMemo(() => visibleCategories(categories, projects), [projects]);
   const barHidden = useHideOnScroll();
-  const site = { profile, approach, skills, projects, categories: shown, allCategories: categories };
+  const site = { profile, about, approach, skills, projects, categories: shown, allCategories: categories };
 
   return (
     <>

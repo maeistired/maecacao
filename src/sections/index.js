@@ -5,6 +5,7 @@ export { default as ProjectFeature } from "./ProjectFeature";
 export { default as Contact } from "./Contact";
 export { default as Approach } from "./Approach";
 export { default as Skills } from "./Skills";
+export { default as AboutMe } from "./AboutMe";
 export { default as FeaturedWork } from "./FeaturedWork";
 export { default as CategoryTabs } from "./CategoryTabs";
 export { default as ProjectCard } from "./ProjectCard";

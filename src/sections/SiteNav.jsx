@@ -116,6 +116,7 @@ export default function SiteNav({ profile, categories = [], projects = [], hidde
               ))}
             </MenuItem>
             <MenuItem id="about" to={paths.about} label="About" current={Boolean(aboutMatch)} open={open} setOpen={setOpen}>
+              <MenuRow to={`${paths.about}#about-me`} title="About me" />
               <MenuRow to={`${paths.about}#approach`} title="How I work" />
               <MenuRow to={`${paths.about}#skills`} title="Skills & tools" />
             </MenuItem>

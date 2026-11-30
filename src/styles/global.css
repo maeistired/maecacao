@@ -54,5 +54,5 @@ html { scroll-behavior: smooth; }
 
 /* Keep jump targets clear of the phone top bar. */
 @media (max-width: 900px) {
-  [id] { scroll-margin-top: 64px; }
+  [id] { scroll-margin-top: var(--nav-h); }
 }

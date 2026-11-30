@@ -1,6 +1,6 @@
 import { Page, Heading, Eyebrow, Text, BulletList, TextLink, Numeral, Stack, FactList, Bleed, Figure } from "../ui";
 import { partId } from "../features/navigation";
-import { tagLine } from "../features/projects";
+import { tagLine, paths } from "../features/projects";
 import s from "./ProjectFeature.module.css";
 
 /**
@@ -15,7 +15,11 @@ import s from "./ProjectFeature.module.css";
  */
 const defaultPlace = (i, count) => (i === 0 ? "hero" : i === count - 1 && count > 2 ? "aside" : "band");
 
-export default function ProjectFeature({ project, number }) {
+/**
+ * headingAs: "h2" when several write-ups share a page (the Work page). pageLink: add a link to
+ * the project's own page.
+ */
+export default function ProjectFeature({ project, number, headingAs = "h1", pageLink = false }) {
   const placed = project.images.map((img, i) => ({ ...img, place: img.place ?? defaultPlace(i, project.images.length) }));
   const at = (place) => placed.filter((img) => img.place === place);
   const [hero] = at("hero");
@@ -30,7 +34,7 @@ export default function ProjectFeature({ project, number }) {
         <Stack gap={4}>
           <Numeral value={number} size="lg" />
           <Stack gap={1}>
-            <Heading as="h1" accent={project.title} />
+            <Heading as={headingAs} accent={project.title} />
             <Eyebrow>{project.context}</Eyebrow>
           </Stack>
         </Stack>
@@ -49,6 +53,7 @@ export default function ProjectFeature({ project, number }) {
               {l.note && <Text size="sm">{l.note}</Text>}
             </Stack>
           ))}
+          {pageLink && <TextLink to={paths.project(project.id)}>Open project page</TextLink>}
         </Stack>
       </div>
 
@@ -73,7 +78,7 @@ export default function ProjectFeature({ project, number }) {
       {band.length > 0 && (
         <Bleed id={partId(project.id, "work")} tint={project.tint} ink={project.bandInk}>
           <Stack gap={5}>
-            {project.bandTitle && <Heading as="h2" size="md">{project.bandTitle}</Heading>}
+            {project.bandTitle && <Heading as={headingAs === "h1" ? "h2" : "h3"} size="md">{project.bandTitle}</Heading>}
             <div className={s.band} style={{ "--count": project.bandColumns ?? (band.filter((item) => !item.wide).length || 1) }}>
               {band.map((item, i) => (
                 <div key={i} className={item.wide ? s.wide : undefined}>

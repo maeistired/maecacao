@@ -58,6 +58,29 @@ export const approach = {
   ],
 };
 
+/*
+ * About page, first section: the personal side (the hero covers the professional summary).
+ * Replace every [ADD: …] with your own words; facts with an empty value are hidden.
+ */
+export const about = {
+  title: "About",
+  accent: "me",
+  photo: "", // [ADD: a second photo of you in /public/images/profile/, e.g. "/images/profile/mae-about.jpg"]
+  photoAlt: "", // [ADD: a short description of the photo]
+  lede: "[ADD: one sentence that sums you up as a person, not a designer]",
+  paragraphs: [
+    "[ADD: where you're from and how you found your way into design]",
+    "[ADD: what you love outside of design: hobbies, what you make or do for fun]",
+    "[ADD: what you're looking for next, and the kind of people and work you want to be around]",
+  ],
+  facts: [
+    { label: "Based in", value: "Toronto, ON" },
+    { label: "Studying", value: "Graphic Communications Management, TMU (2028)" },
+    { label: "Outside of design", value: "[ADD]" },
+    { label: "Currently", value: "[ADD: reading, learning or making]" },
+  ],
+};
+
 export const skills = [
   { title: "Design", items: ["Adobe Illustrator", "Adobe InDesign", "Adobe Photoshop", "Figma", "Canva"] },
   {
