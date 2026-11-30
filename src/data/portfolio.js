@@ -67,17 +67,15 @@ export const about = {
   accent: "me",
   photo: "", // [ADD: a second photo of you in /public/images/profile/, e.g. "/images/profile/mae-about.jpg"]
   photoAlt: "", // [ADD: a short description of the photo]
-  lede: "[ADD: one sentence that sums you up as a person, not a designer]",
-  paragraphs: [
-    "[ADD: where you're from and how you found your way into design]",
-    "[ADD: what you love outside of design: hobbies, what you make or do for fun]",
-    "[ADD: what you're looking for next, and the kind of people and work you want to be around]",
-  ],
+  lede: "More about me is coming soon.",
+  // [ADD: replace the lede above with one sentence about you as a person, then add paragraphs, e.g.
+  //   where you're from and how you found design · what you love outside of design · what's next]
+  paragraphs: [],
   facts: [
     { label: "Based in", value: "Toronto, ON" },
     { label: "Studying", value: "Graphic Communications Management, TMU (2028)" },
-    { label: "Outside of design", value: "[ADD]" },
-    { label: "Currently", value: "[ADD: reading, learning or making]" },
+    { label: "Outside of design", value: "" }, // [ADD]
+    { label: "Currently", value: "" }, // [ADD: reading, learning or making]
   ],
 };
 

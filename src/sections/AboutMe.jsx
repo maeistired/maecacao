@@ -19,9 +19,11 @@ export default function AboutMe({ title, accent, photo, photoAlt = "", lede, par
         <div className={s.text}>
           <Heading as="h1" variant="serif" size="lg" accent={accent}>{title}</Heading>
           {lede && <p className={s.lede}>{lede}</p>}
-          <div className={s.body}>
-            {paragraphs.map((p, i) => <Text key={i}>{p}</Text>)}
-          </div>
+          {paragraphs.length > 0 && (
+            <div className={s.body}>
+              {paragraphs.map((p, i) => <Text key={i}>{p}</Text>)}
+            </div>
+          )}
           <div className={s.facts}>
             <FactList items={facts} columns={2} />
           </div>
