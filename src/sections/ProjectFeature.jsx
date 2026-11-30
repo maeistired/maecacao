@@ -18,7 +18,7 @@ import s from "./ProjectFeature.module.css";
 const defaultPlace = (i, count) => (i === 0 ? "hero" : i === count - 1 && count > 2 ? "aside" : "band");
 
 /**
- * headingAs: "h2" when several write-ups share a page (the Work page). pageLink: add a link to
+ * headingAs: "h2" when the write-up shares a page (the Work and About pages). number: optional index. pageLink: add a link to
  * the project's own page.
  */
 export default function ProjectFeature({ project, number, headingAs = "h1", pageLink = false }) {
@@ -38,7 +38,7 @@ export default function ProjectFeature({ project, number, headingAs = "h1", page
     <Page id={project.id} label={tagLine(project)} meta={project.year}>
       <div className={s.intro}>
         <Stack gap={4}>
-          <Numeral value={number} size="lg" />
+          {number != null && <Numeral value={number} size="lg" />}
           <Stack gap={1}>
             <Heading as={headingAs} accent={project.title} />
             <Eyebrow>{project.context}</Eyebrow>
