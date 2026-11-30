@@ -18,8 +18,8 @@ export const profile = {
   availability: "Open to Winter 2027 co-op",
   intro:
     "I'm a Graphic Communications Management student (BTech, Computer Science minor) at Toronto Metropolitan University, graduating in 2028. I use clean typography, balanced layouts and disciplined grids for visual storytelling, from print-ready files to social media graphics and websites, and I build accessibility (WCAG / AODA) into every project.",
-  photo: "",
-  photoAlt: "Portrait of Mae Cacao",
+  photo: "/images/profile/mae-cutout.webp", // background removed, for the hero
+  photoAlt: "Mae Cacao, smiling, arms crossed, in glasses, a white collared shirt and a brown cable-knit vest",
   email: "maecacao702@gmail.com",
   phone: "",
   website: "maecacao.ca",
