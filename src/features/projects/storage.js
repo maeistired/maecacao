@@ -6,6 +6,7 @@ export function normalize(project) {
     details: [],
     categories: [],
     tags: [],
+    made: [],
     ...project,
     images: (project.images ?? []).map((img) => (typeof img === "string" ? { src: img, alt: "" } : img)),
   };

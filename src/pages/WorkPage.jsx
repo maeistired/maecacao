@@ -8,21 +8,22 @@ import NotFoundPage from "./NotFoundPage";
 import s from "./WorkPage.module.css";
 
 const plural = (n) => `${n} ${n === 1 ? "project" : "projects"}`;
+const SHORT = 6; // options shown per group before "Show all"
 const list = (value) => (value ? value.split(",").filter(Boolean) : []);
 
 /** Everything a visitor might type: title, tags, tools, role, context and summary. */
 const haystack = (p) =>
-  [p.title, ...(p.tags ?? []), p.tools, p.role, p.context, p.description, p.year].filter(Boolean).join(" ").toLowerCase();
+  [p.title, ...(p.tags ?? []), ...(p.made ?? []), p.tools, p.role, p.context, p.description, p.year].filter(Boolean).join(" ").toLowerCase();
 const matchesQuery = (p, query) => {
   const text = haystack(p);
   return query.toLowerCase().split(/\s+/).filter(Boolean).every((w) => text.includes(w));
 };
 
 /**
- * /work works like a shop's results page: filters in a sidebar (Area and Skill checkboxes with
- * counts, ticks in one group widen, groups narrow each other), a search box and a results line
+ * /work works like a shop's results page: filters in a sidebar (Area, What I made and Skills
+ * checkboxes with counts, ticks in one group widen, groups narrow each other), a search box and a results line
  * above the list, then each project's write-up below. Filters live in the address
- * (?area=…&skill=…&q=…) so a filtered list can be shared. /work/:categoryId opens with that area
+ * (?area=…&made=…&skill=…&q=…) so a filtered list can be shared. /work/:categoryId opens with that area
  * ticked; a "showcase" category (the business) keeps its own page.
  */
 export default function WorkPage() {
@@ -31,14 +32,23 @@ export default function WorkPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const [panelOpen, setPanelOpen] = useState(false);
+  const [expanded, setExpanded] = useState({});
 
   const routeCategory = categoryId ? categories.find((c) => c.id === categoryId) : null;
   const showcase = routeCategory?.kind === "showcase";
   const areaOptions = categories.filter((c) => c.kind !== "showcase" && projectsIn(projects, c.id).length > 0);
-  const skillOptions = [...new Set(projects.flatMap((p) => p.tags ?? []))].sort((a, b) => a.localeCompare(b));
+  // Options sorted by how many projects have them, then A–Z.
+  const optionsFor = (key) => {
+    const all = projects.flatMap((p) => p[key] ?? []);
+    const n = (v) => all.filter((x) => x === v).length;
+    return [...new Set(all)].sort((a, b) => n(b) - n(a) || a.localeCompare(b));
+  };
+  const madeOptions = optionsFor("made");
+  const skillOptions = optionsFor("tags");
 
   const query = params.get("q") ?? "";
   const areas = categoryId && !showcase ? [categoryId] : list(params.get("area"));
+  const made = list(params.get("made"));
   const skills = list(params.get("skill"));
   const single = areas.length === 1 ? categories.find((c) => c.id === areas[0]) : null;
 
@@ -47,9 +57,10 @@ export default function WorkPage() {
 
   /** Writes the filters to /work?… (leaving an area's own address once its filters change). */
   const apply = (next) => {
-    const merged = { area: areas, skill: skills, q: query, ...next };
+    const merged = { area: areas, made, skill: skills, q: query, ...next };
     const search = new URLSearchParams();
     if (merged.area.length) search.set("area", merged.area.join(","));
+    if (merged.made.length) search.set("made", merged.made.join(","));
     if (merged.skill.length) search.set("skill", merged.skill.join(","));
     if (merged.q) search.set("q", merged.q);
     if (categoryId) navigate({ pathname: paths.work, search: search.toString() }, { replace: true, preventScrollReset: true });
@@ -58,14 +69,20 @@ export default function WorkPage() {
   const toggle = (key, values, value) =>
     apply({ [key]: values.includes(value) ? values.filter((v) => v !== value) : [...values, value] });
 
-  // Each filter group narrows by the others but not by itself, so its counts show what ticking adds.
+  // Ticks in one group widen (any of them); groups narrow each other (all groups must match).
+  // Each group's counts apply every other group but not itself, so they show what ticking adds.
   const byQuery = query.trim() ? projects.filter((p) => matchesQuery(p, query)) : projects;
-  const inAreas = (p, ids) => !ids.length || ids.some((id) => projectsIn([p], id).length);
-  const hasSkills = (p, tags) => !tags.length || tags.some((t) => (p.tags ?? []).includes(t));
-  const results = byQuery.filter((p) => inAreas(p, areas) && hasSkills(p, skills));
-  const areaCount = (id) => byQuery.filter((p) => hasSkills(p, skills) && projectsIn([p], id).length).length;
-  const skillCount = (tag) => byQuery.filter((p) => inAreas(p, areas) && (p.tags ?? []).includes(tag)).length;
-  const activeCount = areas.length + skills.length + (query.trim() ? 1 : 0);
+  const groups = {
+    area: { selected: areas, has: (p, id) => projectsIn([p], id).length > 0 },
+    made: { selected: made, has: (p, v) => (p.made ?? []).includes(v) },
+    skill: { selected: skills, has: (p, v) => (p.tags ?? []).includes(v) },
+  };
+  const passes = (p, except) =>
+    Object.entries(groups).every(([k, g]) => k === except || !g.selected.length || g.selected.some((v) => g.has(p, v)));
+  const results = byQuery.filter((p) => passes(p));
+  const countFor = (key) => (value) => byQuery.filter((p) => passes(p, key) && groups[key].has(p, value)).length;
+  const activeCount = areas.length + made.length + skills.length + (query.trim() ? 1 : 0);
+  const clearAll = () => apply({ area: [], made: [], skill: [], q: "" });
 
   if (showcase) {
     return (
@@ -76,22 +93,33 @@ export default function WorkPage() {
     );
   }
 
-  const group = (title, key, options, selected, count) => (
-    <fieldset className={s.group}>
-      <legend className={s.legend}>{title}</legend>
-      {options.map(({ value, label }) => {
-        const n = count(value);
-        const checked = selected.includes(value);
-        return (
-          <label key={value} className={`${s.option} ${!n && !checked ? s.none : ""}`}>
-            <input type="checkbox" className={s.box} checked={checked} onChange={() => toggle(key, selected, value)} />
-            <span className={s.optionLabel}>{label}</span>
-            <span className={s.optionCount}>{n}</span>
-          </label>
-        );
-      })}
-    </fieldset>
-  );
+  const group = (title, key, options, selected, count) => {
+    const long = options.length > SHORT + 1;
+    const open = expanded[key] || !long;
+    // Collapsed: the most common options, plus anything already ticked.
+    const shown = open ? options : options.filter((o, i) => i < SHORT || selected.includes(o.value));
+    return (
+      <fieldset className={s.group}>
+        <legend className={s.legend}>{title}</legend>
+        {shown.map(({ value, label }) => {
+          const n = count(value);
+          const checked = selected.includes(value);
+          return (
+            <label key={value} className={`${s.option} ${!n && !checked ? s.none : ""}`}>
+              <input type="checkbox" className={s.box} checked={checked} onChange={() => toggle(key, selected, value)} />
+              <span className={s.optionLabel}>{label}</span>
+              <span className={s.optionCount}>{n}</span>
+            </label>
+          );
+        })}
+        {long && (
+          <button type="button" className={s.more} aria-expanded={open} onClick={() => setExpanded((e) => ({ ...e, [key]: !open }))}>
+            {open ? "Show fewer" : `Show all ${options.length}`}
+          </button>
+        )}
+      </fieldset>
+    );
+  };
 
   return (
     <>
@@ -115,10 +143,11 @@ export default function WorkPage() {
               <svg viewBox="0 0 12 12" aria-hidden="true" className={s.chevron}><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
             </button>
             <div id="work-filters" className={`${s.panel} ${panelOpen ? s.open : ""}`}>
-              {group("Area", "area", areaOptions.map((c) => ({ value: c.id, label: c.title })), areas, areaCount)}
-              {group("Skill", "skill", skillOptions.map((t) => ({ value: t, label: t })), skills, skillCount)}
+              {group("Area", "area", areaOptions.map((c) => ({ value: c.id, label: c.title })), areas, countFor("area"))}
+              {group("What I made", "made", madeOptions.map((t) => ({ value: t, label: t })), made, countFor("made"))}
+              {group("Skills", "skill", skillOptions.map((t) => ({ value: t, label: t })), skills, countFor("skill"))}
               {activeCount > 0 && (
-                <button type="button" className={s.clearAll} onClick={() => apply({ area: [], skill: [], q: "" })}>
+                <button type="button" className={s.clearAll} onClick={clearAll}>
                   Clear all filters
                 </button>
               )}
@@ -164,7 +193,7 @@ export default function WorkPage() {
               <div className={s.empty}>
                 <p>No projects match these filters.</p>
                 <p className={s.emptyHint}>Try removing a filter, or search for a tool like Figma or InDesign.</p>
-                <button type="button" className={s.reset} onClick={() => apply({ area: [], skill: [], q: "" })}>
+                <button type="button" className={s.reset} onClick={clearAll}>
                   Clear all filters
                 </button>
               </div>

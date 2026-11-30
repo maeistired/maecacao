@@ -25,7 +25,8 @@ export const neighbours = (project, projects, categories) => {
   return { prev: list[i - 1] ?? null, next: list[i + 1] ?? null };
 };
 
-export const tagLine = (project) => (project.tags ?? []).join(" · ");
+/** The project's top skills for lists and labels: the first three tags. */
+export const tagLine = (project) => (project.tags ?? []).slice(0, 3).join(" · ");
 
 /** URLs used by the router links and the build-time page copies. */
 export const paths = {

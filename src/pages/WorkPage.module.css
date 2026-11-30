@@ -8,8 +8,7 @@
   margin-top: var(--space-5);
 }
 
-/* Sidebar: stays in view while the list scrolls. */
-.sidebar { position: sticky; top: calc(var(--nav-h) + var(--space-4)); }
+.sidebar { min-width: 0; }
 .toggle { display: none; }
 .panel { display: grid; gap: var(--space-5); }
 
@@ -61,6 +60,19 @@
 /* No matches with the current filters: still clickable, but quieter. */
 .none { color: var(--muted); }
 .none .box { border-color: var(--muted); }
+
+.more {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 14px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.more:hover { color: var(--accent); }
 
 .clearAll {
   justify-self: start;
@@ -155,7 +167,6 @@
 /* Tablets and phones: the sidebar folds into a "Filters" button above the results. */
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-top: var(--space-4); }
-  .sidebar { position: static; }
   .toggle {
     display: inline-flex;
     align-items: center;
@@ -184,7 +195,20 @@
   .toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
   .panel { display: none; padding: var(--space-4) 0 var(--space-2); }
   .panel.open { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); column-gap: var(--space-5); }
-  .panel.open .clearAll { grid-column: 1 / -1; }
+  .panel.open .more {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 14px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.more:hover { color: var(--accent); }
+
+.clearAll { grid-column: 1 / -1; }
   .hint::before { display: none; } /* the hint wraps under the count here, so no divider */
 }
 

@@ -149,8 +149,12 @@ export const categories = [
  *
  * categories: one or more category ids from above; the first is the project's home
  *   (used for the breadcrumb and previous / next links).
- * tags: short labels shown with the project; they are also the Skill filters on the Work page,
- *   so reuse an existing tag (e.g. "Branding") rather than a near-duplicate.
+ * tags: the skills a project shows, most important first (lists show the first three). They are
+ *   the Work page's "Skills" filter, so reuse an existing one rather than a near-duplicate:
+ *   Brand Identity, Campaign Design, Illustration, Typography, Page Layout, Information Design,
+ *   Print Production, Web Design, Accessible Design, Front-End Development.
+ * made: what the project produced, in plain words (the "What I made" filter), e.g. Logo, Posters,
+ *   Website, Infographic, Social media posts. Reuse existing ones the same way.
  * group: business pieces only, e.g. "Brand", "Packaging", "Social", "Web"; groups the showcase page.
  *
  * images: { src, alt } shown in the case study. The first one is the cover.
@@ -168,7 +172,8 @@ export const seedProjects = [
     tint: "#c4c1cf",
     bandTitle: "One layout, two formats",
     categories: ["print-layout"],
-    tags: ["Print Production", "Layout"],
+    tags: ["Print Production", "Page Layout"],
+    made: ["Printed booklet", "Interactive PDF"],
     context: "Prepress & Print Production course",
     year: "Winter 2026",
     role: "Designer & prepress",
@@ -231,7 +236,8 @@ export const seedProjects = [
     tint: "#d1d3d4",
     bandTitle: "Campaigns, from feed to inbox",
     categories: ["branding-marketing", "web-ui"],
-    tags: ["Branding", "Marketing", "Email", "Web"],
+    tags: ["Brand Identity", "Campaign Design", "Front-End Development"],
+    made: ["Logo", "Posters", "Social media posts", "Email templates", "Website", "Short videos"],
     context: "AMACSS, University of Toronto Scarborough",
     year: "2025–2026",
     role: "Director of Marketing & Technology",
@@ -316,7 +322,8 @@ export const seedProjects = [
     bandTitle: "Four checks, one glance",
     bandColumns: 2,
     categories: ["print-layout"],
-    tags: ["Information Design", "Layout"],
+    tags: ["Information Design", "Page Layout"],
+    made: ["Infographic"],
     context: "Design & Layout course",
     year: "Fall 2024",
     role: "Designer",
@@ -383,7 +390,8 @@ export const seedProjects = [
     tint: "#73cae6",
     bandTitle: "One brand, every format",
     categories: ["branding-marketing"],
-    tags: ["Branding"],
+    tags: ["Brand Identity", "Illustration"],
+    made: ["Logo", "Brand guidelines", "Posters", "Social media posts"],
     context: "Design & Layout course",
     year: "Fall 2024",
     role: "Designer",
@@ -452,7 +460,8 @@ export const seedProjects = [
     bandTitle: "One home for a 12-person team",
     bandColumns: 2,
     categories: ["web-ui"],
-    tags: ["Web Design", "Accessibility"],
+    tags: ["Web Design", "Accessible Design", "Front-End Development"],
+    made: ["Website"],
     context: "Project Management course, Toronto Metropolitan University",
     year: "Fall 2026",
     role: "Website Manager",
@@ -521,7 +530,8 @@ export const seedProjects = [
     bandTitle: "Designed to be run by students",
     bandColumns: 2,
     categories: ["web-ui"],
-    tags: ["UI Design"],
+    tags: ["Web Design"],
+    made: ["Website", "Admin dashboard"],
     context: "MTA, University of Toronto Scarborough",
     year: "2025",
     role: "Front End Web Designer",
@@ -597,7 +607,8 @@ export const seedProjects = [
     tint: "#e7e1d8",
     bandTitle: "The brand at every size",
     categories: ["web-ui", "branding-marketing"],
-    tags: ["Branding", "Web Design", "Accessibility"],
+    tags: ["Brand Identity", "Web Design", "Accessible Design", "Front-End Development"],
+    made: ["Logo", "Brand guidelines", "Website"],
     context: "Personal project, maecacao.ca",
     year: "2026",
     role: "Designer & developer",
@@ -648,7 +659,8 @@ export const seedProjects = [
     tint: "#d8c7a8",
     bandTitle: "Swipe to unravel it",
     categories: ["print-layout"],
-    tags: ["Typography"],
+    tags: ["Typography", "Campaign Design"],
+    made: ["Posters", "Social media posts"],
     context: "Typography course",
     year: "Fall 2026",
     role: "Designer",

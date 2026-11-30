@@ -29,9 +29,10 @@ const readFile = (file) =>
 
 /** Add / edit form. Owns only its draft state; hands the result to onSubmit. */
 export default function ProjectForm({ initial, categories = [], onSubmit, onCancel }) {
-  const [draft, setDraft] = useState({ ...empty, details: [], images: [], categories: [], tags: [], ...initial });
+  const [draft, setDraft] = useState({ ...empty, details: [], images: [], categories: [], tags: [], made: [], ...initial });
   const [detailsText, setDetailsText] = useState(draft.details.join("\n"));
   const [tagsText, setTagsText] = useState(draft.tags.join(", "));
+  const [madeText, setMadeText] = useState(draft.made.join(", "));
   const toggleCategory = (id) => (e) =>
     setDraft((d) => ({
       ...d,
@@ -53,8 +54,8 @@ export default function ProjectForm({ initial, categories = [], onSubmit, onCanc
   const handleSubmit = (e) => {
     e.preventDefault();
     const details = detailsText.split("\n").map((l) => l.trim()).filter(Boolean);
-    const tags = tagsText.split(",").map((t) => t.trim()).filter(Boolean);
-    onSubmit({ ...draft, details, tags });
+    const split = (text) => text.split(",").map((t) => t.trim()).filter(Boolean);
+    onSubmit({ ...draft, details, tags: split(tagsText), made: split(madeText) });
   };
 
   return (
@@ -70,10 +71,16 @@ export default function ProjectForm({ initial, categories = [], onSubmit, onCanc
           ))}
         </fieldset>
         <Field
-          label="Tags"
-          hint="Comma-separated, e.g. Print Production, Layout"
+          label="Skills"
+          hint="Comma-separated, most important first, e.g. Brand Identity, Page Layout"
           value={tagsText}
           onChange={(e) => setTagsText(e.target.value)}
+        />
+        <Field
+          label="What I made"
+          hint="Comma-separated, e.g. Logo, Posters, Website"
+          value={madeText}
+          onChange={(e) => setMadeText(e.target.value)}
         />
         {FIELDS.map(({ key, ...field }) => (
           <Field key={key} {...field} value={draft[key] ?? ""} onChange={set(key)} />
